@@ -45,6 +45,42 @@ books → fragments → mentions ← places ← place_geometries
 
 ## Tables
 
+### Numeric keys
+
+Identifiers are stored as text to preserve leading zeroes. The numeric
+identifier is the public URL segment for books, settlements, and churches,
+and the public anchor for book fragments. Old URLs redirect to the numeric
+addresses. The legacy book slug still locates its source folder and changelog.
+
+| Entity | Format | Example |
+|---|---|---|
+| Book | 4 digits | `0006` |
+| Fragment | Book key + 4 digits | `0006-0035` |
+| Mention | Fragment key + 4 digits | `0006-0035-0001` |
+| Settlement | 5 digits | `00290` |
+| Church | 3 digits | `009` |
+| Administrative unit or land owner | 4 digits per entity type | `0001` |
+| Place name or name state | Settlement key + 4 digits per entity type | `00290-0001` |
+
+Use the next number for the entity type and parent scope. Reserve it and
+insert the record in the same write transaction. `key_sequences.parent_id`
+is the full parent key for a compound identifier or an empty string for a
+standalone identifier. The following statement returns the reserved number.
+
+```sql
+INSERT INTO key_sequences (entity, parent_id, last_number)
+VALUES (:entity, :parent_id, 1)
+ON CONFLICT (entity, parent_id) DO UPDATE SET last_number = last_number + 1
+RETURNING last_number;
+```
+
+Pad the number to the width in the table above. Roll back the transaction if
+the number does not fit. Keep assigned keys when inserting a passage between
+existing fragments. Use `fragments.position` to change reading order. Keep
+sequence counters after deletions so published keys are never reused.
+The `key_aliases` table records the identifiers assigned by the migration.
+Junction tables keep their existing compound primary keys.
+
 ### `schema_metadata`
 
 Service information about the database structure and creation.
@@ -70,7 +106,7 @@ Source books.
 | Column | Type | Description |
 |---|---|---|
 | `id` | `TEXT`, PK | Stable book identifier. |
-| `slug` | `TEXT`, unique | Book URL segment. |
+| `slug` | `TEXT`, unique | Changelog folder name and legacy URL segment. |
 | `full_title` | `TEXT` | Full title; displayed only below the main heading on a book page. |
 | `short_title` | `TEXT` | Short working title; used everywhere else on the site. |
 | `year` | `TEXT` | Source date or period, for example `1626/27`. |
@@ -122,7 +158,7 @@ Church cards.
 | Column | Type | Description |
 |---|---|---|
 | `id` | `TEXT`, PK | Stable church identifier. |
-| `slug` | `TEXT`, unique | Church card URL segment. |
+| `slug` | `TEXT`, unique | Legacy church card URL segment. |
 | `name` | `TEXT` | Church name transcribed from the source. |
 | `location_place_id` | `TEXT`, nullable, FK → `places.id` | Settlement with which the church is associated. |
 
@@ -173,8 +209,8 @@ Settlement cards.
 | Column | Type | Description |
 |---|---|---|
 | `id` | `TEXT`, PK | Stable settlement identifier. |
-| `slug` | `TEXT`, unique | Card URL segment. |
-| `name` | `TEXT` | Main card name: taken from the most recent mention, or the first mention when years are equal. Qualifiers such as “on the river…” are omitted. |
+| `slug` | `TEXT`, unique | Legacy settlement card URL segment. |
+| `name` | `TEXT` | The most recent name shown in the card's Names section. When that period has several names, use the first one listed. Update this field when editing or adding the latest name. |
 | `name_origin` | `TEXT` | Provenance of the main name. |
 | `type_code` | `TEXT`, FK → `place_types.code` | Settlement type. |
 | `status_code` | `TEXT`, FK → `place_statuses.code` | Settlement status. |

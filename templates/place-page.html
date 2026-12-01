@@ -696,7 +696,7 @@ h2 {
   font-weight: 600;
 }
 
-.transcription-fragment[data-book-id="belozersky-1544"] .person-name {
+.transcription-fragment[data-book-source="belozersky-1544"] .person-name {
   font-weight: 600;
 }
 
@@ -1094,24 +1094,9 @@ h2 {
 
 /* Responsive layout */
 
-.card-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.card-heading h1 { min-width: 0; }
-.map-toggle {
-  flex: 0 0 auto;
-  padding: .45rem .65rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--card-bg);
-  color: #9a3412;
-  font: 600 .85rem/1.4 system-ui, sans-serif;
-  cursor: pointer;
-}
-.map-toggle:focus-visible {
+.place-overview { display: flow-root; }
+
+.map-collapse-control button:focus-visible {
   outline: 2px solid #9a3412;
   outline-offset: 3px;
 }
@@ -1125,38 +1110,37 @@ h2 {
   width: 1em;
   height: 1em;
   vertical-align: middle;
+  transform: rotate(90deg);
 }
-.content.is-map-collapsed { grid-template-columns: minmax(0, 1fr); }
-.place-map[hidden] { display: none; }
+.map-collapse-control button[aria-expanded="false"] svg { transform: rotate(-90deg); }
+
+.content.is-map-collapsed {
+  align-content: start;
+  row-gap: 0;
+}
+.is-map-collapsed .place-info { display: contents; }
+.is-map-collapsed .place-overview { grid-area: 1 / 1; }
+.is-map-collapsed .place-map {
+  grid-area: 1 / 2;
+  height: auto;
+  min-height: 0;
+}
+.is-map-collapsed .map-frame {
+  position: absolute;
+  inset: 0;
+}
+.is-map-collapsed .place-sources {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
 @media (min-width: 951px) {
-  .is-map-collapsed .place-info > :is(.card-heading, .place-meta-row, .overview) {
-    width: calc((100% - 1rem) / 2);
+  .content.is-map-collapsed {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 0 .35rem 2rem 0;
   }
-  .is-map-collapsed .source-sections {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    align-items: start;
-  }
-  .is-map-collapsed .source-sections:has(> .mention-card + .mention-card) {
-    grid-auto-rows: 1px;
-    row-gap: 0;
-  }
-  :is(.place-card, .church-card) .is-map-collapsed .mention-card {
-    min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: 0;
-  }
-  .is-map-collapsed .mention-card:only-child { grid-column: 1 / -1; }
-  .is-map-collapsed .mention-card:only-child .source-body {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    align-items: start;
-  }
-  .is-map-collapsed .source-content-card { min-width: 0; }
-  .is-map-collapsed .source-content-card:only-child { grid-column: 1 / -1; }
-  .is-map-collapsed .mention-card:only-child .source-content-card + .source-content-card { margin-top: 0; }
 }
 
 @media (max-width: 950px) {
@@ -1200,6 +1184,13 @@ h2 {
     height: 55vh;
     min-height: 350px;
   }
+
+  .content.is-map-collapsed { row-gap: .75rem; }
+  .is-map-collapsed .place-map {
+    grid-area: 2 / 1;
+    height: var(--place-overview-height);
+  }
+  .is-map-collapsed .place-sources { grid-row: 3; }
 }
 
 @media (max-width: 500px) {
@@ -1272,10 +1263,8 @@ footer {
 
   <div class="place-info">
 
-    <div class="card-heading">
+    <div class="place-overview">
       <h1>{{PLACE_DISPLAY_NAME}}</h1>
-      <button class="map-toggle" type="button" aria-controls="card-map" aria-expanded="false" data-map-restore hidden>Показать карту</button>
-    </div>
 
 {{PLACE_META_BLOCK}}
 
@@ -1304,7 +1293,10 @@ footer {
 
 {{CHURCHES_OVERVIEW}}
 
+    </div>
+
     <!-- Sources -->
+    <div class="place-sources">
 
     <h2 class="sources-heading">
       <svg class="sources-heading-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1316,6 +1308,7 @@ footer {
 
     <div class="source-sections">
 {{MENTION_SECTIONS}}
+    </div>
     </div>
 
   </div>
@@ -1338,43 +1331,24 @@ footer {
 <script>
 (() => {
   const button = document.querySelector("[data-map-toggle]");
-  const restore = document.querySelector("[data-map-restore]");
   const mapPanel = document.getElementById("card-map");
   const content = document.querySelector(".content");
-  if (!button || !restore || !mapPanel || !content) return;
-  const sourceCards = [...document.querySelectorAll(".source-sections > .mention-card")];
-  const wideScreen = matchMedia("(min-width: 951px)");
-  const arrangeSources = () => {
-    const compact = content.classList.contains("is-map-collapsed") && wideScreen.matches && sourceCards.length > 1;
-    for (const card of sourceCards) {
-      if (compact) {
-        card.style.gridRowEnd = `span ${Math.max(1, Math.ceil(card.getBoundingClientRect().height) - 1)}`;
-      } else {
-        card.style.removeProperty("grid-row-end");
-      }
-    }
-  };
-  const sourceObserver = new ResizeObserver(arrangeSources);
-  sourceCards.forEach(card => sourceObserver.observe(card));
-  wideScreen.addEventListener("change", arrangeSources);
-  const setCollapsed = (collapsed) => {
-    mapPanel.hidden = collapsed;
-    content.classList.toggle("is-map-collapsed", collapsed);
-    button.setAttribute("aria-expanded", String(!collapsed));
-    restore.hidden = !collapsed;
-    arrangeSources();
-    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
-  };
+  const overview = document.querySelector(".place-overview");
+  if (!button || !mapPanel || !content || !overview) return;
+  new ResizeObserver(([entry]) => {
+    content.style.setProperty("--place-overview-height", `${entry.contentRect.height}px`);
+  }).observe(overview);
+
   button.addEventListener("click", async () => {
     if (document.fullscreenElement && mapPanel.contains(document.fullscreenElement)) {
       await document.exitFullscreen();
     }
-    setCollapsed(true);
-    restore.focus();
-  });
-  restore.addEventListener("click", () => {
-    setCollapsed(false);
-    button.focus();
+    const collapsed = content.classList.toggle("is-map-collapsed");
+    const label = collapsed ? "Развернуть карту" : "Свернуть карту";
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.scrollIntoView({ block: "nearest" });
   });
 })();
 </script>

@@ -29,7 +29,7 @@ for (const row of db.prepare(`
 
 const bookHtml = new Map();
 for (const row of db.prepare(`
-  SELECT DISTINCT books.slug, fragments.id
+  SELECT DISTINCT books.id AS slug, fragments.id
   FROM mentions JOIN fragments ON fragments.id = mentions.fragment_id
   JOIN books ON books.id = fragments.book_id
   WHERE json_extract(fragments.raw_json, '$.content_class') IS NULL

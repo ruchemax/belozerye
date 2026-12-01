@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const db = new DatabaseSync(path.join(root, "data", "belozerye.sqlite"), { readOnly: true });
-const books = db.prepare("SELECT id, slug FROM books").all();
+const books = db.prepare("SELECT id, id AS slug FROM books").all();
 const sourceDocuments = new Map(db.prepare("SELECT book_id, html FROM book_documents").all()
   .map((row) => [row.book_id, row.html]));
 const fragments = db.prepare(`
@@ -34,7 +34,7 @@ for (const fragment of fragments) {
   if (!sourceHtml?.includes(`id="${fragment.source_heading_id}"`)) {
     failures.push(`${fragment.id}: не найден source_heading_id "${fragment.source_heading_id}" в исходном тексте книги.`);
   }
-  const fragmentAnchor = fragment.following_only ? fragment.source_heading_id : fragment.id;
+  const fragmentAnchor = fragment.id;
   if (!finalIds?.has(fragmentAnchor)) {
     failures.push(`${fragment.id}: не найден якорь фрагмента "${fragmentAnchor}" в собранной книге.`);
   }

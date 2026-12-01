@@ -1,1511 +1,1519 @@
 [
   {
-    "id": "aristov",
-    "slug": "aristov",
-    "name": "Аристов",
-    "kind": "place",
-    "longitude": 38.49720333333333,
-    "latitude": 59.487702222222225
-  },
-  {
-    "id": "bezsoloe",
-    "slug": "bezsoloe",
-    "name": "Бессоново",
-    "kind": "place",
-    "longitude": 38.519338964844636,
-    "latitude": 59.30621390179
-  },
-  {
-    "id": "bodaga",
-    "slug": "bodaga",
-    "name": "Бодага",
-    "kind": "place",
-    "longitude": 38.60202333333333,
-    "latitude": 59.19340166666667
-  },
-  {
-    "id": "borisovo",
-    "slug": "borisovo",
-    "name": "Борисово",
-    "kind": "place",
-    "longitude": 38.684164444444,
-    "latitude": 59.368851111111
-  },
-  {
-    "id": "borisovskaya",
-    "slug": "borisovskaya",
-    "name": "Борисовска",
-    "kind": "place",
-    "longitude": 38.593865570235096,
-    "latitude": 59.25037070419734
-  },
-  {
-    "id": "bovynin",
-    "slug": "bovynin",
-    "name": "Бавыкино",
-    "kind": "place",
-    "longitude": 38.5292080532,
-    "latitude": 59.25109714291
-  },
-  {
-    "id": "bronnikovo",
-    "slug": "bronnikovo",
-    "name": "Бронниково",
-    "kind": "place",
-    "longitude": 38.63263102583844,
-    "latitude": 59.389397281773086
-  },
-  {
-    "id": "brykino",
-    "slug": "brykino",
-    "name": "Брыкино",
-    "kind": "place",
-    "longitude": 38.6156811419729,
-    "latitude": 59.37291315845519
-  },
-  {
-    "id": "charoma",
-    "slug": "charoma",
-    "name": "Ильинское",
-    "kind": "place",
-    "longitude": 38.61930449891017,
-    "latitude": 59.34198698819088
-  },
-  {
-    "id": "chyuravskaya-nov",
-    "slug": "chyuravskaya-nov",
-    "name": "Черепаново",
-    "kind": "place",
-    "longitude": 38.497132252102,
-    "latitude": 59.24579591877
-  },
-  {
-    "id": "demsino",
-    "slug": "demsino",
-    "name": "Демсино",
-    "kind": "place",
-    "longitude": 38.631991974964,
-    "latitude": 59.220615390718
-  },
-  {
-    "id": "derevnya-1626-6",
-    "slug": "derevnya-1626-6",
-    "name": "Малая Игая",
-    "kind": "place",
-    "longitude": 38.59451361111111,
-    "latitude": 59.33385916666667
-  },
-  {
-    "id": "derevnya-gnevosheva-na-rechke-na-chyurovke-1626-30",
-    "slug": "derevnya-gnevosheva-na-rechke-na-chyurovke-1626-30",
-    "name": "Гневошева",
-    "kind": "place",
-    "longitude": 38.53885222222222,
-    "latitude": 59.24800694444445
-  },
-  {
-    "id": "derevnya-gorka-na-rechke-na-ulomke-1626-4",
-    "slug": "derevnya-gorka-na-rechke-na-ulomke-1626-4",
-    "name": "Горка",
-    "kind": "place",
-    "longitude": 38.63403689870578,
-    "latitude": 59.39166192433635
-  },
-  {
-    "id": "derevnya-ivashevo-na-rechke-na-ulolmke-1626-2",
-    "slug": "derevnya-ivashevo-na-rechke-na-ulolmke-1626-2",
-    "name": "Ивашево",
-    "kind": "place",
-    "longitude": 38.56749222222223,
-    "latitude": 59.385976666666664
-  },
-  {
-    "id": "derevnya-pochinok-na-rechke-na-chyurovke-1626-34",
-    "slug": "derevnya-pochinok-na-rechke-na-chyurovke-1626-34",
-    "name": "Починок",
-    "kind": "place",
-    "longitude": 38.514536666666665,
-    "latitude": 59.24023444444445
-  },
-  {
-    "id": "derevyanitsa",
-    "slug": "derevyanitsa",
-    "name": "Деревяница",
-    "kind": "place",
-    "longitude": 38.580706465537,
-    "latitude": 59.260429684826
-  },
-  {
-    "id": "drozdovo",
-    "slug": "drozdovo",
-    "name": "Дроздово",
-    "kind": "place",
-    "longitude": 38.51334833333333,
-    "latitude": 59.24258277777778
-  },
-  {
-    "id": "dryugino",
-    "slug": "dryugino",
-    "name": "Дрюгино",
-    "kind": "place",
-    "longitude": 38.581642965152,
-    "latitude": 59.206022745784
-  },
-  {
-    "id": "dubrova",
-    "slug": "dubrova",
-    "name": "Дуброва",
-    "kind": "place",
-    "longitude": 38.618072085008116,
-    "latitude": 59.28662837122232
-  },
-  {
-    "id": "durakov",
-    "slug": "durakov",
-    "name": "Дуракова",
-    "kind": "place",
-    "longitude": 38.542487626406,
-    "latitude": 59.237915807813
-  },
-  {
-    "id": "eltsovo",
-    "slug": "eltsovo",
-    "name": "Ельцово",
-    "kind": "place",
-    "longitude": 38.67295111111111,
-    "latitude": 59.245666666666665
-  },
-  {
-    "id": "eremeevskoe",
-    "slug": "eremeevskoe",
-    "name": "Еремейкова",
-    "kind": "place",
-    "longitude": 38.61678688866656,
-    "latitude": 59.387048439500404
-  },
-  {
-    "id": "fedorkovo",
-    "slug": "fedorkovo",
-    "name": "Федорково",
-    "kind": "place",
-    "longitude": 38.69120132121442,
-    "latitude": 59.260584214634434
-  },
-  {
-    "id": "fedosino",
-    "slug": "fedosino",
-    "name": "Федосьино",
-    "kind": "place",
-    "longitude": 38.60607888888889,
-    "latitude": 59.23082083333333
-  },
-  {
-    "id": "fedotov",
-    "slug": "fedotov",
-    "name": "Федотово",
-    "kind": "place",
-    "longitude": 38.616118924726,
-    "latitude": 59.33365599642
-  },
-  {
-    "id": "fofonovo",
-    "slug": "fofonovo",
-    "name": "Фофоново",
-    "kind": "place",
-    "longitude": 38.639751897659,
-    "latitude": 59.226455382865
-  },
-  {
-    "id": "fomkin",
-    "slug": "fomkin",
-    "name": "Фоминское",
-    "kind": "place",
-    "longitude": 38.61755518326132,
-    "latitude": 59.39350343961982
-  },
-  {
-    "id": "gavrilova",
-    "slug": "gavrilova",
-    "name": "Гаврилова",
-    "kind": "place",
-    "longitude": 38.599179345819124,
-    "latitude": 59.31260717017429
-  },
-  {
-    "id": "golobokovo",
-    "slug": "golobokovo",
-    "name": "Голобоково",
-    "kind": "place",
-    "longitude": 38.625182544040605,
-    "latitude": 59.31967263744232
-  },
-  {
-    "id": "golodyaevo",
-    "slug": "golodyaevo",
-    "name": "Голодяево",
-    "kind": "place",
-    "longitude": 38.533096941051134,
-    "latitude": 59.30718321401318
-  },
-  {
-    "id": "gologuzovo-churovskaya",
-    "slug": "gologuzovo-churovskaya",
-    "name": "Гологузово",
-    "kind": "place",
-    "longitude": 38.553978882105085,
-    "latitude": 59.2889093994616
-  },
-  {
-    "id": "gologuzovo-ugla",
-    "slug": "gologuzovo-ugla",
-    "name": "Гологузово",
-    "kind": "place",
-    "longitude": 38.683430905935,
-    "latitude": 59.362119632962
-  },
-  {
-    "id": "gorka-kolinets-1601",
-    "slug": "gorka-kolinets-1601",
-    "name": "Горка",
-    "kind": "place",
-    "longitude": 38.48285638888889,
-    "latitude": 59.464915000000005
-  },
-  {
-    "id": "grishiev",
-    "slug": "grishiev",
-    "name": "Гришнево",
-    "kind": "place",
-    "longitude": 38.669646617722,
-    "latitude": 59.372900514746
-  },
-  {
-    "id": "gushchino-1601",
-    "slug": "gushchino-1601",
-    "name": "Гущино",
-    "kind": "place",
-    "longitude": 38.680629339632986,
-    "latitude": 59.32417701493313
-  },
-  {
-    "id": "igaya",
-    "slug": "igaya",
-    "name": "Игоя",
-    "kind": "place",
-    "longitude": 38.60088976949621,
-    "latitude": 59.32894598647795
-  },
-  {
-    "id": "igumnovo",
-    "slug": "igumnovo",
-    "name": "Игумново",
-    "kind": "place",
-    "longitude": 38.59526036514663,
-    "latitude": 59.27098940769383
-  },
-  {
-    "id": "ikonnikovo",
-    "slug": "ikonnikovo",
-    "name": "Иконниково",
-    "kind": "place",
-    "longitude": 38.708331094657304,
-    "latitude": 59.293296013342115
-  },
-  {
-    "id": "ilinskaya",
-    "slug": "ilinskaya",
-    "name": "Ильинская",
-    "kind": "place",
-    "longitude": 38.588916406611865,
-    "latitude": 59.22139885150136
-  },
-  {
-    "id": "isakovo",
-    "slug": "isakovo",
-    "name": "Исаково",
-    "kind": "place",
-    "longitude": 38.630717,
-    "latitude": 59.230807
-  },
-  {
-    "id": "ivantsovo",
-    "slug": "ivantsovo",
-    "name": "Иванцово",
-    "kind": "place",
-    "longitude": 38.59802687578,
-    "latitude": 59.214228291884
-  },
-  {
-    "id": "kashievo-1601",
-    "slug": "kashievo-1601",
-    "name": "Кашиево",
-    "kind": "place",
-    "longitude": 38.58320777777778,
-    "latitude": 59.324267222222225
-  },
-  {
-    "id": "kharlamovo",
-    "slug": "kharlamovo",
-    "name": "Харламово",
-    "kind": "place",
-    "longitude": 38.38259628845738,
-    "latitude": 59.11944156069407
-  },
-  {
-    "id": "kislikha-bolshoe",
-    "slug": "kislikha-bolshoe",
-    "name": "Кислиха Большое",
-    "kind": "place",
-    "longitude": 38.70353126602559,
-    "latitude": 59.298588995765186
-  },
-  {
-    "id": "kislikha-maloe",
-    "slug": "kislikha-maloe",
-    "name": "Кислиха Малое",
-    "kind": "place",
-    "longitude": 38.683022840742,
-    "latitude": 59.295535370661
-  },
-  {
-    "id": "knyazhe",
-    "slug": "knyazhe",
-    "name": "Княжая",
-    "kind": "place",
-    "longitude": 38.625600728349,
-    "latitude": 59.381936904157
-  },
-  {
-    "id": "kolyshino",
-    "slug": "kolyshino",
-    "name": "Колышкино",
-    "kind": "place",
-    "longitude": 38.602724440586,
-    "latitude": 59.233521710437
-  },
-  {
-    "id": "koryukino",
-    "slug": "koryukino",
-    "name": "Корюкино",
-    "kind": "place",
-    "longitude": 38.64927222222222,
-    "latitude": 59.21024111111111
-  },
-  {
-    "id": "koshcheevo",
-    "slug": "koshcheevo",
-    "name": "Кощеево",
-    "kind": "place",
-    "longitude": 38.65318638983658,
-    "latitude": 59.39743339743248
-  },
-  {
-    "id": "kotovo",
-    "slug": "kotovo",
-    "name": "Котово",
-    "kind": "place",
-    "longitude": 38.616706944444,
-    "latitude": 59.323998333333
-  },
-  {
-    "id": "krasnoe",
-    "slug": "krasnoe",
-    "name": "Красное",
-    "kind": "place",
-    "longitude": 38.69877086751365,
-    "latitude": 59.31697282679403
-  },
-  {
-    "id": "krushkova",
-    "slug": "krushkova",
-    "name": "Крушкова",
-    "kind": "place",
-    "longitude": 38.585188715999,
-    "latitude": 59.230244749997
-  },
-  {
-    "id": "krushkovo",
-    "slug": "krushkovo",
-    "name": "Крушково",
-    "kind": "place",
-    "longitude": 38.684063307313,
-    "latitude": 59.309785837707
-  },
-  {
-    "id": "krutets",
-    "slug": "krutets",
-    "name": "Крутец",
-    "kind": "place",
-    "longitude": 38.668325664357,
-    "latitude": 59.325033740701
-  },
-  {
-    "id": "kuleberovo",
-    "slug": "kuleberovo",
-    "name": "Кулеберево",
-    "kind": "place",
-    "longitude": 38.62245058268569,
-    "latitude": 59.40302283347853
-  },
-  {
-    "id": "kunino",
-    "slug": "kunino",
-    "name": "Кунино",
-    "kind": "place",
-    "longitude": 38.637973738423,
-    "latitude": 59.249641473872
-  },
-  {
-    "id": "kurgany",
-    "slug": "kurgany",
-    "name": "Курганы",
-    "kind": "place",
-    "longitude": 38.504522929564,
-    "latitude": 59.252392170966
-  },
-  {
-    "id": "kurya",
-    "slug": "kurya",
-    "name": "Курья",
-    "kind": "place",
-    "longitude": 38.665294001712,
-    "latitude": 59.281915917081
-  },
-  {
-    "id": "kusty",
-    "slug": "kusty",
-    "name": "Кусты",
-    "kind": "place",
-    "longitude": 38.596948000039,
-    "latitude": 59.302267133944
-  },
-  {
-    "id": "larino",
-    "slug": "larino",
-    "name": "Заречье",
-    "kind": "place",
-    "longitude": 38.39800805555556,
-    "latitude": 59.13423944444445
-  },
-  {
-    "id": "loshakova",
-    "slug": "loshakova",
-    "name": "Лошакова",
-    "kind": "place",
-    "longitude": 38.487237222222,
-    "latitude": 59.271234166667
-  },
-  {
-    "id": "loshakovo-monastery",
-    "slug": "loshakovo-monastery",
-    "name": "Лошаково",
-    "kind": "place",
-    "longitude": 38.488950555556,
-    "latitude": 59.267807777778
-  },
-  {
-    "id": "lukino",
-    "slug": "lukino",
-    "name": "Лукино",
-    "kind": "place",
-    "longitude": 38.665842777778,
-    "latitude": 59.357072777778
-  },
-  {
-    "id": "lyshkovo",
-    "slug": "lyshkovo",
-    "name": "Лышково",
-    "kind": "place",
-    "longitude": 38.536938207553845,
-    "latitude": 59.301859031708
-  },
-  {
-    "id": "makarovo",
-    "slug": "makarovo",
-    "name": "Макарово",
-    "kind": "place",
-    "longitude": 38.66488194444445,
-    "latitude": 59.17145583333333
-  },
-  {
-    "id": "malchino",
-    "slug": "malchino",
-    "name": "Мальцово",
-    "kind": "place",
-    "longitude": 38.62319300316961,
-    "latitude": 59.38422518872531
-  },
-  {
-    "id": "malgina",
-    "slug": "malgina",
-    "name": "Малгина",
-    "kind": "place",
-    "longitude": 38.56193197476815,
-    "latitude": 59.17989829558425
-  },
-  {
-    "id": "malinukha",
-    "slug": "malinukha",
-    "name": "Малинуха",
-    "kind": "place",
-    "longitude": 38.5251353058004,
-    "latitude": 59.27553439443693
-  },
-  {
-    "id": "medvezhe",
-    "slug": "medvezhe",
-    "name": "Медвежье",
-    "kind": "place",
-    "longitude": 38.65314357051569,
-    "latitude": 59.312316267572726
-  },
-  {
-    "id": "mikhaylovskaya",
-    "slug": "mikhaylovskaya",
-    "name": "Михайловская",
-    "kind": "place",
-    "longitude": 38.605023475131,
-    "latitude": 59.20728225474
-  },
-  {
-    "id": "mizhuevo",
-    "slug": "mizhuevo",
-    "name": "Мижуево",
-    "kind": "place",
-    "longitude": 38.51138438750423,
-    "latitude": 59.270390136373464
-  },
-  {
-    "id": "modenov",
-    "slug": "modenov",
-    "name": "Маденово",
-    "kind": "place",
-    "longitude": 38.653707575756734,
-    "latitude": 59.39057846070307
-  },
-  {
-    "id": "mokrotsyno",
-    "slug": "mokrotsyno",
-    "name": "Мокроцыно",
-    "kind": "place",
-    "longitude": 38.57653210825818,
-    "latitude": 59.29509555727557
-  },
-  {
-    "id": "morshikha",
-    "slug": "morshikha",
-    "name": "Моршиха",
-    "kind": "place",
-    "longitude": 38.617986878633,
-    "latitude": 59.304904567303
-  },
-  {
-    "id": "mys",
-    "slug": "mys",
-    "name": "Мыс",
-    "kind": "place",
-    "longitude": 38.61808472222222,
-    "latitude": 59.19744694444444
-  },
-  {
-    "id": "myshkino",
-    "slug": "myshkino",
-    "name": "Мышкино",
-    "kind": "place",
-    "longitude": 38.53812041079714,
-    "latitude": 59.29243616511374
-  },
-  {
-    "id": "na-shchuche",
-    "slug": "na-shchuche",
-    "name": "Щучье",
-    "kind": "place",
-    "longitude": 38.606849648973046,
-    "latitude": 59.501326303827454
-  },
-  {
-    "id": "nazarovo",
-    "slug": "nazarovo",
-    "name": "Назарово",
-    "kind": "place",
-    "longitude": 38.68363291189458,
-    "latitude": 59.35191830155517
-  },
-  {
-    "id": "norovo",
-    "slug": "norovo",
-    "name": "Норово",
-    "kind": "place",
-    "longitude": 38.650820568758,
-    "latitude": 59.234391903316
-  },
-  {
-    "id": "obukhovo-ugla",
-    "slug": "obukhovo-ugla",
-    "name": "Обухово",
-    "kind": "place",
-    "longitude": 38.553466518638,
-    "latitude": 59.252946069065
-  },
-  {
-    "id": "okatevo",
-    "slug": "okatevo",
-    "name": "Окатьево",
-    "kind": "place",
-    "longitude": 38.660805,
-    "latitude": 59.217753
-  },
-  {
-    "id": "okoemovo",
-    "slug": "okoemovo",
-    "name": "Окоемово",
-    "kind": "place",
-    "longitude": 38.56213215471715,
-    "latitude": 59.304071569826
-  },
-  {
-    "id": "oksenovo",
-    "slug": "oksenovo",
-    "name": "Оксеново",
-    "kind": "place",
-    "longitude": 38.572438330212954,
-    "latitude": 59.311048879286
-  },
-  {
-    "id": "okunevo",
-    "slug": "okunevo",
-    "name": "Окунево",
-    "kind": "place",
-    "longitude": 38.593337500000004,
-    "latitude": 59.62582694444445
-  },
-  {
-    "id": "olekseeva",
-    "slug": "olekseeva",
-    "name": "Олексеева",
-    "kind": "place",
-    "longitude": 38.610264047512,
-    "latitude": 59.343476119048
-  },
-  {
-    "id": "olesheva",
-    "slug": "olesheva",
-    "name": "Олешева",
-    "kind": "place",
-    "longitude": 38.64949472222222,
-    "latitude": 59.18092388888889
-  },
-  {
-    "id": "olkhovets",
-    "slug": "olkhovets",
-    "name": "Ольховец",
-    "kind": "place",
-    "longitude": 38.526000670341,
-    "latitude": 59.232794000003
-  },
-  {
-    "id": "ovinets",
-    "slug": "ovinets",
-    "name": "Овинницы",
-    "kind": "place",
-    "longitude": 38.51734172831,
-    "latitude": 59.234393948576
-  },
-  {
-    "id": "pakhomovo",
-    "slug": "pakhomovo",
-    "name": "Пахомово",
-    "kind": "place",
-    "longitude": 38.67699611111111,
-    "latitude": 59.23803444444445
-  },
-  {
-    "id": "palshmay",
-    "slug": "palshmay",
-    "name": "Палшмай",
-    "kind": "place",
-    "longitude": 38.539063268614,
-    "latitude": 59.234955030864
-  },
-  {
-    "id": "pateryaeva",
-    "slug": "pateryaeva",
-    "name": "Патеряева",
-    "kind": "place",
-    "longitude": 38.64660478842239,
-    "latitude": 59.30143297819697
-  },
-  {
-    "id": "patrekeitsovo",
-    "slug": "patrekeitsovo",
-    "name": "Патрекеицово",
-    "kind": "place",
-    "longitude": 38.658569892811,
-    "latitude": 59.225126176582
-  },
-  {
-    "id": "perkhino",
-    "slug": "perkhino",
-    "name": "Перхино",
-    "kind": "place",
-    "longitude": 38.584302276047104,
-    "latitude": 59.23519643768623
-  },
-  {
-    "id": "peshkov",
-    "slug": "peshkov",
-    "name": "Пешково",
-    "kind": "place",
-    "longitude": 38.698515344165,
-    "latitude": 59.30703218301
-  },
-  {
-    "id": "pestovo",
-    "slug": "pestovo",
-    "name": "Пестово",
-    "kind": "place",
-    "longitude": 38.577618,
-    "latitude": 59.236797
-  },
-  {
-    "id": "pestyushkin",
-    "slug": "pestyushkin",
-    "name": "Пестюшкин",
-    "kind": "place",
-    "longitude": 38.72351472222222,
-    "latitude": 59.26276888888889
-  },
-  {
-    "id": "pirogovo",
-    "slug": "pirogovo",
-    "name": "Пирогово",
-    "kind": "place",
-    "longitude": 38.628310595274,
-    "latitude": 59.207304538318
-  },
-  {
-    "id": "pishchalinskoe",
-    "slug": "pishchalinskoe",
-    "name": "Коленецкий погост",
-    "kind": "place",
-    "longitude": 38.48580603202333,
-    "latitude": 59.468275210289136
-  },
-  {
-    "id": "pleshchakovo",
-    "slug": "pleshchakovo",
-    "name": "Плещаково",
-    "kind": "place",
-    "longitude": 38.67008785907357,
-    "latitude": 59.2766333474311
-  },
-  {
-    "id": "plesnyukovo",
-    "slug": "plesnyukovo",
-    "name": "Плеснюково",
-    "kind": "place",
-    "longitude": 38.672220852991,
-    "latitude": 59.2564815443
-  },
-  {
-    "id": "pochinok-churovskaya",
-    "slug": "pochinok-churovskaya",
-    "name": "Починок",
-    "kind": "place",
-    "longitude": 38.606642720951,
-    "latitude": 59.278595216115
-  },
-  {
-    "id": "pochinok-ugla",
-    "slug": "pochinok-ugla",
-    "name": "Починок",
-    "kind": "place",
-    "longitude": 38.627796726338296,
-    "latitude": 59.369103037541095
-  },
-  {
-    "id": "pogost-rozhestva-bogoroditsy",
-    "slug": "pogost-rozhestva-bogoroditsy",
-    "name": "Чуровский погост",
-    "kind": "place",
-    "longitude": 38.59712075079699,
-    "latitude": 59.25821668965014
-  },
-  {
-    "id": "pograeva",
-    "slug": "pograeva",
-    "name": "Пограева",
-    "kind": "place",
-    "longitude": 38.578724102882,
-    "latitude": 59.253428676873
-  },
-  {
-    "id": "polezhaevo",
-    "slug": "polezhaevo",
-    "name": "Полежаево",
-    "kind": "place",
-    "longitude": 38.63765070832482,
-    "latitude": 59.309437758648414
-  },
-  {
-    "id": "popovskaya",
-    "slug": "popovskaya",
-    "name": "Поповская",
-    "kind": "place",
-    "longitude": 38.607918438013,
-    "latitude": 59.223485668356
-  },
-  {
-    "id": "poteryaevo",
-    "slug": "poteryaevo",
-    "name": "Потеряево",
-    "kind": "place",
-    "longitude": 38.419284552140645,
-    "latitude": 59.13823919403404
-  },
-  {
-    "id": "pryamikovo",
-    "slug": "pryamikovo",
-    "name": "Прямиково",
-    "kind": "place",
-    "longitude": 38.65344745378,
-    "latitude": 59.274917823956
-  },
-  {
-    "id": "pustish-portamoyka-1626-73",
-    "slug": "pustish-portamoyka-1626-73",
-    "name": "Портамойка",
-    "kind": "place",
-    "longitude": 38.57142916666667,
-    "latitude": 59.356411944444446
-  },
-  {
-    "id": "pustosh-agafonova-1626-83",
-    "slug": "pustosh-agafonova-1626-83",
-    "name": "Агафонова",
-    "kind": "place",
-    "longitude": 38.59976944444445,
-    "latitude": 59.32317472222223
-  },
-  {
-    "id": "pustosh-beusovo-1626-65",
-    "slug": "pustosh-beusovo-1626-65",
-    "name": "Беусово",
-    "kind": "place",
-    "longitude": 38.68048712644781,
-    "latitude": 59.34196148344452
-  },
-  {
-    "id": "pustosh-demino-1626-64",
-    "slug": "pustosh-demino-1626-64",
-    "name": "Демино",
-    "kind": "place",
-    "longitude": 38.66299340790796,
-    "latitude": 59.33523086121167
-  },
-  {
-    "id": "pustosh-feoktistova-1626-99",
-    "slug": "pustosh-feoktistova-1626-99",
-    "name": "Феоктистова",
-    "kind": "place",
-    "longitude": 38.52180388888889,
-    "latitude": 59.25276222222222
-  },
-  {
-    "id": "pustosh-ignashkovo-1626-81",
-    "slug": "pustosh-ignashkovo-1626-81",
-    "name": "Игнашково",
-    "kind": "place",
-    "longitude": 38.730255,
-    "latitude": 59.30464222222222
-  },
-  {
-    "id": "pustosh-kuchino-1626-96",
-    "slug": "pustosh-kuchino-1626-96",
-    "name": "Кучино",
-    "kind": "place",
-    "longitude": 38.52431472222222,
-    "latitude": 59.31598805555555
-  },
-  {
-    "id": "pustosh-kvasino-1626-51",
-    "slug": "pustosh-kvasino-1626-51",
-    "name": "Квасино",
-    "kind": "place",
-    "longitude": 38.52192797480235,
-    "latitude": 59.32240702815275
-  },
-  {
-    "id": "pustosh-lodygino-1626-80",
-    "slug": "pustosh-lodygino-1626-80",
-    "name": "Лодыгино",
-    "kind": "place",
-    "longitude": 38.74137916666667,
-    "latitude": 59.31812583333333
-  },
-  {
-    "id": "pustosh-makarovo-1626-77",
-    "slug": "pustosh-makarovo-1626-77",
-    "name": "Макарово",
-    "kind": "place",
-    "longitude": 38.67134194444444,
-    "latitude": 59.358691666666665
-  },
-  {
-    "id": "pustosh-mikitino-1626-100",
-    "slug": "pustosh-mikitino-1626-100",
-    "name": "Микитино",
-    "kind": "place",
-    "longitude": 38.523897777777776,
-    "latitude": 59.257378333333335
-  },
-  {
-    "id": "pustosh-mordvinovo-1626-88",
-    "slug": "pustosh-mordvinovo-1626-88",
-    "name": "Мордвиново",
-    "kind": "place",
-    "longitude": 38.61291083333334,
-    "latitude": 59.378415555555556
-  },
-  {
-    "id": "pustosh-morozovo-1626-91",
-    "slug": "pustosh-morozovo-1626-91",
-    "name": "Морозово",
-    "kind": "place",
-    "longitude": 38.63167027777778,
-    "latitude": 59.39966416666667
-  },
-  {
-    "id": "pustosh-mushkovo-1626-75",
-    "slug": "pustosh-mushkovo-1626-75",
-    "name": "Мушково",
-    "kind": "place",
-    "longitude": 38.586417222222224,
-    "latitude": 59.3594525
-  },
-  {
-    "id": "pustosh-ondronnikovo-1626-49",
-    "slug": "pustosh-ondronnikovo-1626-49",
-    "name": "Ондронниково",
-    "kind": "place",
-    "longitude": 38.517370639109544,
-    "latitude": 59.31092240403865
-  },
-  {
-    "id": "pustosh-retino-1626-50",
-    "slug": "pustosh-retino-1626-50",
-    "name": "Ретино",
-    "kind": "place",
-    "longitude": 38.537009999999995,
-    "latitude": 59.31401833333333
-  },
-  {
-    "id": "pustosh-rzhavitsy-1626-74",
-    "slug": "pustosh-rzhavitsy-1626-74",
-    "name": "Ржавицы",
-    "kind": "place",
-    "longitude": 38.56185028088543,
-    "latitude": 59.33941156494845
-  },
-  {
-    "id": "pustosh-sinitsyno-1626-95",
-    "slug": "pustosh-sinitsyno-1626-95",
-    "name": "Синицыно",
-    "kind": "place",
-    "longitude": 38.542563611111106,
-    "latitude": 59.324757222222225
-  },
-  {
-    "id": "pustosh-stepanovskaya-1626-71",
-    "slug": "pustosh-stepanovskaya-1626-71",
-    "name": "Степановская",
-    "kind": "place",
-    "longitude": 38.64828388888889,
-    "latitude": 59.39013944444444
-  },
-  {
-    "id": "pustosh-stupnevo-1626-85",
-    "slug": "pustosh-stupnevo-1626-85",
-    "name": "Ступнево",
-    "kind": "place",
-    "longitude": 38.67362388888888,
-    "latitude": 59.34691333333333
-  },
-  {
-    "id": "pustosh-zakharko-1626-57",
-    "slug": "pustosh-zakharko-1626-57",
-    "name": "Захарко",
-    "kind": "place",
-    "longitude": 38.64557222222222,
-    "latitude": 59.32625194444445
-  },
-  {
-    "id": "putilovo-1559",
-    "slug": "putilovo-1559",
-    "name": "Путилово",
-    "kind": "place",
-    "longitude": 38.716885000000005,
-    "latitude": 59.299371944444445
-  },
-  {
-    "id": "ramene",
-    "slug": "ramene",
-    "name": "Раменье",
-    "kind": "place",
-    "longitude": 38.490862222222226,
-    "latitude": 59.482280555555555
-  },
-  {
-    "id": "rameshka-charomsky-1559",
-    "slug": "rameshka-charomsky-1559",
-    "name": "Рамешка",
-    "kind": "place",
-    "longitude": 38.67952661131606,
-    "latitude": 59.31935230045218
-  },
-  {
-    "id": "rameshka-churovskaya-2",
-    "slug": "rameshka-churovskaya-2",
-    "name": "Рамешка",
-    "kind": "place",
-    "longitude": 38.544701725874,
-    "latitude": 59.276277342843
-  },
-  {
-    "id": "rodino",
-    "slug": "rodino",
-    "name": "Родино",
-    "kind": "place",
-    "longitude": 38.692235514204,
-    "latitude": 59.334326958565
-  },
-  {
-    "id": "romanovo",
-    "slug": "romanovo",
-    "name": "Романницово",
-    "kind": "place",
-    "longitude": 38.67039783347303,
-    "latitude": 59.39424836303735
-  },
-  {
-    "id": "romanovskoe",
-    "slug": "romanovskoe",
-    "name": "Дупелнево",
-    "kind": "place",
-    "longitude": 38.6769706185585,
-    "latitude": 59.37986582844292
-  },
-  {
-    "id": "rozbuy",
-    "slug": "rozbuy",
-    "name": "Розбуй",
-    "kind": "place",
-    "longitude": 38.629692317229,
-    "latitude": 59.273651407198
-  },
-  {
-    "id": "rublevo",
-    "slug": "rublevo",
-    "name": "Рублево",
-    "kind": "place",
-    "longitude": 38.556275465268726,
-    "latitude": 59.296938368077
-  },
-  {
-    "id": "samsonitsa",
-    "slug": "samsonitsa",
-    "name": "Самсоница",
-    "kind": "place",
-    "longitude": 38.65394892031228,
-    "latitude": 59.303772352596724
-  },
-  {
-    "id": "saunkin",
-    "slug": "saunkin",
-    "name": "Савунино",
-    "kind": "place",
-    "longitude": 38.63237256218063,
-    "latitude": 59.40598543911247
-  },
-  {
-    "id": "savinskoe",
-    "slug": "savinskoe",
-    "name": "Большой Двор",
-    "kind": "place",
-    "longitude": 38.501903434035476,
-    "latitude": 59.46121679286509
-  },
-  {
-    "id": "selishche",
-    "slug": "selishche",
-    "name": "Селище",
-    "kind": "place",
-    "longitude": 38.40255138888889,
-    "latitude": 59.13588638888889
-  },
-  {
-    "id": "selittskoe",
-    "slug": "selittskoe",
-    "name": "Селитцкое",
-    "kind": "place",
-    "longitude": 38.66238495114125,
-    "latitude": 59.263324268406706
-  },
-  {
-    "id": "selivanov",
-    "slug": "selivanov",
-    "name": "Селиваново",
-    "kind": "place",
-    "longitude": 38.7122984981,
-    "latitude": 59.30498200171
-  },
-  {
-    "id": "seltsa",
-    "slug": "seltsa",
-    "name": "Сельцо",
-    "kind": "place",
-    "longitude": 38.55942,
-    "latitude": 59.245379
-  },
-  {
-    "id": "semkino",
-    "slug": "semkino",
-    "name": "Семкино",
-    "kind": "place",
-    "longitude": 38.642690452626,
-    "latitude": 59.245274078959
-  },
-  {
-    "id": "shevyrino",
-    "slug": "shevyrino",
-    "name": "Шедрино",
-    "kind": "place",
-    "longitude": 38.62753277777778,
-    "latitude": 59.35251944444445
-  },
-  {
-    "id": "sintsovskoe",
-    "slug": "sintsovskoe",
-    "name": "Синцово",
-    "kind": "place",
-    "longitude": 38.56954909379405,
-    "latitude": 59.303753054636
-  },
-  {
-    "id": "skorynino-1601",
-    "slug": "skorynino-1601",
-    "name": "Скорынино",
-    "kind": "place",
-    "longitude": 38.62638235517279,
-    "latitude": 59.32777666205931
-  },
-  {
-    "id": "slizovo",
-    "slug": "slizovo",
-    "name": "Слизово",
-    "kind": "place",
-    "longitude": 38.628025005843,
-    "latitude": 59.215336462431
-  },
-  {
-    "id": "sobolkino-1601",
-    "slug": "sobolkino-1601",
-    "name": "Соболькино",
-    "kind": "place",
-    "longitude": 38.56918166666667,
-    "latitude": 59.3224425
-  },
-  {
-    "id": "sofonovo",
-    "slug": "sofonovo",
-    "name": "Кистенева",
-    "kind": "place",
-    "longitude": 38.536953001678,
-    "latitude": 59.243234411648
-  },
-  {
-    "id": "sogareva",
-    "slug": "sogareva",
-    "name": "Согарева",
-    "kind": "place",
-    "longitude": 38.614929,
-    "latitude": 59.20847
-  },
-  {
-    "id": "sokolovo",
-    "slug": "sokolovo",
-    "name": "Соколово",
-    "kind": "place",
-    "longitude": 38.60397722076004,
-    "latitude": 59.38042664198932
-  },
-  {
-    "id": "sosnovka",
-    "slug": "sosnovka",
-    "name": "Сосновка",
-    "kind": "place",
-    "longitude": 38.744122534482,
-    "latitude": 59.26657177878
-  },
-  {
-    "id": "sosnovka-monastery",
-    "slug": "sosnovka-monastery",
-    "name": "Сосновка",
-    "kind": "place",
-    "longitude": 38.55041567094866,
-    "latitude": 59.308406265290415
-  },
-  {
-    "id": "staraya",
-    "slug": "staraya",
-    "name": "Старая",
-    "kind": "place",
-    "longitude": 38.58587597994248,
-    "latitude": 59.243826206812344
-  },
-  {
-    "id": "stepanovskaya-kolinets-1601",
-    "slug": "stepanovskaya-kolinets-1601",
-    "name": "Степановская",
-    "kind": "place",
-    "longitude": 38.50376797980221,
-    "latitude": 59.47265086971407
-  },
-  {
-    "id": "stikino",
-    "slug": "stikino",
-    "name": "Стикино",
-    "kind": "place",
-    "longitude": 38.62454861111111,
-    "latitude": 59.29963944444444
-  },
-  {
-    "id": "svatkova",
-    "slug": "svatkova",
-    "name": "Сваткова",
-    "kind": "place",
-    "longitude": 38.673382947963695,
-    "latitude": 59.30669888800469
-  },
-  {
-    "id": "syromyatkino",
-    "slug": "syromyatkino",
-    "name": "Сыромяткино",
-    "kind": "place",
-    "longitude": 38.69726916666667,
-    "latitude": 59.27543972222222
-  },
-  {
-    "id": "tarasova",
-    "slug": "tarasova",
-    "name": "Тарасова",
-    "kind": "place",
-    "longitude": 38.630893055556,
-    "latitude": 59.341364444444
-  },
-  {
-    "id": "telyatnik",
-    "slug": "telyatnik",
-    "name": "Телятник",
-    "kind": "place",
-    "longitude": 38.591763281856295,
-    "latitude": 59.36407852861947
-  },
-  {
-    "id": "timoshin",
-    "slug": "timoshin",
-    "name": "Тимшино",
-    "kind": "place",
-    "longitude": 38.65849111111111,
-    "latitude": 59.34725527777778
-  },
-  {
-    "id": "troshino",
-    "slug": "troshino",
-    "name": "Трошино",
-    "kind": "place",
-    "longitude": 38.65449627988843,
-    "latitude": 59.29866660543527
-  },
-  {
-    "id": "trufonovo",
-    "slug": "trufonovo",
-    "name": "Труфоново",
-    "kind": "place",
-    "longitude": 38.646785555556,
-    "latitude": 59.240304444444
-  },
-  {
-    "id": "u-pogosta-zh-na-tserkovnoy-zemle-pochinok-kolovin-1626-13",
-    "slug": "u-pogosta-zh-na-tserkovnoy-zemle-pochinok-kolovin-1626-13",
-    "name": "Коловин",
-    "kind": "place",
-    "longitude": 38.51989138888889,
-    "latitude": 59.24543888888889
-  },
-  {
-    "id": "ulushkovo",
-    "slug": "ulushkovo",
-    "name": "Улушково",
-    "kind": "place",
-    "longitude": 38.608208878946,
-    "latitude": 59.263018026204
-  },
-  {
-    "id": "uzedi-1601",
-    "slug": "uzedi-1601",
-    "name": "Узеди",
-    "kind": "place",
-    "longitude": 38.625303055555555,
-    "latitude": 59.41339472222222
-  },
-  {
-    "id": "vasileva",
-    "slug": "vasileva",
-    "name": "Василева",
-    "kind": "place",
-    "longitude": 38.55031246653816,
-    "latitude": 59.26748222598161
-  },
-  {
-    "id": "vladychna",
-    "slug": "vladychna",
-    "name": "Владычна",
-    "kind": "place",
-    "longitude": 38.63922222222222,
-    "latitude": 59.23456055555556
-  },
-  {
-    "id": "voroshnino",
-    "slug": "voroshnino",
-    "name": "Верещагино",
-    "kind": "place",
-    "longitude": 38.51090583333333,
-    "latitude": 59.26199444444445
-  },
-  {
-    "id": "vysokoe-churovskaya",
-    "slug": "vysokoe-churovskaya",
-    "name": "Высокое",
-    "kind": "place",
-    "longitude": 38.5399047625182,
-    "latitude": 59.26059931817133
-  },
-  {
-    "id": "vysokoe-ugla",
-    "slug": "vysokoe-ugla",
+    "id": "00001",
+    "slug": "00001",
     "name": "Высокое",
     "kind": "place",
     "longitude": 38.568927065609,
     "latitude": 59.342859513493
   },
   {
-    "id": "yakulkino",
-    "slug": "yakulkino",
-    "name": "Якулкино",
+    "id": "00002",
+    "slug": "00002",
+    "name": "Крушково",
     "kind": "place",
-    "longitude": 38.622384155993,
-    "latitude": 59.2399408258
+    "longitude": 38.684063307313,
+    "latitude": 59.309785837707
   },
   {
-    "id": "yakunino-monastery",
-    "slug": "yakunino-monastery",
-    "name": "Якунино",
+    "id": "00003",
+    "slug": "00003",
+    "name": "Чуровский погост",
     "kind": "place",
-    "longitude": 38.54718209902615,
-    "latitude": 59.31914725636469
+    "longitude": 38.59712075079699,
+    "latitude": 59.25821668965014
   },
   {
-    "id": "yartsova",
-    "slug": "yartsova",
-    "name": "Ярцова",
+    "id": "00004",
+    "slug": "00004",
+    "name": "Синцово",
     "kind": "place",
-    "longitude": 38.629989607129,
-    "latitude": 59.242861068968
+    "longitude": 38.56954909379405,
+    "latitude": 59.303753054636
   },
   {
-    "id": "zaopoche",
-    "slug": "zaopoche",
+    "id": "00005",
+    "slug": "00005",
+    "name": "Окоемово",
+    "kind": "place",
+    "longitude": 38.56213215471715,
+    "latitude": 59.304071569826
+  },
+  {
+    "id": "00006",
+    "slug": "00006",
+    "name": "Перхино",
+    "kind": "place",
+    "longitude": 38.584302276047104,
+    "latitude": 59.23519643768623
+  },
+  {
+    "id": "00007",
+    "slug": "00007",
+    "name": "Пестово",
+    "kind": "place",
+    "longitude": 38.577618,
+    "latitude": 59.236797
+  },
+  {
+    "id": "00008",
+    "slug": "00008",
+    "name": "Сельцо",
+    "kind": "place",
+    "longitude": 38.55942,
+    "latitude": 59.245379
+  },
+  {
+    "id": "00009",
+    "slug": "00009",
+    "name": "Овинницы",
+    "kind": "place",
+    "longitude": 38.51734172831,
+    "latitude": 59.234393948576
+  },
+  {
+    "id": "00010",
+    "slug": "00010",
+    "name": "Кистенева",
+    "kind": "place",
+    "longitude": 38.536953001678,
+    "latitude": 59.243234411648
+  },
+  {
+    "id": "00011",
+    "slug": "00011",
+    "name": "Черепаново",
+    "kind": "place",
+    "longitude": 38.497132252102,
+    "latitude": 59.24579591877
+  },
+  {
+    "id": "00012",
+    "slug": "00012",
+    "name": "Иванцово",
+    "kind": "place",
+    "longitude": 38.59802687578,
+    "latitude": 59.214228291884
+  },
+  {
+    "id": "00013",
+    "slug": "00013",
+    "name": "Колышкино",
+    "kind": "place",
+    "longitude": 38.602724440586,
+    "latitude": 59.233521710437
+  },
+  {
+    "id": "00014",
+    "slug": "00014",
+    "name": "Ильинское",
+    "kind": "place",
+    "longitude": 38.61930449891017,
+    "latitude": 59.34198698819088
+  },
+  {
+    "id": "00015",
+    "slug": "00015",
+    "name": "Тарасова",
+    "kind": "place",
+    "longitude": 38.630893055556,
+    "latitude": 59.341364444444
+  },
+  {
+    "id": "00018",
+    "slug": "00018",
+    "name": "Заречье",
+    "kind": "place",
+    "longitude": 38.39800805555556,
+    "latitude": 59.13423944444445
+  },
+  {
+    "id": "00019",
+    "slug": "00019",
+    "name": "Селище",
+    "kind": "place",
+    "longitude": 38.40255138888889,
+    "latitude": 59.13588638888889
+  },
+  {
+    "id": "00020",
+    "slug": "00020",
+    "name": "Потеряево",
+    "kind": "place",
+    "longitude": 38.419284552140645,
+    "latitude": 59.13823919403404
+  },
+  {
+    "id": "00022",
+    "slug": "00022",
+    "name": "Окунево",
+    "kind": "place",
+    "longitude": 38.593337500000004,
+    "latitude": 59.62582694444445
+  },
+  {
+    "id": "00023",
+    "slug": "00023",
+    "name": "Коленецкий погост",
+    "kind": "place",
+    "longitude": 38.48580603202333,
+    "latitude": 59.468275210289136
+  },
+  {
+    "id": "00024",
+    "slug": "00024",
+    "name": "Большой Двор",
+    "kind": "place",
+    "longitude": 38.501903434035476,
+    "latitude": 59.46121679286509
+  },
+  {
+    "id": "00025",
+    "slug": "00025",
+    "name": "Раменье",
+    "kind": "place",
+    "longitude": 38.490862222222226,
+    "latitude": 59.482280555555555
+  },
+  {
+    "id": "00027",
+    "slug": "00027",
+    "name": "Еремейкова",
+    "kind": "place",
+    "longitude": 38.61678688866656,
+    "latitude": 59.387048439500404
+  },
+  {
+    "id": "00028",
+    "slug": "00028",
+    "name": "Мальцово",
+    "kind": "place",
+    "longitude": 38.62319300316961,
+    "latitude": 59.38422518872531
+  },
+  {
+    "id": "00029",
+    "slug": "00029",
+    "name": "Княжая",
+    "kind": "place",
+    "longitude": 38.625600728349,
+    "latitude": 59.381936904157
+  },
+  {
+    "id": "00030",
+    "slug": "00030",
+    "name": "Соколово",
+    "kind": "place",
+    "longitude": 38.60397722076004,
+    "latitude": 59.38042664198932
+  },
+  {
+    "id": "00031",
+    "slug": "00031",
+    "name": "Брыкино",
+    "kind": "place",
+    "longitude": 38.6156811419729,
+    "latitude": 59.37291315845519
+  },
+  {
+    "id": "00032",
+    "slug": "00032",
+    "name": "Лукино",
+    "kind": "place",
+    "longitude": 38.665842777778,
+    "latitude": 59.357072777778
+  },
+  {
+    "id": "00033",
+    "slug": "00033",
+    "name": "Дупелнево",
+    "kind": "place",
+    "longitude": 38.6769706185585,
+    "latitude": 59.37986582844292
+  },
+  {
+    "id": "00034",
+    "slug": "00034",
+    "name": "Романницово",
+    "kind": "place",
+    "longitude": 38.67039783347303,
+    "latitude": 59.39424836303735
+  },
+  {
+    "id": "00035",
+    "slug": "00035",
+    "name": "Кощеево",
+    "kind": "place",
+    "longitude": 38.65318638983658,
+    "latitude": 59.39743339743248
+  },
+  {
+    "id": "00036",
+    "slug": "00036",
+    "name": "Бронниково",
+    "kind": "place",
+    "longitude": 38.63263102583844,
+    "latitude": 59.389397281773086
+  },
+  {
+    "id": "00038",
+    "slug": "00038",
     "name": "Почка",
     "kind": "place",
     "longitude": 38.374473774286514,
     "latitude": 59.11473189465352
   },
   {
-    "id": "zapogostye",
-    "slug": "zapogostye",
+    "id": "00039",
+    "slug": "00039",
+    "name": "Дуракова",
+    "kind": "place",
+    "longitude": 38.542487626406,
+    "latitude": 59.237915807813
+  },
+  {
+    "id": "00040",
+    "slug": "00040",
+    "name": "Бавыкино",
+    "kind": "place",
+    "longitude": 38.5292080532,
+    "latitude": 59.25109714291
+  },
+  {
+    "id": "00041",
+    "slug": "00041",
+    "name": "Обухово",
+    "kind": "place",
+    "longitude": 38.553466518638,
+    "latitude": 59.252946069065
+  },
+  {
+    "id": "00042",
+    "slug": "00042",
+    "name": "Курганы",
+    "kind": "place",
+    "longitude": 38.504522929564,
+    "latitude": 59.252392170966
+  },
+  {
+    "id": "00043",
+    "slug": "00043",
+    "name": "Мижуево",
+    "kind": "place",
+    "longitude": 38.51138438750423,
+    "latitude": 59.270390136373464
+  },
+  {
+    "id": "00044",
+    "slug": "00044",
+    "name": "Верещагино",
+    "kind": "place",
+    "longitude": 38.51090583333333,
+    "latitude": 59.26199444444445
+  },
+  {
+    "id": "00045",
+    "slug": "00045",
+    "name": "Голодяево",
+    "kind": "place",
+    "longitude": 38.533096941051134,
+    "latitude": 59.30718321401318
+  },
+  {
+    "id": "00046",
+    "slug": "00046",
+    "name": "Бессоново",
+    "kind": "place",
+    "longitude": 38.519338964844636,
+    "latitude": 59.30621390179
+  },
+  {
+    "id": "00047",
+    "slug": "00047",
+    "name": "Оксеново",
+    "kind": "place",
+    "longitude": 38.572438330212954,
+    "latitude": 59.311048879286
+  },
+  {
+    "id": "00051",
+    "slug": "00051",
+    "name": "Аристов",
+    "kind": "place",
+    "longitude": 38.49720333333333,
+    "latitude": 59.487702222222225
+  },
+  {
+    "id": "00052",
+    "slug": "00052",
+    "name": "Щучье",
+    "kind": "place",
+    "longitude": 38.606849648973046,
+    "latitude": 59.501326303827454
+  },
+  {
+    "id": "00053",
+    "slug": "00053",
+    "name": "Котово",
+    "kind": "place",
+    "longitude": 38.616706944444,
+    "latitude": 59.323998333333
+  },
+  {
+    "id": "00055",
+    "slug": "00055",
+    "name": "Пешково",
+    "kind": "place",
+    "longitude": 38.698515344165,
+    "latitude": 59.30703218301
+  },
+  {
+    "id": "00057",
+    "slug": "00057",
+    "name": "Крутец",
+    "kind": "place",
+    "longitude": 38.668325664357,
+    "latitude": 59.325033740701
+  },
+  {
+    "id": "00058",
+    "slug": "00058",
+    "name": "Родино",
+    "kind": "place",
+    "longitude": 38.692235514204,
+    "latitude": 59.334326958565
+  },
+  {
+    "id": "00060",
+    "slug": "00060",
+    "name": "Назарово",
+    "kind": "place",
+    "longitude": 38.68363291189458,
+    "latitude": 59.35191830155517
+  },
+  {
+    "id": "00061",
+    "slug": "00061",
+    "name": "Тимшино",
+    "kind": "place",
+    "longitude": 38.65849111111111,
+    "latitude": 59.34725527777778
+  },
+  {
+    "id": "00062",
+    "slug": "00062",
+    "name": "Борисово",
+    "kind": "place",
+    "longitude": 38.684164444444,
+    "latitude": 59.368851111111
+  },
+  {
+    "id": "00063",
+    "slug": "00063",
+    "name": "Гришнево",
+    "kind": "place",
+    "longitude": 38.669646617722,
+    "latitude": 59.372900514746
+  },
+  {
+    "id": "00064",
+    "slug": "00064",
+    "name": "Красное",
+    "kind": "place",
+    "longitude": 38.69877086751365,
+    "latitude": 59.31697282679403
+  },
+  {
+    "id": "00065",
+    "slug": "00065",
+    "name": "Игоя",
+    "kind": "place",
+    "longitude": 38.60088976949621,
+    "latitude": 59.32894598647795
+  },
+  {
+    "id": "00066",
+    "slug": "00066",
+    "name": "Федотово",
+    "kind": "place",
+    "longitude": 38.616118924726,
+    "latitude": 59.33365599642
+  },
+  {
+    "id": "00068",
+    "slug": "00068",
+    "name": "Шедрино",
+    "kind": "place",
+    "longitude": 38.62753277777778,
+    "latitude": 59.35251944444445
+  },
+  {
+    "id": "00072",
+    "slug": "00072",
+    "name": "Телятник",
+    "kind": "place",
+    "longitude": 38.591763281856295,
+    "latitude": 59.36407852861947
+  },
+  {
+    "id": "00073",
+    "slug": "00073",
+    "name": "Фоминское",
+    "kind": "place",
+    "longitude": 38.61755518326132,
+    "latitude": 59.39350343961982
+  },
+  {
+    "id": "00074",
+    "slug": "00074",
+    "name": "Маденово",
+    "kind": "place",
+    "longitude": 38.653707575756734,
+    "latitude": 59.39057846070307
+  },
+  {
+    "id": "00075",
+    "slug": "00075",
+    "name": "Починок",
+    "kind": "place",
+    "longitude": 38.627796726338296,
+    "latitude": 59.369103037541095
+  },
+  {
+    "id": "00076",
+    "slug": "00076",
+    "name": "Дроздово",
+    "kind": "place",
+    "longitude": 38.51334833333333,
+    "latitude": 59.24258277777778
+  },
+  {
+    "id": "00078",
+    "slug": "00078",
+    "name": "Кулеберево",
+    "kind": "place",
+    "longitude": 38.62245058268569,
+    "latitude": 59.40302283347853
+  },
+  {
+    "id": "00079",
+    "slug": "00079",
+    "name": "Савунино",
+    "kind": "place",
+    "longitude": 38.63237256218063,
+    "latitude": 59.40598543911247
+  },
+  {
+    "id": "00086",
+    "slug": "00086",
+    "name": "Голобоково",
+    "kind": "place",
+    "longitude": 38.625182544040605,
+    "latitude": 59.31967263744232
+  },
+  {
+    "id": "00087",
+    "slug": "00087",
+    "name": "Селиваново",
+    "kind": "place",
+    "longitude": 38.7122984981,
+    "latitude": 59.30498200171
+  },
+  {
+    "id": "00090",
+    "slug": "00090",
+    "name": "Поповская",
+    "kind": "place",
+    "longitude": 38.607918438013,
+    "latitude": 59.223485668356
+  },
+  {
+    "id": "00091",
+    "slug": "00091",
+    "name": "Крушкова",
+    "kind": "place",
+    "longitude": 38.585188715999,
+    "latitude": 59.230244749997
+  },
+  {
+    "id": "00092",
+    "slug": "00092",
+    "name": "Михайловская",
+    "kind": "place",
+    "longitude": 38.605023475131,
+    "latitude": 59.20728225474
+  },
+  {
+    "id": "00094",
+    "slug": "00094",
+    "name": "Ильинская",
+    "kind": "place",
+    "longitude": 38.588916406611865,
+    "latitude": 59.22139885150136
+  },
+  {
+    "id": "00096",
+    "slug": "00096",
+    "name": "Малгина",
+    "kind": "place",
+    "longitude": 38.56193197476815,
+    "latitude": 59.17989829558425
+  },
+  {
+    "id": "00098",
+    "slug": "00098",
+    "name": "Пирогово",
+    "kind": "place",
+    "longitude": 38.628310595274,
+    "latitude": 59.207304538318
+  },
+  {
+    "id": "00099",
+    "slug": "00099",
+    "name": "Слизово",
+    "kind": "place",
+    "longitude": 38.628025005843,
+    "latitude": 59.215336462431
+  },
+  {
+    "id": "00102",
+    "slug": "00102",
+    "name": "Селитцкое",
+    "kind": "place",
+    "longitude": 38.66238495114125,
+    "latitude": 59.263324268406706
+  },
+  {
+    "id": "00103",
+    "slug": "00103",
+    "name": "Палшмай",
+    "kind": "place",
+    "longitude": 38.539063268614,
+    "latitude": 59.234955030864
+  },
+  {
+    "id": "00105",
+    "slug": "00105",
+    "name": "Патрекеицово",
+    "kind": "place",
+    "longitude": 38.658569892811,
+    "latitude": 59.225126176582
+  },
+  {
+    "id": "00106",
+    "slug": "00106",
+    "name": "Фофоново",
+    "kind": "place",
+    "longitude": 38.639751897659,
+    "latitude": 59.226455382865
+  },
+  {
+    "id": "00107",
+    "slug": "00107",
+    "name": "Труфаново",
+    "kind": "place",
+    "longitude": 38.646785555556,
+    "latitude": 59.240304444444
+  },
+  {
+    "id": "00108",
+    "slug": "00108",
+    "name": "Ольховец",
+    "kind": "place",
+    "longitude": 38.526000670341,
+    "latitude": 59.232794000003
+  },
+  {
+    "id": "00109",
+    "slug": "00109",
+    "name": "Якункино",
+    "kind": "place",
+    "longitude": 38.622384155993,
+    "latitude": 59.2399408258
+  },
+  {
+    "id": "00110",
+    "slug": "00110",
+    "name": "Сосновка",
+    "kind": "place",
+    "longitude": 38.744122534482,
+    "latitude": 59.26657177878
+  },
+  {
+    "id": "00111",
+    "slug": "00111",
+    "name": "Федорково",
+    "kind": "place",
+    "longitude": 38.69120132121442,
+    "latitude": 59.260584214634434
+  },
+  {
+    "id": "00113",
+    "slug": "00113",
+    "name": "Кукино",
+    "kind": "place",
+    "longitude": 38.637973738423,
+    "latitude": 59.249641473872
+  },
+  {
+    "id": "00114",
+    "slug": "00114",
+    "name": "Ярцова",
+    "kind": "place",
+    "longitude": 38.629989607129,
+    "latitude": 59.242861068968
+  },
+  {
+    "id": "00115",
+    "slug": "00115",
+    "name": "Семкино",
+    "kind": "place",
+    "longitude": 38.642690452626,
+    "latitude": 59.245274078959
+  },
+  {
+    "id": "00118",
+    "slug": "00118",
+    "name": "Плеснюково",
+    "kind": "place",
+    "longitude": 38.672220852991,
+    "latitude": 59.2564815443
+  },
+  {
+    "id": "00119",
+    "slug": "00119",
+    "name": "Сагарева",
+    "kind": "place",
+    "longitude": 38.614929,
+    "latitude": 59.20847
+  },
+  {
+    "id": "00120",
+    "slug": "00120",
+    "name": "Дрюгино",
+    "kind": "place",
+    "longitude": 38.581642965152,
+    "latitude": 59.206022745784
+  },
+  {
+    "id": "00121",
+    "slug": "00121",
+    "name": "Исаково",
+    "kind": "place",
+    "longitude": 38.630717,
+    "latitude": 59.230807
+  },
+  {
+    "id": "00122",
+    "slug": "00122",
+    "name": "Старое",
+    "kind": "place",
+    "longitude": 38.58587597994248,
+    "latitude": 59.243826206812344
+  },
+  {
+    "id": "00123",
+    "slug": "00123",
+    "name": "Борисовское",
+    "kind": "place",
+    "longitude": 38.593865570235096,
+    "latitude": 59.25037070419734
+  },
+  {
+    "id": "00124",
+    "slug": "00124",
+    "name": "Пограева",
+    "kind": "place",
+    "longitude": 38.578724102882,
+    "latitude": 59.253428676873
+  },
+  {
+    "id": "00126",
+    "slug": "00126",
+    "name": "Высокое",
+    "kind": "place",
+    "longitude": 38.5399047625182,
+    "latitude": 59.26059931817133
+  },
+  {
+    "id": "00127",
+    "slug": "00127",
+    "name": "Деревнищи",
+    "kind": "place",
+    "longitude": 38.580706465537,
+    "latitude": 59.260429684826
+  },
+  {
+    "id": "00128",
+    "slug": "00128",
+    "name": "Улошково",
+    "kind": "place",
+    "longitude": 38.608208878946,
+    "latitude": 59.263018026204
+  },
+  {
+    "id": "00129",
+    "slug": "00129",
+    "name": "Игумново",
+    "kind": "place",
+    "longitude": 38.59526036514663,
+    "latitude": 59.27098940769383
+  },
+  {
+    "id": "00130",
+    "slug": "00130",
+    "name": "Малинуха",
+    "kind": "place",
+    "longitude": 38.5251353058004,
+    "latitude": 59.27553439443693
+  },
+  {
+    "id": "00131",
+    "slug": "00131",
+    "name": "Васильева",
+    "kind": "place",
+    "longitude": 38.55031246653816,
+    "latitude": 59.26748222598161
+  },
+  {
+    "id": "00132",
+    "slug": "00132",
+    "name": "Починки",
+    "kind": "place",
+    "longitude": 38.606642720951,
+    "latitude": 59.278595216115
+  },
+  {
+    "id": "00133",
+    "slug": "00133",
+    "name": "Дуброва",
+    "kind": "place",
+    "longitude": 38.618072085008116,
+    "latitude": 59.28662837122232
+  },
+  {
+    "id": "00134",
+    "slug": "00134",
+    "name": "Моршихино",
+    "kind": "place",
+    "longitude": 38.617986878633,
+    "latitude": 59.304904567303
+  },
+  {
+    "id": "00135",
+    "slug": "00135",
+    "name": "Полежаево",
+    "kind": "place",
+    "longitude": 38.63765070832482,
+    "latitude": 59.309437758648414
+  },
+  {
+    "id": "00136",
+    "slug": "00136",
+    "name": "Медвежье",
+    "kind": "place",
+    "longitude": 38.65314357051569,
+    "latitude": 59.312316267572726
+  },
+  {
+    "id": "00137",
+    "slug": "00137",
+    "name": "Сваткова",
+    "kind": "place",
+    "longitude": 38.673382947963695,
+    "latitude": 59.30669888800469
+  },
+  {
+    "id": "00138",
+    "slug": "00138",
+    "name": "Потеряева",
+    "kind": "place",
+    "longitude": 38.64660478842239,
+    "latitude": 59.30143297819697
+  },
+  {
+    "id": "00140",
+    "slug": "00140",
+    "name": "Гаврино",
+    "kind": "place",
+    "longitude": 38.599179345819124,
+    "latitude": 59.31260717017429
+  },
+  {
+    "id": "00141",
+    "slug": "00141",
+    "name": "Кусты",
+    "kind": "place",
+    "longitude": 38.596948000039,
+    "latitude": 59.302267133944
+  },
+  {
+    "id": "00143",
+    "slug": "00143",
+    "name": "Мокроцыно",
+    "kind": "place",
+    "longitude": 38.57653210825818,
+    "latitude": 59.29509555727557
+  },
+  {
+    "id": "00144",
+    "slug": "00144",
+    "name": "Рублево",
+    "kind": "place",
+    "longitude": 38.556275465268726,
+    "latitude": 59.296938368077
+  },
+  {
+    "id": "00145",
+    "slug": "00145",
+    "name": "Мышкино",
+    "kind": "place",
+    "longitude": 38.53812041079714,
+    "latitude": 59.29243616511374
+  },
+  {
+    "id": "00146",
+    "slug": "00146",
+    "name": "Лысково",
+    "kind": "place",
+    "longitude": 38.536938207553845,
+    "latitude": 59.301859031708
+  },
+  {
+    "id": "00147",
+    "slug": "00147",
+    "name": "Рамешка",
+    "kind": "place",
+    "longitude": 38.544701725874,
+    "latitude": 59.276277342843
+  },
+  {
+    "id": "00148",
+    "slug": "00148",
+    "name": "Трошино",
+    "kind": "place",
+    "longitude": 38.65449627988843,
+    "latitude": 59.29866660543527
+  },
+  {
+    "id": "00149",
+    "slug": "00149",
+    "name": "Разбуй",
+    "kind": "place",
+    "longitude": 38.629692317229,
+    "latitude": 59.273651407198
+  },
+  {
+    "id": "00151",
+    "slug": "00151",
+    "name": "Самсоница",
+    "kind": "place",
+    "longitude": 38.65394892031228,
+    "latitude": 59.303772352596724
+  },
+  {
+    "id": "00153",
+    "slug": "00153",
+    "name": "Лошакова",
+    "kind": "place",
+    "longitude": 38.487237222222,
+    "latitude": 59.271234166667
+  },
+  {
+    "id": "00159",
+    "slug": "00159",
+    "name": "Гологузово",
+    "kind": "place",
+    "longitude": 38.683430905935,
+    "latitude": 59.362119632962
+  },
+  {
+    "id": "00160",
+    "slug": "00160",
+    "name": "Гологузово",
+    "kind": "place",
+    "longitude": 38.553978882105085,
+    "latitude": 59.2889093994616
+  },
+  {
+    "id": "00164",
+    "slug": "00164",
+    "name": "Скипино",
+    "kind": "place",
+    "longitude": 38.62454861111111,
+    "latitude": 59.29963944444444
+  },
+  {
+    "id": "00166",
+    "slug": "00166",
+    "name": "Кислиха Большое",
+    "kind": "place",
+    "longitude": 38.70353126602559,
+    "latitude": 59.298588995765186
+  },
+  {
+    "id": "00167",
+    "slug": "00167",
+    "name": "Кислиха Малое",
+    "kind": "place",
+    "longitude": 38.683022840742,
+    "latitude": 59.295535370661
+  },
+  {
+    "id": "00168",
+    "slug": "00168",
+    "name": "Курья",
+    "kind": "place",
+    "longitude": 38.665294001712,
+    "latitude": 59.281915917081
+  },
+  {
+    "id": "00169",
+    "slug": "00169",
+    "name": "Плещаково",
+    "kind": "place",
+    "longitude": 38.67008785907357,
+    "latitude": 59.2766333474311
+  },
+  {
+    "id": "00170",
+    "slug": "00170",
+    "name": "Прямиково",
+    "kind": "place",
+    "longitude": 38.65344745378,
+    "latitude": 59.274917823956
+  },
+  {
+    "id": "00175",
+    "slug": "00175",
+    "name": "Норово",
+    "kind": "place",
+    "longitude": 38.650820568758,
+    "latitude": 59.234391903316
+  },
+  {
+    "id": "00177",
+    "slug": "00177",
+    "name": "Федосьино",
+    "kind": "place",
+    "longitude": 38.60607888888889,
+    "latitude": 59.23082083333333
+  },
+  {
+    "id": "00178",
+    "slug": "00178",
+    "name": "Владычна",
+    "kind": "place",
+    "longitude": 38.63922222222222,
+    "latitude": 59.23456055555556
+  },
+  {
+    "id": "00179",
+    "slug": "00179",
+    "name": "Пахомово",
+    "kind": "place",
+    "longitude": 38.67699611111111,
+    "latitude": 59.23803444444445
+  },
+  {
+    "id": "00180",
+    "slug": "00180",
+    "name": "Сыромяткино",
+    "kind": "place",
+    "longitude": 38.69726916666667,
+    "latitude": 59.27543972222222
+  },
+  {
+    "id": "00181",
+    "slug": "00181",
+    "name": "Ельцово",
+    "kind": "place",
+    "longitude": 38.67295111111111,
+    "latitude": 59.245666666666665
+  },
+  {
+    "id": "00182",
+    "slug": "00182",
+    "name": "Пестюшкин",
+    "kind": "place",
+    "longitude": 38.72351472222222,
+    "latitude": 59.26276888888889
+  },
+  {
+    "id": "00183",
+    "slug": "00183",
+    "name": "Мыс",
+    "kind": "place",
+    "longitude": 38.61808472222222,
+    "latitude": 59.19744694444444
+  },
+  {
+    "id": "00184",
+    "slug": "00184",
+    "name": "Корюкино",
+    "kind": "place",
+    "longitude": 38.64927222222222,
+    "latitude": 59.21024111111111
+  },
+  {
+    "id": "00185",
+    "slug": "00185",
+    "name": "Олешева",
+    "kind": "place",
+    "longitude": 38.64949472222222,
+    "latitude": 59.18092388888889
+  },
+  {
+    "id": "00186",
+    "slug": "00186",
+    "name": "Окатьево",
+    "kind": "place",
+    "longitude": 38.660805,
+    "latitude": 59.217753
+  },
+  {
+    "id": "00187",
+    "slug": "00187",
+    "name": "Бодага",
+    "kind": "place",
+    "longitude": 38.60202333333333,
+    "latitude": 59.19340166666667
+  },
+  {
+    "id": "00188",
+    "slug": "00188",
+    "name": "Макарово",
+    "kind": "place",
+    "longitude": 38.66488194444445,
+    "latitude": 59.17145583333333
+  },
+  {
+    "id": "00190",
+    "slug": "00190",
+    "name": "Болшие",
+    "kind": "place",
+    "longitude": 38.631991974964,
+    "latitude": 59.220615390718
+  },
+  {
+    "id": "00197",
+    "slug": "00197",
+    "name": "Иконниково",
+    "kind": "place",
+    "longitude": 38.708331094657304,
+    "latitude": 59.293296013342115
+  },
+  {
+    "id": "00202",
+    "slug": "00202",
+    "name": "Лошаково",
+    "kind": "place",
+    "longitude": 38.488950555556,
+    "latitude": 59.267807777778
+  },
+  {
+    "id": "00203",
+    "slug": "00203",
+    "name": "Микитино",
+    "kind": "place",
+    "longitude": 38.523897777777776,
+    "latitude": 59.257378333333335
+  },
+  {
+    "id": "00206",
+    "slug": "00206",
+    "name": "Коловин",
+    "kind": "place",
+    "longitude": 38.51989138888889,
+    "latitude": 59.24543888888889
+  },
+  {
+    "id": "00208",
+    "slug": "00208",
+    "name": "Ивашево",
+    "kind": "place",
+    "longitude": 38.56749222222223,
+    "latitude": 59.385976666666664
+  },
+  {
+    "id": "00211",
+    "slug": "00211",
+    "name": "Гневошева",
+    "kind": "place",
+    "longitude": 38.53885222222222,
+    "latitude": 59.24800694444445
+  },
+  {
+    "id": "00212",
+    "slug": "00212",
+    "name": "Горка",
+    "kind": "place",
+    "longitude": 38.63403689870578,
+    "latitude": 59.39166192433635
+  },
+  {
+    "id": "00215",
+    "slug": "00215",
+    "name": "Ондронниково",
+    "kind": "place",
+    "longitude": 38.517370639109544,
+    "latitude": 59.31092240403865
+  },
+  {
+    "id": "00216",
+    "slug": "00216",
+    "name": "Ретино",
+    "kind": "place",
+    "longitude": 38.537009999999995,
+    "latitude": 59.31401833333333
+  },
+  {
+    "id": "00217",
+    "slug": "00217",
+    "name": "Квасино",
+    "kind": "place",
+    "longitude": 38.52192797480235,
+    "latitude": 59.32240702815275
+  },
+  {
+    "id": "00218",
+    "slug": "00218",
+    "name": "Захарко",
+    "kind": "place",
+    "longitude": 38.64557222222222,
+    "latitude": 59.32625194444445
+  },
+  {
+    "id": "00220",
+    "slug": "00220",
+    "name": "Малая Игая",
+    "kind": "place",
+    "longitude": 38.59451361111111,
+    "latitude": 59.33385916666667
+  },
+  {
+    "id": "00224",
+    "slug": "00224",
+    "name": "Демино",
+    "kind": "place",
+    "longitude": 38.66299340790796,
+    "latitude": 59.33523086121167
+  },
+  {
+    "id": "00225",
+    "slug": "00225",
+    "name": "Беусово",
+    "kind": "place",
+    "longitude": 38.68048712644781,
+    "latitude": 59.34196148344452
+  },
+  {
+    "id": "00227",
+    "slug": "00227",
+    "name": "Степановская",
+    "kind": "place",
+    "longitude": 38.64828388888889,
+    "latitude": 59.39013944444444
+  },
+  {
+    "id": "00228",
+    "slug": "00228",
+    "name": "Портамойка",
+    "kind": "place",
+    "longitude": 38.57142916666667,
+    "latitude": 59.356411944444446
+  },
+  {
+    "id": "00229",
+    "slug": "00229",
+    "name": "Ржавицы",
+    "kind": "place",
+    "longitude": 38.56185028088543,
+    "latitude": 59.33941156494845
+  },
+  {
+    "id": "00230",
+    "slug": "00230",
+    "name": "Мушково",
+    "kind": "place",
+    "longitude": 38.586417222222224,
+    "latitude": 59.3594525
+  },
+  {
+    "id": "00231",
+    "slug": "00231",
+    "name": "Макарово",
+    "kind": "place",
+    "longitude": 38.67134194444444,
+    "latitude": 59.358691666666665
+  },
+  {
+    "id": "00234",
+    "slug": "00234",
+    "name": "Лодыгино",
+    "kind": "place",
+    "longitude": 38.74137916666667,
+    "latitude": 59.31812583333333
+  },
+  {
+    "id": "00235",
+    "slug": "00235",
+    "name": "Игнашково",
+    "kind": "place",
+    "longitude": 38.730255,
+    "latitude": 59.30464222222222
+  },
+  {
+    "id": "00237",
+    "slug": "00237",
+    "name": "Агафонова",
+    "kind": "place",
+    "longitude": 38.59976944444445,
+    "latitude": 59.32317472222223
+  },
+  {
+    "id": "00239",
+    "slug": "00239",
+    "name": "Ступнево",
+    "kind": "place",
+    "longitude": 38.67362388888888,
+    "latitude": 59.34691333333333
+  },
+  {
+    "id": "00240",
+    "slug": "00240",
+    "name": "Мордвиново",
+    "kind": "place",
+    "longitude": 38.61291083333334,
+    "latitude": 59.378415555555556
+  },
+  {
+    "id": "00241",
+    "slug": "00241",
+    "name": "Морозово",
+    "kind": "place",
+    "longitude": 38.63167027777778,
+    "latitude": 59.39966416666667
+  },
+  {
+    "id": "00243",
+    "slug": "00243",
+    "name": "Синицыно",
+    "kind": "place",
+    "longitude": 38.542563611111106,
+    "latitude": 59.324757222222225
+  },
+  {
+    "id": "00244",
+    "slug": "00244",
+    "name": "Кучино",
+    "kind": "place",
+    "longitude": 38.52431472222222,
+    "latitude": 59.31598805555555
+  },
+  {
+    "id": "00245",
+    "slug": "00245",
+    "name": "Феоктистова",
+    "kind": "place",
+    "longitude": 38.52180388888889,
+    "latitude": 59.25276222222222
+  },
+  {
+    "id": "00246",
+    "slug": "00246",
     "name": "Погост Запогостье",
     "kind": "place",
     "longitude": 38.51974235716799,
     "latitude": 59.2414205735526
   },
   {
-    "id": "ili-proroka-charoma",
-    "slug": "ili-proroka-charoma",
+    "id": "00247",
+    "slug": "00247",
+    "name": "Сосновка",
+    "kind": "place",
+    "longitude": 38.55041567094866,
+    "latitude": 59.308406265290415
+  },
+  {
+    "id": "00248",
+    "slug": "00248",
+    "name": "Починок",
+    "kind": "place",
+    "longitude": 38.514536666666665,
+    "latitude": 59.24023444444445
+  },
+  {
+    "id": "00249",
+    "slug": "00249",
+    "name": "Якунино",
+    "kind": "place",
+    "longitude": 38.54718209902615,
+    "latitude": 59.31914725636469
+  },
+  {
+    "id": "00251",
+    "slug": "00251",
+    "name": "Олексеева",
+    "kind": "place",
+    "longitude": 38.610264047512,
+    "latitude": 59.343476119048
+  },
+  {
+    "id": "00252",
+    "slug": "00252",
+    "name": "Рамешка",
+    "kind": "place",
+    "longitude": 38.67952661131606,
+    "latitude": 59.31935230045218
+  },
+  {
+    "id": "00255",
+    "slug": "00255",
+    "name": "Путилово",
+    "kind": "place",
+    "longitude": 38.716885000000005,
+    "latitude": 59.299371944444445
+  },
+  {
+    "id": "00271",
+    "slug": "00271",
+    "name": "Харламово",
+    "kind": "place",
+    "longitude": 38.38259628845738,
+    "latitude": 59.11944156069407
+  },
+  {
+    "id": "00272",
+    "slug": "00272",
+    "name": "Горка",
+    "kind": "place",
+    "longitude": 38.48285638888889,
+    "latitude": 59.464915000000005
+  },
+  {
+    "id": "00273",
+    "slug": "00273",
+    "name": "Степановская",
+    "kind": "place",
+    "longitude": 38.50376797980221,
+    "latitude": 59.47265086971407
+  },
+  {
+    "id": "00274",
+    "slug": "00274",
+    "name": "Узеди",
+    "kind": "place",
+    "longitude": 38.625303055555555,
+    "latitude": 59.41339472222222
+  },
+  {
+    "id": "00275",
+    "slug": "00275",
+    "name": "Соболькино",
+    "kind": "place",
+    "longitude": 38.56918166666667,
+    "latitude": 59.3224425
+  },
+  {
+    "id": "00276",
+    "slug": "00276",
+    "name": "Гущино",
+    "kind": "place",
+    "longitude": 38.680629339632986,
+    "latitude": 59.32417701493313
+  },
+  {
+    "id": "00277",
+    "slug": "00277",
+    "name": "Скорынино",
+    "kind": "place",
+    "longitude": 38.62638235517279,
+    "latitude": 59.32777666205931
+  },
+  {
+    "id": "00278",
+    "slug": "00278",
+    "name": "Кашиево",
+    "kind": "place",
+    "longitude": 38.58320777777778,
+    "latitude": 59.324267222222225
+  },
+  {
+    "id": "00289",
+    "slug": "00289",
+    "name": "Сосновка",
+    "kind": "place",
+    "longitude": 38.52333333333333,
+    "latitude": 59.28194444444444
+  },
+  {
+    "id": "001",
+    "slug": "001",
     "name": "Церковь Ильи Пророка",
     "kind": "church",
     "longitude": 38.62100077690832,
     "latitude": 59.34273571197326
   },
   {
-    "id": "rozhdestva-bogoroditsy-churovskaya",
-    "slug": "rozhdestva-bogoroditsy-churovskaya",
+    "id": "002",
+    "slug": "002",
     "name": "Церковь Рождества Богородицы",
     "kind": "church",
     "longitude": 38.59650686639084,
     "latitude": 59.25715718691333
   },
   {
-    "id": "kirilla-belozerskogo-pishchalinskoe",
-    "slug": "kirilla-belozerskogo-pishchalinskoe",
+    "id": "003",
+    "slug": "003",
     "name": "Церковь Кирилла Белозерского",
     "kind": "church",
     "longitude": 38.48516973374832,
     "latitude": 59.46768846546016
   },
   {
-    "id": "bogoyavlenie-ugol",
-    "slug": "bogoyavlenie-ugol",
+    "id": "004",
+    "slug": "004",
     "name": "Церковь Богоявления",
     "kind": "church",
     "longitude": 38.607918438013,
     "latitude": 59.224385668356
   },
   {
-    "id": "georgiya-pobedonostsa-ugol",
-    "slug": "georgiya-pobedonostsa-ugol",
+    "id": "005",
+    "slug": "005",
     "name": "Церковь Страстотерпца Георгия",
     "kind": "church",
     "longitude": 38.607040673939736,
     "latitude": 59.222585668356
   },
   {
-    "id": "nikolaya-chudotvortsa-churovskaya",
-    "slug": "nikolaya-chudotvortsa-churovskaya",
+    "id": "006",
+    "slug": "006",
     "name": "Церковь Николая Чудотворца",
     "kind": "church",
     "longitude": 38.598412465511295,
     "latitude": 59.25917806177455
   },
   {
-    "id": "rozhdestva-bogoroditsy-churovskaya-1544",
-    "slug": "rozhdestva-bogoroditsy-churovskaya-1544",
+    "id": "007",
+    "slug": "007",
     "name": "Церковь Рождества Богородицы",
     "kind": "church",
     "longitude": 38.51949813363382,
     "latitude": 59.241153544108016
   },
   {
-    "id": "andreya-pervozvannogo-charoma",
-    "slug": "andreya-pervozvannogo-charoma",
+    "id": "008",
+    "slug": "008",
     "name": "Церковь Андрея Первозванного",
     "kind": "church",
     "longitude": 38.61930449891017,
     "latitude": 59.341089330439424
   },
   {
-    "id": "rozhdestva-khristova-zapogost",
-    "slug": "rozhdestva-khristova-zapogost",
+    "id": "009",
+    "slug": "009",
     "name": "Церковь Рождества Христова",
     "kind": "church",
     "longitude": 38.51940774587978,

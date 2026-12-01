@@ -6,6 +6,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const databasePath = path.join(root, "data", "belozerye.sqlite");
 
 const db = new DatabaseSync(databasePath, { readOnly: true });
+const legacyIds = new Map(db.prepare("SELECT entity, legacy_id, numeric_id FROM key_aliases").all()
+  .map(({ entity, legacy_id, numeric_id }) => [`${entity}:${numeric_id}`, legacy_id]));
+const legacyId = (entity, id) => legacyIds.get(`${entity}:${id}`);
 const parseRaw = (value) => JSON.parse(value);
 const byParent = (sql, parentField, valueField) => {
   const result = new Map();
@@ -17,7 +20,9 @@ const byParent = (sql, parentField, valueField) => {
   return result;
 };
 const placeNames = byParent(
-  "SELECT place_id, name FROM place_names WHERE id LIKE 'legacy:%' ORDER BY place_id, id",
+  `SELECT place_id, name FROM place_names
+   JOIN key_aliases AS aliases ON aliases.entity = 'place_names' AND aliases.numeric_id = place_names.id
+   WHERE aliases.legacy_id LIKE 'legacy:%' ORDER BY place_id, place_names.id`,
   "place_id", "name"
 );
 const placeTypePattern = "(?:деревня|деревни|полдеревни|полдеревня|пустошь|пустоши|пустош|селище|селища|починок|новцо|займище)";
@@ -55,11 +60,14 @@ const normalizeNameState = (state) => {
   ];
 };
 const nameStatesByPlace = new Map();
+const formerWastelands = [];
+const formerWastelandPattern = /^(?:в\s+деревне|деревня)(?:\s+(?<village>[^,]+?))?(?:\s*,\s*|\s+)что\s+(?:была|были)\s+пустош(?:ь|ью)\s+(?<wasteland>\S[^,]*)/iu;
 for (const row of db.prepare(`
-  SELECT states.*, names.name, types.label AS type_label
+  SELECT states.*, names.name, types.label AS type_label, mentions.source_name, mentions.historical_name_override
   FROM place_name_states AS states
   JOIN place_names AS names ON names.id = states.place_name_id
   LEFT JOIN place_types AS types ON types.code = states.type_code
+  LEFT JOIN mentions ON mentions.id = states.source_mention_id
   ORDER BY states.place_id, states.position
 `).all()) {
   const states = nameStatesByPlace.get(row.place_id) ?? [];
@@ -70,6 +78,29 @@ for (const row of db.prepare(`
   };
   states.push(state);
   nameStatesByPlace.set(row.place_id, states);
+  if (state.assertion_kind !== "observed" || state.type_code !== "village" || !state.observed_year) continue;
+  const former = formerWastelandPattern.exec(row.historical_name_override ?? "")
+    ?? formerWastelandPattern.exec(row.source_name ?? "");
+  if (!former) continue;
+  const { village, wasteland } = former.groups;
+  const name = village ? wasteland.replace(/\s*\[[^\]]+\]/gu, "")
+    .replace(/\s+на\s+(?:реке|речке|ручье|ручью)(?=\s|$).*$/iu, "").replace(/[.\s]+$/u, "").trim() : state.name;
+  if (!name) continue;
+  formerWastelands.push({
+    placeId: row.place_id,
+    state: {
+      ...state, id: `${state.id}:former-wasteland`, name, type_code: "pustosh",
+      type_label: typeLabelsByCode.get("pustosh"), observed_year: null,
+      display_period: `до ${state.observed_year}`, assertion_kind: "inferred"
+    }
+  });
+}
+for (const { placeId, state } of formerWastelands) {
+  const states = nameStatesByPlace.get(placeId);
+  if (!states.some((existing) => existing.source_mention_id === state.source_mention_id
+    && existing.type_code === state.type_code && existing.display_period === state.display_period)) {
+    states.push(state);
+  }
 }
 const administrativeUnitsById = new Map(db.prepare("SELECT id, kind, CASE WHEN kind='subdivision' THEN COALESCE(label,name) ELSE name END AS name, parent_id FROM administrative_units").all()
   .map((unit) => [unit.id, unit]));
@@ -111,7 +142,8 @@ for (const row of db.prepare(`
   } else {
     context[row.context_key] = row.name;
   }
-  if (row.label) context[`${row.context_key}_label`] = row.label;
+  const label = row.context_key === "subdivision" ? row.label : row.display_label ?? row.label;
+  if (label) context[`${row.context_key}_label`] = label;
   administrativeContextByMention.set(row.mention_id, context);
 }
 const landCategoriesByMention = new Map();
@@ -162,7 +194,7 @@ export const books = db.prepare("SELECT * FROM books ORDER BY rowid").all().map(
   const { title: _legacyTitle, card_title: _legacyCardTitle, ...rawBook } = parseRaw(row.raw_json);
   return {
   ...rawBook,
-  id: row.id, slug: row.slug, full_title: row.full_title,
+  id: row.id, slug: row.id, legacy_id: legacyId("books", row.id), legacy_slug: row.slug, full_title: row.full_title,
   short_title: row.short_title,
   year: row.year, archive_reference: row.archive_reference,
   publication_reference: row.publication_reference
@@ -171,6 +203,7 @@ export const books = db.prepare("SELECT * FROM books ORDER BY rowid").all().map(
 export const fragments = db.prepare("SELECT * FROM fragments ORDER BY book_id, position").all().map((row) => ({
   ...parseRaw(row.raw_json),
   id: row.id, book_id: row.book_id, source_heading_id: row.source_heading_id, folio: row.folio,
+  legacy_id: legacyId("fragments", row.id),
   order: row.position, link_target_id: row.link_target_id
 }));
 export const places = db.prepare(`
@@ -180,7 +213,7 @@ export const places = db.prepare(`
   JOIN place_statuses ON place_statuses.code = places.status_code
   ORDER BY places.rowid
 `).all().map((row) => ({
-  id: row.id, slug: row.slug, name: row.name, name_origin: row.name_origin,
+  id: row.id, slug: row.id, legacy_slug: row.slug, name: row.name, name_origin: row.name_origin,
   type: { code: row.type_code, label: row.type_label },
   status: { code: row.status_code, label: row.status_label },
   name_variants: placeNames.get(row.id) ?? [],
@@ -214,15 +247,15 @@ export const churches = db.prepare(`
   FROM churches
   LEFT JOIN church_geometries AS geometries ON geometries.church_id = churches.id
   ORDER BY churches.rowid
-`).all();
+ `).all().map((row) => ({ ...row, legacy_slug: row.slug, slug: row.id }));
 export const churchSources = db.prepare(`
   SELECT
     church_sources.church_id,
     fragments.id AS fragment_id,
-    books.slug AS book_slug,
+    books.id AS book_slug,
     books.short_title AS source_title,
     books.year AS source_year,
-    fragments.source_heading_id AS source_anchor
+    fragments.id AS source_anchor
   FROM church_sources
   JOIN fragments ON fragments.id = church_sources.fragment_id
   JOIN books ON books.id = fragments.book_id

@@ -6,7 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const db = new DatabaseSync(path.join(root, "data", "belozerye.sqlite"), { readOnly: true });
 const rows = db.prepare(`
-  SELECT mentions.id, mentions.fragment_id, books.slug
+  SELECT mentions.id, mentions.fragment_id, books.id AS slug
   FROM mentions
   JOIN fragments ON fragments.id = mentions.fragment_id
   JOIN books ON books.id = fragments.book_id
