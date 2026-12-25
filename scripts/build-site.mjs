@@ -788,7 +788,13 @@ const applyBookTitles = (html, book) => {
   if (!headingMatch) throw new Error(`Main heading for book ${book.id} was not found.`);
 
   const publicationDatePattern = /<p\b[^>]*>\s*(?:Опубликовано|Добавлено):[\s\S]*?<\/p>/iu;
-  const publicationDate = publicationDatePattern.exec(html)?.[0] ?? "";
+  let publicationDate = publicationDatePattern.exec(html)?.[0] ?? "";
+  if (publicationDate && book.page_updated_date) {
+    const updatedDate = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" })
+      .format(new Date(`${book.page_updated_date}T00:00:00Z`));
+    publicationDate = publicationDate.replace(/<\/p>$/u,
+      ` <span>· Обновлено: <time datetime="${escapeHtml(book.page_updated_date)}">${escapeHtml(updatedDate)}</time></span></p>`);
+  }
   const publicationUrl = /<p\b[^>]*>\s*Публикация:\s*<a\b[^>]*href="([^"]+)"/iu.exec(html)?.[1];
   let beforeHeading = html.slice(0, headingMatch.index).replace(publicationDatePattern, "");
   let afterHeading = html.slice(headingMatch.index + headingMatch[0].length);
@@ -2510,7 +2516,11 @@ const renderBookUpdate = (entry, { rootPrefix = "./", compact = false } = {}) =>
   const summary = `${firstSection.title} · л. ${firstSection.folios}`;
   const description = compact ? `<p class="update-description">${escapeHtml(summary)}</p>` : `<ul class="update-sections">${sections}</ul>`;
   const heading = compact ? "h3" : "h2";
-  return `<li class="update-item"><div class="update-meta"><time datetime="${entry.date}">${entry.displayDate}</time>${entry.status ? `<span class="update-status">${escapeHtml(entry.status)}</span>` : ""}</div><article><${heading}><a href="${bookHref}">${escapeHtml(entry.book.short_title)}</a></${heading}>${description}</article></li>`;
+  const pageUpdatedDate = compact && entry.date === latestBookUpdates.get(entry.book.id)
+    ? entry.book.page_updated_date : null;
+  const date = pageUpdatedDate ?? entry.date;
+  const dateLabel = pageUpdatedDate ? `Обновлено: ${pageUpdatedDate.split("-").reverse().join(".")}` : entry.displayDate;
+  return `<li class="update-item"><div class="update-meta"><time datetime="${escapeHtml(date)}">${escapeHtml(dateLabel)}</time>${entry.status ? `<span class="update-status">${escapeHtml(entry.status)}</span>` : ""}</div><article><${heading}><a href="${bookHref}">${escapeHtml(entry.book.short_title)}</a></${heading}>${description}</article></li>`;
 };
 const homeUpdates = bookUpdateEntries.slice(0, 3).map((entry) => renderBookUpdate(entry, { compact: true })).join("\n");
 const homeHtml = fillTemplate(homeTemplate, {
