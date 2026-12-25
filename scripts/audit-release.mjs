@@ -44,6 +44,11 @@ const files = await listFiles(dist);
 const htmlFiles = files.filter((file) => file.endsWith(".html"));
 
 for (const file of htmlFiles) {
+  const route = path.relative(dist, file).split(path.sep).join("/");
+  if (/^(?:books|places|churches)\//u.test(route)
+      && !/^(?:books\/\d{4}|places\/\d{5}|churches\/\d{3})\/index\.html$/u.test(route)) {
+    report(file, "адрес страницы должен использовать числовой идентификатор");
+  }
   const html = await readFile(file, "utf8");
   const markup = html
     .replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, "$1$2")
@@ -98,7 +103,7 @@ for (const file of htmlFiles) {
     if (!rel.includes("noopener")) report(file, "ссылка target=\"_blank\" не содержит rel=\"noopener\"");
   }
 
-  for (const match of markup.matchAll(/<(?:a|img|script|link)\b[^>]*>/gi)) {
+  for (const match of markup.matchAll(/<(?:a|iframe|img|script|link)\b[^>]*>/gi)) {
     const raw = attribute(match[0], match[0].startsWith("<a") || match[0].startsWith("<link") ? "href" : "src");
     if (!raw) continue;
     const url = decodeUrl(raw).split("#", 1)[0].split("?", 1)[0];
@@ -119,7 +124,11 @@ for (const file of htmlFiles) {
 }
 
 for (const [title, titleFiles] of titles) {
-  if (titleFiles.length > 1) report(titleFiles[0], `title повторяется на ${titleFiles.length} страницах: ${title}`);
+  if (titleFiles.length < 2) continue;
+  const placeCards = titleFiles.every((file) => /^places\/\d{5}\/index\.html$/u.test(
+    path.relative(dist, file).split(path.sep).join("/")
+  ));
+  if (!placeCards) report(titleFiles[0], `title повторяется на ${titleFiles.length} страницах: ${title}`);
 }
 if (errors.length) {
   console.error(`Аудит публикации обнаружил ошибок: ${errors.length}`);

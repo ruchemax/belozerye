@@ -13,7 +13,7 @@ const renderedNames = (place) => {
     const period = state.display_period ?? state.observed_year;
     if (!period || state.assertion_kind === "editorial") continue;
     const typeLabel = state.type_label?.toLocaleLowerCase("ru-RU");
-    const suffixPogost = state.type_code === "pogost" && /(?:ск|ц)ий$/iu.test(state.name);
+    const suffixPogost = state.type_code === "pogost" && /(?:ск(?:ий|ой)|ций)$/iu.test(state.name);
     const label = suffixPogost ? `${state.name} ${typeLabel}` : `${typeLabel ? `${typeLabel} ` : ""}${state.name}`;
     const group = groups.get(period) ?? { period, labels: [], position: state.position, year: year(period) };
     if (!group.labels.includes(label)) group.labels.push(label);
@@ -28,13 +28,13 @@ const renderedNames = (place) => {
 
 const failures = [];
 for (const place of places) {
-  const page = await readFile(path.join(root, "dist", "places", place.slug, "index.html"), "utf8");
+  const page = await readFile(path.join(root, "dist", "places", place.id, "index.html"), "utf8");
   const heading = text(/<div class="place-info">[\s\S]*?<h1>([\s\S]*?)<\/h1>/u.exec(page)?.[1] ?? "");
-  if (heading !== place.name) failures.push(`${place.slug}: главное имя карточки «${heading}» != базе «${place.name}».`);
+  if (heading !== place.name) failures.push(`${place.id}: главное имя карточки «${heading}» != базе «${place.name}».`);
   const expected = renderedNames(place);
   if (!expected) continue;
   const names = text(/<summary><span class="overview-label">\s*Названия\s*<\/span><\/summary>\s*<ul class="overview-value">([\s\S]*?)<\/ul>/u.exec(page)?.[1] ?? "");
-  if (names !== expected) failures.push(`${place.slug}: названия карточки «${names}» != базе «${expected}».`);
+  if (names !== expected) failures.push(`${place.id}: названия карточки «${names}» != базе «${expected}».`);
 }
 
 if (failures.length) throw new Error(`Названия карточек не соответствуют базе (${failures.length}):\n${failures.join("\n")}`);

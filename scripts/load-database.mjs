@@ -6,9 +6,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const databasePath = path.join(root, "data", "belozerye.sqlite");
 
 const db = new DatabaseSync(databasePath, { readOnly: true });
-const legacyIds = new Map(db.prepare("SELECT entity, legacy_id, numeric_id FROM key_aliases").all()
-  .map(({ entity, legacy_id, numeric_id }) => [`${entity}:${numeric_id}`, legacy_id]));
-const legacyId = (entity, id) => legacyIds.get(`${entity}:${id}`);
 const parseRaw = (value) => JSON.parse(value);
 const byParent = (sql, parentField, valueField) => {
   const result = new Map();
@@ -21,8 +18,7 @@ const byParent = (sql, parentField, valueField) => {
 };
 const placeNames = byParent(
   `SELECT place_id, name FROM place_names
-   JOIN key_aliases AS aliases ON aliases.entity = 'place_names' AND aliases.numeric_id = place_names.id
-   WHERE aliases.legacy_id LIKE 'legacy:%' ORDER BY place_id, place_names.id`,
+   WHERE name_kind = 'legacy' ORDER BY place_id, id`,
   "place_id", "name"
 );
 const placeTypePattern = "(?:деревня|деревни|полдеревни|полдеревня|пустошь|пустоши|пустош|селище|селища|починок|новцо|займище)";
@@ -194,7 +190,7 @@ export const books = db.prepare("SELECT * FROM books ORDER BY rowid").all().map(
   const { title: _legacyTitle, card_title: _legacyCardTitle, ...rawBook } = parseRaw(row.raw_json);
   return {
   ...rawBook,
-  id: row.id, slug: row.id, legacy_id: legacyId("books", row.id), legacy_slug: row.slug, full_title: row.full_title,
+  id: row.id, full_title: row.full_title,
   short_title: row.short_title,
   year: row.year, archive_reference: row.archive_reference,
   publication_reference: row.publication_reference
@@ -203,7 +199,6 @@ export const books = db.prepare("SELECT * FROM books ORDER BY rowid").all().map(
 export const fragments = db.prepare("SELECT * FROM fragments ORDER BY book_id, position").all().map((row) => ({
   ...parseRaw(row.raw_json),
   id: row.id, book_id: row.book_id, source_heading_id: row.source_heading_id, folio: row.folio,
-  legacy_id: legacyId("fragments", row.id),
   order: row.position, link_target_id: row.link_target_id
 }));
 export const places = db.prepare(`
@@ -213,7 +208,7 @@ export const places = db.prepare(`
   JOIN place_statuses ON place_statuses.code = places.status_code
   ORDER BY places.rowid
 `).all().map((row) => ({
-  id: row.id, slug: row.id, legacy_slug: row.slug, name: row.name, name_origin: row.name_origin,
+  id: row.id, name: row.name, name_origin: row.name_origin,
   type: { code: row.type_code, label: row.type_label },
   status: { code: row.status_code, label: row.status_label },
   name_variants: placeNames.get(row.id) ?? [],
@@ -247,12 +242,12 @@ export const churches = db.prepare(`
   FROM churches
   LEFT JOIN church_geometries AS geometries ON geometries.church_id = churches.id
   ORDER BY churches.rowid
- `).all().map((row) => ({ ...row, legacy_slug: row.slug, slug: row.id }));
+ `).all();
 export const churchSources = db.prepare(`
   SELECT
     church_sources.church_id,
     fragments.id AS fragment_id,
-    books.id AS book_slug,
+    books.id AS book_id,
     books.short_title AS source_title,
     books.year AS source_year,
     fragments.id AS source_anchor

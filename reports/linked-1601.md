@@ -10,95 +10,95 @@
 
 | Лист | Упоминание | Карточка | Соответствие |
 |---|---|---|---|
-| 38 | Деревня Родино | [Родино](../dist/places/rodino/index.html) | точное |
-| 38 | Деревня Назарово | [Назарово](../dist/places/nazarovo/index.html) | точное |
-| 38 | Деревня Большей Двор, Чяромские | [Ильинское](../dist/places/charoma/index.html) | предположительное |
-| 38 | Деревня Брыкино | [Брыкино](../dist/places/brykino/index.html) | точное |
-| 38 | Деревня Елесиево | [Олексеева](../dist/places/olekseeva/index.html) | точное |
-| 38 | Деревня Голобокое | [Голобоково](../dist/places/golobokovo/index.html) | предположительное |
-| 38об. | Деревня Никитино | [Никитино](../dist/places/nikitino-1559/index.html) | точное |
-| 38об. | Деревня Ивашево | [Ивашево](../dist/places/derevnya-ivashevo-na-rechke-na-ulolmke-1626-2/index.html) | точное |
-| 38об. | Деревня Оншюково | [Аншуково](../dist/places/derevnya-anshukovo-na-rechke-na-ulomke-1626-40/index.html) | предположительное |
-| 38об. | Деревня Кощиево | [Кощеево](../dist/places/koshcheevo/index.html) | предположительное |
-| 38об. | Деревня Романниково | [Романницово](../dist/places/romanovo/index.html) | предположительное |
-| 38об. | Деревня Дупельное | [Дупелнево](../dist/places/romanovskoe/index.html) | предположительное |
-| 38об. | Деревня Борисово | [Борисово](../dist/places/borisovo/index.html) | точное |
-| 38об. | Деревня Демино | [Демино](../dist/places/pustosh-demino-1626-64/index.html) | точное |
-| 38об. | Деревня Князево | [Княжая](../dist/places/knyazhe/index.html) | предположительное |
-| 38об. | Деревня Бронниково | [Бронниково](../dist/places/bronnikovo/index.html) | точное |
-| 38об. | Деревня Большой Двор | [Большой Двор](../dist/places/savinskoe/index.html) | предположительное |
-| 39 | Деревня Аристова | [Аристов](../dist/places/aristov/index.html) | предположительное |
-| 39 | Деревня Пестово | [Пестово](../dist/places/pestovo/index.html) | точное |
-| 39 | Деревня Перхино | [Перхино](../dist/places/perkhino/index.html) | точное |
-| 39 | Деревня Колышкино | [Колышкино](../dist/places/kolyshino/index.html) | точное |
-| 39 | Деревня Иванцево | [Иванцово](../dist/places/ivantsovo/index.html) | точное |
-| 39 | Деревня Обухово | [Обухово](../dist/places/obukhovo-ugla/index.html) | точное |
-| 39 | Деревня Сельца | [Сельцо](../dist/places/seltsa/index.html) | точное |
-| 39 | Деревня Оксеново | [Оксеново](../dist/places/oksenovo/index.html) | точное |
-| 39 | Деревня Синцово | [Синцово](../dist/places/sintsovskoe/index.html) | точное |
-| 39об. | Деревня Игоя | [Игоя](../dist/places/igaya/index.html) | точное |
-| 39об. | Деревня Бовыкино | [Бавыкино](../dist/places/bovynin/index.html) | точное |
-| 39об. | Деревня Гневашево | [Гневошева](../dist/places/derevnya-gnevosheva-na-rechke-na-chyurovke-1626-30/index.html) | точное |
-| 39об. | Деревня Кистенево | [Кистенева](../dist/places/sofonovo/index.html) | точное |
-| 39об. | Деревня Дураково | [Дуракова](../dist/places/durakov/index.html) | точное |
-| 39об. | Деревня Овинцы | [Овинницы](../dist/places/ovinets/index.html) | точное |
-| 39об. | Деревня Починок | [Починок](../dist/places/derevnya-pochinok-na-rechke-na-chyurovke-1626-34/index.html) | точное |
-| 39об. | Деревня Дроздово | [Дроздово](../dist/places/drozdovo/index.html) | точное |
-| 39об. | Деревня Черепаново | [Черепаново](../dist/places/chyuravskaya-nov/index.html) | точное |
-| 39об. | Деревня Курганы | [Курганы](../dist/places/kurgany/index.html) | точное |
-| 39об. | Деревня Верещагино | [Верещагино](../dist/places/voroshnino/index.html) | точное |
-| 39об. | Деревня Окоемово | [Окоемово](../dist/places/okoemovo/index.html) | точное |
-| 40 | Деревня Сосновка | [Сосновка](../dist/places/sosnovka-monastery/index.html) | точное |
-| 40 | Деревня Голодяево | [Голодяево](../dist/places/golodyaevo/index.html) | точное |
-| 40 | Деревня Безсолое | [Бессоново](../dist/places/bezsoloe/index.html) | точное |
-| 40 | Деревня Заречье | [Заречье](../dist/places/larino/index.html) | точное |
-| 40 | Деревня Селища | [Селище](../dist/places/selishche/index.html) | точное |
-| 40 | Деревня Огарково | [Агарево](../dist/places/pustosh-agarevo-1626-101/index.html) | предположительное |
-| 40 | Деревня Потеряево | [Потеряево](../dist/places/poteryaevo/index.html) | точное |
-| 40 | Деревня Харламово | [Харламово](../dist/places/kharlamovo/index.html) | точное |
-| 42 | Пустошь Пешково | [Пешково](../dist/places/peshkov/index.html) | точное |
-| 42 | Пустошь Красное | [Красное](../dist/places/krasnoe/index.html) | точное |
-| 42 | Пустошь Селиваново | [Селиваново](../dist/places/selivanov/index.html) | точное |
-| 42 | Пустошь Игнашино | [Игнашково](../dist/places/pustosh-ignashkovo-1626-81/index.html) | предположительное |
-| 42 | Пустошь Путилово | [Путилово](../dist/places/putilovo-1559/index.html) | точное |
-| 42 | Пустошь Лодыгино | [Лодыгино](../dist/places/pustosh-lodygino-1626-80/index.html) | точное |
-| 42 | Пустошь Кружково | [Крушково](../dist/places/krushkovo/index.html) | предположительное |
-| 42 | Пустошь Грешнево | [Гришнево](../dist/places/grishiev/index.html) | предположительное |
-| 42об. | Пустошь Макарово | [Макарово](../dist/places/pustosh-makarovo-1626-77/index.html) | точное |
-| 42об. | Пустошь Гологузка | [Гологузово](../dist/places/gologuzovo-ugla/index.html) | предположительное |
-| 42об. | Пустошь Тишино | [Тишина](../dist/places/tishinskoe/index.html) | точное |
-| 42об. | Пустошь Шовырино | [Шедрино](../dist/places/shevyrino/index.html) | предположительное |
-| 42об. | Пустошь Русаново | [Русанова](../dist/places/pustosh-rusanova-1626-105/index.html) | точное |
-| 42об. | Пустошь Федотово | [Федотово](../dist/places/fedotov/index.html) | точное |
-| 42об. | В деревне Голобокой | [Голобоково](../dist/places/golobokovo/index.html) | предположительное |
-| 42об. | Пустошь Котово | [Котово](../dist/places/kotovo/index.html) | точное |
-| 42об. | Пустошь Агафоново | [Агафонова](../dist/places/pustosh-agafonova-1626-83/index.html) | предположительное |
-| 42об. | Пустошь Высокое | [Высокое](../dist/places/vysokoe-ugla/index.html) | точное |
-| 42об. | Пустошь Игоя Малая | [Малая Игая](../dist/places/derevnya-1626-6/index.html) | точное |
-| 42об. | Пустошь Мишково | [Мишкино](../dist/places/pustosh-mishkino-1626-62/index.html) | точное |
-| 42об. | Пустошь Телятник | [Телятник](../dist/places/telyatnik/index.html) | точное |
-| 42об. | Пустошь Фоминская | [Фоминское](../dist/places/fomkin/index.html) | предположительное |
-| 42об. | Пустошь Савино | [Савин](../dist/places/savin/index.html) | предположительное |
-| 43 | Пустошь Морозово | [Морозово](../dist/places/pustosh-morozovo-1626-91/index.html) | точное |
-| 43 | Пустошь Мердвинино | [Мордвиново](../dist/places/pustosh-mordvinovo-1626-88/index.html) | предположительное |
-| 43 | Пустошь Соколово | [Соколово](../dist/places/sokolovo/index.html) | точное |
-| 43 | Пустошь Ступное | [Ступнево](../dist/places/pustosh-stupnevo-1626-85/index.html) | точное |
-| 43 | Пустошь Фертистово | [Феоктистова](../dist/places/pustosh-feoktistova-1626-99/index.html) | предположительное |
-| 43 | Пустошь Квасинино | [Квасино](../dist/places/pustosh-kvasino-1626-51/index.html) | предположительное |
-| 43 | Пустошь Кучино | [Кучино](../dist/places/pustosh-kuchino-1626-96/index.html) | точное |
-| 43 | Пустошь Репино | [Ретино](../dist/places/pustosh-retino-1626-50/index.html) | точное |
-| 43 | Пустошь Синицыно | [Синицыно](../dist/places/pustosh-sinitsyno-1626-95/index.html) | точное |
-| 37об. | В деревне на Тарасове | [Тарасова](../dist/places/tarasova/index.html) | точное |
+| 38 | Деревня Родино | [Родино](../dist/places/00058/index.html) | точное |
+| 38 | Деревня Назарово | [Назарово](../dist/places/00060/index.html) | точное |
+| 38 | Деревня Большей Двор, Чяромские | [Ильинское](../dist/places/00014/index.html) | предположительное |
+| 38 | Деревня Брыкино | [Брыкино](../dist/places/00031/index.html) | точное |
+| 38 | Деревня Елесиево | [Олексеева](../dist/places/00251/index.html) | точное |
+| 38 | Деревня Голобокое | [Голобоково](../dist/places/00086/index.html) | предположительное |
+| 38об. | Деревня Никитино | [Никитино](../dist/places/00270/index.html) | точное |
+| 38об. | Деревня Ивашево | [Ивашево](../dist/places/00208/index.html) | точное |
+| 38об. | Деревня Оншюково | [Аншуково](../dist/places/00213/index.html) | предположительное |
+| 38об. | Деревня Кощиево | [Кощеево](../dist/places/00035/index.html) | предположительное |
+| 38об. | Деревня Романниково | [Романницово](../dist/places/00034/index.html) | предположительное |
+| 38об. | Деревня Дупельное | [Дупелнево](../dist/places/00033/index.html) | предположительное |
+| 38об. | Деревня Борисово | [Борисово](../dist/places/00062/index.html) | точное |
+| 38об. | Деревня Демино | [Демино](../dist/places/00224/index.html) | точное |
+| 38об. | Деревня Князево | [Княжая](../dist/places/00029/index.html) | предположительное |
+| 38об. | Деревня Бронниково | [Бронниково](../dist/places/00036/index.html) | точное |
+| 38об. | Деревня Большой Двор | [Большой Двор](../dist/places/00024/index.html) | предположительное |
+| 39 | Деревня Аристова | [Аристов](../dist/places/00051/index.html) | предположительное |
+| 39 | Деревня Пестово | [Пестово](../dist/places/00007/index.html) | точное |
+| 39 | Деревня Перхино | [Перхино](../dist/places/00006/index.html) | точное |
+| 39 | Деревня Колышкино | [Колышкино](../dist/places/00013/index.html) | точное |
+| 39 | Деревня Иванцево | [Иванцово](../dist/places/00012/index.html) | точное |
+| 39 | Деревня Обухово | [Обухово](../dist/places/00041/index.html) | точное |
+| 39 | Деревня Сельца | [Сельцо](../dist/places/00008/index.html) | точное |
+| 39 | Деревня Оксеново | [Оксеново](../dist/places/00047/index.html) | точное |
+| 39 | Деревня Синцово | [Синцово](../dist/places/00004/index.html) | точное |
+| 39об. | Деревня Игоя | [Игоя](../dist/places/00065/index.html) | точное |
+| 39об. | Деревня Бовыкино | [Бавыкино](../dist/places/00040/index.html) | точное |
+| 39об. | Деревня Гневашево | [Гневошева](../dist/places/00211/index.html) | точное |
+| 39об. | Деревня Кистенево | [Кистенева](../dist/places/00010/index.html) | точное |
+| 39об. | Деревня Дураково | [Дуракова](../dist/places/00039/index.html) | точное |
+| 39об. | Деревня Овинцы | [Овинницы](../dist/places/00009/index.html) | точное |
+| 39об. | Деревня Починок | [Починок](../dist/places/00248/index.html) | точное |
+| 39об. | Деревня Дроздово | [Дроздово](../dist/places/00076/index.html) | точное |
+| 39об. | Деревня Черепаново | [Черепаново](../dist/places/00011/index.html) | точное |
+| 39об. | Деревня Курганы | [Курганы](../dist/places/00042/index.html) | точное |
+| 39об. | Деревня Верещагино | [Верещагино](../dist/places/00044/index.html) | точное |
+| 39об. | Деревня Окоемово | [Окоемово](../dist/places/00005/index.html) | точное |
+| 40 | Деревня Сосновка | [Сосновка](../dist/places/00247/index.html) | точное |
+| 40 | Деревня Голодяево | [Голодяево](../dist/places/00045/index.html) | точное |
+| 40 | Деревня Безсолое | [Бессоново](../dist/places/00046/index.html) | точное |
+| 40 | Деревня Заречье | [Заречье](../dist/places/00018/index.html) | точное |
+| 40 | Деревня Селища | [Селище](../dist/places/00019/index.html) | точное |
+| 40 | Деревня Огарково | [Агарево](../dist/places/00204/index.html) | предположительное |
+| 40 | Деревня Потеряево | [Потеряево](../dist/places/00020/index.html) | точное |
+| 40 | Деревня Харламово | [Харламово](../dist/places/00271/index.html) | точное |
+| 42 | Пустошь Пешково | [Пешково](../dist/places/00055/index.html) | точное |
+| 42 | Пустошь Красное | [Красное](../dist/places/00064/index.html) | точное |
+| 42 | Пустошь Селиваново | [Селиваново](../dist/places/00087/index.html) | точное |
+| 42 | Пустошь Игнашино | [Игнашково](../dist/places/00235/index.html) | предположительное |
+| 42 | Пустошь Путилово | [Путилово](../dist/places/00255/index.html) | точное |
+| 42 | Пустошь Лодыгино | [Лодыгино](../dist/places/00234/index.html) | точное |
+| 42 | Пустошь Кружково | [Крушково](../dist/places/00002/index.html) | предположительное |
+| 42 | Пустошь Грешнево | [Гришнево](../dist/places/00063/index.html) | предположительное |
+| 42об. | Пустошь Макарово | [Макарово](../dist/places/00231/index.html) | точное |
+| 42об. | Пустошь Гологузка | [Гологузово](../dist/places/00159/index.html) | предположительное |
+| 42об. | Пустошь Тишино | [Тишина](../dist/places/00016/index.html) | точное |
+| 42об. | Пустошь Шовырино | [Шедрино](../dist/places/00068/index.html) | предположительное |
+| 42об. | Пустошь Русаново | [Русанова](../dist/places/00205/index.html) | точное |
+| 42об. | Пустошь Федотово | [Федотово](../dist/places/00066/index.html) | точное |
+| 42об. | В деревне Голобокой | [Голобоково](../dist/places/00086/index.html) | предположительное |
+| 42об. | Пустошь Котово | [Котово](../dist/places/00053/index.html) | точное |
+| 42об. | Пустошь Агафоново | [Агафонова](../dist/places/00237/index.html) | предположительное |
+| 42об. | Пустошь Высокое | [Высокое](../dist/places/00001/index.html) | точное |
+| 42об. | Пустошь Игоя Малая | [Малая Игая](../dist/places/00220/index.html) | точное |
+| 42об. | Пустошь Мишково | [Мишкино](../dist/places/00222/index.html) | точное |
+| 42об. | Пустошь Телятник | [Телятник](../dist/places/00072/index.html) | точное |
+| 42об. | Пустошь Фоминская | [Фоминское](../dist/places/00073/index.html) | предположительное |
+| 42об. | Пустошь Савино | [Савин](../dist/places/00088/index.html) | предположительное |
+| 43 | Пустошь Морозово | [Морозово](../dist/places/00241/index.html) | точное |
+| 43 | Пустошь Мердвинино | [Мордвиново](../dist/places/00240/index.html) | предположительное |
+| 43 | Пустошь Соколово | [Соколово](../dist/places/00030/index.html) | точное |
+| 43 | Пустошь Ступное | [Ступнево](../dist/places/00239/index.html) | точное |
+| 43 | Пустошь Фертистово | [Феоктистова](../dist/places/00245/index.html) | предположительное |
+| 43 | Пустошь Квасинино | [Квасино](../dist/places/00217/index.html) | предположительное |
+| 43 | Пустошь Кучино | [Кучино](../dist/places/00244/index.html) | точное |
+| 43 | Пустошь Репино | [Ретино](../dist/places/00216/index.html) | точное |
+| 43 | Пустошь Синицыно | [Синицыно](../dist/places/00243/index.html) | точное |
+| 37об. | В деревне на Тарасове | [Тарасова](../dist/places/00015/index.html) | точное |
 
 ## Церкви
 
 | Лист | Карточка |
 |---|---|
-| 37об. | [Церковь Ильи Пророка](../dist/churches/ili-proroka-charoma/index.html) |
-| 37об. | [Церковь Андрея Первозванного](../dist/churches/andreya-pervozvannogo-charoma/index.html) |
-| 37об. | [Церковь Кирилла Белозерского](../dist/churches/kirilla-belozerskogo-pishchalinskoe/index.html) |
-| 38 | [Церковь Рождества Богородицы](../dist/churches/rozhdestva-bogoroditsy-churovskaya-1544/index.html) |
-| 38 | [Церковь Рождества Христова](../dist/churches/rozhdestva-khristova-zapogost/index.html) |
+| 37об. | [Церковь Ильи Пророка](../dist/churches/001/index.html) |
+| 37об. | [Церковь Андрея Первозванного](../dist/churches/008/index.html) |
+| 37об. | [Церковь Кирилла Белозерского](../dist/churches/003/index.html) |
+| 38 | [Церковь Рождества Богородицы](../dist/churches/007/index.html) |
+| 38 | [Церковь Рождества Христова](../dist/churches/009/index.html) |
 
 ## Не присоединены: 26 записей
 

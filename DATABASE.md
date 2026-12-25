@@ -49,8 +49,8 @@ books → fragments → mentions ← places ← place_geometries
 
 Identifiers are stored as text to preserve leading zeroes. The numeric
 identifier is the public URL segment for books, settlements, and churches,
-and the public anchor for book fragments. Old URLs redirect to the numeric
-addresses. The legacy book slug still locates its source folder and changelog.
+and the public anchor for book fragments. Use numeric addresses for internal
+links. Book source folders and changelogs use the same numeric identifier.
 
 | Entity | Format | Example |
 |---|---|---|
@@ -78,7 +78,6 @@ Pad the number to the width in the table above. Roll back the transaction if
 the number does not fit. Keep assigned keys when inserting a passage between
 existing fragments. Use `fragments.position` to change reading order. Keep
 sequence counters after deletions so published keys are never reused.
-The `key_aliases` table records the identifiers assigned by the migration.
 Junction tables keep their existing compound primary keys.
 
 ### `schema_metadata`
@@ -106,7 +105,6 @@ Source books.
 | Column | Type | Description |
 |---|---|---|
 | `id` | `TEXT`, PK | Stable book identifier. |
-| `slug` | `TEXT`, unique | Changelog folder name and legacy URL segment. |
 | `full_title` | `TEXT` | Full title; displayed only below the main heading on a book page. |
 | `short_title` | `TEXT` | Short working title; used everywhere else on the site. |
 | `year` | `TEXT` | Source date or period, for example `1626/27`. |
@@ -131,7 +129,7 @@ Transcription fragments within a book.
 |---|---|---|
 | `id` | `TEXT`, PK | Fragment identifier. |
 | `book_id` | `TEXT`, FK → `books.id` | Source book. |
-| `source_heading_id` | `TEXT` | Technical HTML anchor of the heading in the source book. |
+| `source_heading_id` | `TEXT` | HTML anchor for the source heading, derived from a numeric fragment ID. |
 | `folio` | `TEXT`, nullable | Source folio. |
 | `position` | `INTEGER` | Fragment order within the book. |
 | `link_target_id` | `TEXT`, nullable | Target settlement for a link, when set. |
@@ -158,7 +156,6 @@ Church cards.
 | Column | Type | Description |
 |---|---|---|
 | `id` | `TEXT`, PK | Stable church identifier. |
-| `slug` | `TEXT`, unique | Legacy church card URL segment. |
 | `name` | `TEXT` | Church name transcribed from the source. |
 | `location_place_id` | `TEXT`, nullable, FK → `places.id` | Settlement with which the church is associated. |
 
@@ -209,7 +206,6 @@ Settlement cards.
 | Column | Type | Description |
 |---|---|---|
 | `id` | `TEXT`, PK | Stable settlement identifier. |
-| `slug` | `TEXT`, unique | Legacy settlement card URL segment. |
 | `name` | `TEXT` | The most recent name shown in the card's Names section. When that period has several names, use the first one listed. Update this field when editing or adding the latest name. |
 | `name_origin` | `TEXT` | Provenance of the main name. |
 | `type_code` | `TEXT`, FK → `place_types.code` | Settlement type. |

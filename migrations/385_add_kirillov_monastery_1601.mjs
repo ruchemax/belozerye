@@ -1,8 +1,13 @@
 import { readFile } from "node:fs/promises";
+import { restoreArchivalFragmentIds } from "./support/restore-archival-fragment-ids.mjs";
 
 export const up = async (db) => {
   const bookId = "kirillov-1601";
-  const html = await readFile(new URL("../content/books/kirillov_monastery-1601/index.html", import.meta.url), "utf8");
+  const archivedHtml = await readFile(new URL("../content/books/0004/index.html", import.meta.url), "utf8");
+  const html = restoreArchivalFragmentIds(archivedHtml, bookId).replace(
+    /href="\.\.\/\.\.\/\.\.\/dist\/((?:books|places|churches)\/\d+)\/index\.html"/gu,
+    'href="../../$1/"'
+  );
   db.prepare(`INSERT INTO books
     (id, slug, year, full_title, short_title, archive_reference, publication_reference, raw_json)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(

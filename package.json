@@ -16,7 +16,6 @@
     "db:remove-source-book-id": "node scripts/remove-source-book-id.mjs",
     "db:set-statuses-unknown": "node scripts/set-all-statuses-unknown.mjs",
     "db:name-model": "node scripts/create-place-name-model.mjs",
-    "db:rename-place-ids": "node scripts/rename-place-ids-to-public-slugs.mjs",
     "build": "node scripts/build-site.mjs --public && node scripts/audit-book-navigation.mjs",
     "build:dev": "node scripts/build-site.mjs --dev-imagery && node scripts/audit-book-navigation.mjs",
     "audit:release": "node scripts/audit-release.mjs",

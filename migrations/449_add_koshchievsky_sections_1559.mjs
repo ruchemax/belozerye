@@ -29,7 +29,7 @@ const toggle = (target) => `<button class="heading-toggle" type="button" data-bo
 const toc = (level, id, title) => `<div class="contents-entry contents-level-${level}" data-contents-entry data-contents-level="${level}"><a class="contents-link" href="#${id}">${escape(title)}</a></div>`;
 
 export const up = async (db) => {
-  const data = JSON.parse(await readFile(new URL("../content/books/kirillov_monastery-1559/koshchievsky-additions.json", import.meta.url), "utf8"));
+  const data = JSON.parse(await readFile(new URL("../content/books/0002/koshchievsky-additions.json", import.meta.url), "utf8"));
   let html = db.prepare("SELECT html FROM book_documents WHERE book_id = ?").get(bookId)?.html;
   if (!html || html.includes('id="seed-koshchievsky-title"')) throw new Error("Missing book or existing Koshchievsky sections.");
   const fragmentRows = [];

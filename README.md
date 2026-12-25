@@ -148,7 +148,7 @@ then rebuild the site. Create a copy of `data/belozerye.sqlite` before major
 edits. See [DATABASE.md](DATABASE.md) for the schema and editing workflow.
 
 When committing or pushing newly added book text, update that book's
-`content/books/<slug>/CHANGELOG.md` with the date and what was added. The first
+`content/books/<id>/CHANGELOG.md` with the date and what was added. The first
 entry is the publication date. Log only text additions, not formatting changes
 or other editorial corrections; see [AGENTS.md](AGENTS.md).
 

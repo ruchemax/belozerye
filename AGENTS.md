@@ -1,12 +1,13 @@
 # Журналы добавлений писцовых книг
 
-Для каждой книги ведётся отдельный журнал `content/books/<slug>/CHANGELOG.md`:
+Для каждой книги ведётся отдельный журнал `content/books/<id>/CHANGELOG.md`:
 
-- 1544 год: `content/books/belozersky_uezd-1544/CHANGELOG.md`.
-- 1559 год: `content/books/kirillov_monastery-1559/CHANGELOG.md`.
-- 1585 год: `content/books/belozersky_uezd-1585/CHANGELOG.md`.
-- 1601 год: `content/books/kirillov_monastery-1601/CHANGELOG.md`.
-- 1626/27 год: `content/books/belozersky_uezd-1626-27/CHANGELOG.md`.
+- 1544 год: `content/books/0001/CHANGELOG.md`.
+- 1559 год: `content/books/0002/CHANGELOG.md`.
+- 1585 год: `content/books/0003/CHANGELOG.md`.
+- 1601 год: `content/books/0004/CHANGELOG.md`.
+- 1626/27 год: `content/books/0005/CHANGELOG.md`.
+- 1719 год: `content/books/0006/CHANGELOG.md`.
 
 Перед коммитом или пушем нового текста книги обновляй её журнал в том же
 наборе изменений. Если добавлен текст нескольких книг, обновляй каждый

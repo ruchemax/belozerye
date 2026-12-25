@@ -30,4 +30,40 @@
     });
   }
   update();
+
+  if (new URLSearchParams(location.search).get("embed") === "1") return;
+  const addSectionControls = (panel, label, toggles, revealPanel) => {
+    if (!panel || toggles.length === 0) return;
+    const toolbar = document.createElement("div");
+    toolbar.className = "book-section-controls";
+    toolbar.setAttribute("role", "group");
+    toolbar.setAttribute("aria-label", label);
+    for (const [caption, expand] of [["Раскрыть всё", true], ["Закрыть всё", false]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.sectionAction = expand ? "expand" : "collapse";
+      button.title = caption;
+      button.setAttribute("aria-label", caption);
+      button.addEventListener("click", () => {
+        if (expand) revealPanel?.();
+        for (const toggle of toggles) {
+          if (toggle.getAttribute("aria-expanded") !== String(expand)) toggle.click();
+        }
+      });
+      toolbar.append(button);
+    }
+    panel.before(toolbar);
+  };
+
+  addSectionControls(contents, "Разделы оглавления",
+    [...contents.querySelectorAll("button[data-contents-level-toggle][aria-expanded]")],
+    () => {
+      if (contents.hidden) document.querySelector("[data-contents-toggle]")?.click();
+    });
+
+  const text = document.querySelector(".document-body");
+  if (text) {
+    addSectionControls(text, "Разделы текста книги",
+      [...text.querySelectorAll("button.heading-toggle[aria-expanded]")]);
+  }
 })();

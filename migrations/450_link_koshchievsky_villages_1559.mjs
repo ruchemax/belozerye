@@ -37,7 +37,7 @@ const keyId = "subdivision:Кощиевский ключ";
 
 export const up = async (db) => {
   const bookId = "kirillov-1559";
-  const data = JSON.parse(await readFile(new URL("../content/books/kirillov_monastery-1559/koshchievsky-additions.json", import.meta.url), "utf8"));
+  const data = JSON.parse(await readFile(new URL("../content/books/0002/koshchievsky-additions.json", import.meta.url), "utf8"));
   const records = Object.fromEntries(Object.entries(data).map(([key, entries]) => [key,entries.filter(e => e.type === "record")]));
   let html = db.prepare("SELECT html FROM book_documents WHERE book_id=?").get(bookId)?.html;
   if (!html) throw new Error("The 1559 book was not found.");

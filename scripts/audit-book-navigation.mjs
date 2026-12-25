@@ -26,6 +26,9 @@ for (const book of books) {
   finalIdsByBook.set(book.id, uniqueIds);
   const duplicates = [...uniqueIds].filter((id) => finalIds.filter((value) => value === id).length > 1);
   if (duplicates.length) failures.push(`${book.slug}: повторяющиеся id: ${duplicates.join(", ")}`);
+  const missing = new Set([...finalHtml.matchAll(/<a\b[^>]*\bhref="#([^"]+)"/giu)]
+    .map((match) => match[1]).filter((id) => !uniqueIds.has(id)));
+  if (missing.size) failures.push(`${book.id}: ссылки на отсутствующие якоря: ${[...missing].join(", ")}`);
 }
 
 for (const fragment of fragments) {
