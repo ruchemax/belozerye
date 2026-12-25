@@ -793,7 +793,7 @@ const applyBookTitles = (html, book) => {
     const updatedDate = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" })
       .format(new Date(`${book.page_updated_date}T00:00:00Z`));
     publicationDate = publicationDate.replace(/<\/p>$/u,
-      ` <span>· Обновлено: <time datetime="${escapeHtml(book.page_updated_date)}">${escapeHtml(updatedDate)}</time></span></p>`);
+      `<br>Обновлено: <time datetime="${escapeHtml(book.page_updated_date)}">${escapeHtml(updatedDate)}</time></p>`);
   }
   const publicationUrl = /<p\b[^>]*>\s*Публикация:\s*<a\b[^>]*href="([^"]+)"/iu.exec(html)?.[1];
   let beforeHeading = html.slice(0, headingMatch.index).replace(publicationDatePattern, "");
