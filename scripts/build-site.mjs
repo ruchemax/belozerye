@@ -2519,7 +2519,7 @@ const renderBookUpdate = (entry, { rootPrefix = "./", compact = false } = {}) =>
   const pageUpdatedDate = compact && entry.date === latestBookUpdates.get(entry.book.id)
     ? entry.book.page_updated_date : null;
   const date = pageUpdatedDate ?? entry.date;
-  const dateLabel = pageUpdatedDate ? `Обновлено: ${pageUpdatedDate.split("-").reverse().join(".")}` : entry.displayDate;
+  const dateLabel = pageUpdatedDate ? pageUpdatedDate.split("-").reverse().join(".") : entry.displayDate;
   return `<li class="update-item"><div class="update-meta"><time datetime="${escapeHtml(date)}">${escapeHtml(dateLabel)}</time>${entry.status ? `<span class="update-status">${escapeHtml(entry.status)}</span>` : ""}</div><article><${heading}><a href="${bookHref}">${escapeHtml(entry.book.short_title)}</a></${heading}>${description}</article></li>`;
 };
 const homeUpdates = bookUpdateEntries.slice(0, 3).map((entry) => renderBookUpdate(entry, { compact: true })).join("\n");
