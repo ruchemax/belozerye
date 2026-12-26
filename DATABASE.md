@@ -4,7 +4,7 @@ Database file: `data/belozerye.sqlite`. It is the website's only active data
 source: the site builder reads settlements, mentions, coordinates, and the full
 texts of books from it.
 
-The HTML files in `content/books` are retained as backup source material.
+The HTML files in `content/sources` are retained as backup source material.
 Each book's `CHANGELOG.md` records its publication date and later text additions.
 Update this journal when committing or pushing new book text, following
 [AGENTS.md](AGENTS.md). Formatting changes are not journal entries. The builder

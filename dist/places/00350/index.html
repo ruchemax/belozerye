@@ -1416,7 +1416,7 @@ footer {
         <summary>
           <span class="source-summary-copy">
             <span id="source-1" class="source-title">
-              <a href="../../books/0005/">
+              <a href="../../sources/0005/">
                 Писцовая книга Белозерского уезда (1626/27 г.)
               </a>
             </span>
@@ -1429,7 +1429,7 @@ footer {
 <div class="source-content-card">
             <div class="source-fragment">
               <section class="source-document-window" aria-label="Полпустоши, что был починок Югин" style="height:231px">
-                <iframe src="../../books/0005/?embed=1&view=fragment-layout-8&revision=f91cc67252eb&end=0005-0265&place=00350&fragment=0005-0265-heading" title="Полпустоши, что был починок Югин" loading="lazy" data-fragment-anchor="0005-0265-heading" data-fragment-end-anchor="0005-0265"></iframe>
+                <iframe src="../../sources/0005/?embed=1&view=fragment-layout-8&revision=b9e7307d6a7a&end=0005-0265&place=00350&fragment=0005-0265-heading" title="Полпустоши, что был починок Югин" loading="lazy" data-fragment-anchor="0005-0265-heading" data-fragment-end-anchor="0005-0265"></iframe>
               </section>
               <div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div>
               <button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button>
@@ -1438,7 +1438,7 @@ footer {
 <div class="source-content-card">
             <div class="source-fragment">
               <section class="source-document-window" aria-label="Полпустоши Юдиной" style="height:231px">
-                <iframe src="../../books/0005/?embed=1&view=fragment-layout-8&revision=f91cc67252eb&end=0005-0277&place=00350&fragment=0005-0277-heading" title="Полпустоши Юдиной" loading="lazy" data-fragment-anchor="0005-0277-heading" data-fragment-end-anchor="0005-0277"></iframe>
+                <iframe src="../../sources/0005/?embed=1&view=fragment-layout-8&revision=b9e7307d6a7a&end=0005-0277&place=00350&fragment=0005-0277-heading" title="Полпустоши Юдиной" loading="lazy" data-fragment-anchor="0005-0277-heading" data-fragment-end-anchor="0005-0277"></iframe>
               </section>
               <div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div>
               <button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button>
@@ -1695,8 +1695,9 @@ const supplementaryWindowPart = (document, anchor, includeHeading = false) => {
         }
         const target = document?.getElementById(fragmentAnchor);
         const endTarget = document?.getElementById(fragmentEndAnchor);
-        if (target?.matches("p") && endTarget?.matches("p")) {
-          setFrameHeight(frame, endTarget.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
+        const endParagraph = endTarget?.closest("p");
+        if (target?.matches("p") && endParagraph) {
+          setFrameHeight(frame, endParagraph.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
           return;
         }
         const fragment = endTarget?.closest("section.place-record, section.record");

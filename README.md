@@ -13,7 +13,7 @@ the complete static website.
 
 ## Highlights
 
-- Browse five historical source books and navigate their structured fragments.
+- Browse historical sources and navigate their structured fragments.
 - Explore 200+ settlement cards with citations back to the exact source passage.
 - View settlements and churches on an OpenLayers map with filtering, grouping,
   labels, and clustered markers.
@@ -57,7 +57,7 @@ SQLite database + HTML templates
 
 `data/belozerye.sqlite` is the only active editorial data source. The builder
 reads it together with files in `templates/` and writes the deployable site to
-`dist/`. HTML files in `content/books/` are retained as archival source material.
+`dist/`. HTML files in `content/sources/` are retained as archival source material.
 Each book also has a manually maintained `CHANGELOG.md` recording publication
 and subsequent text additions. The builder reads these journals for the home
 page's Updates section; archival HTML is not used by the build.
@@ -90,7 +90,7 @@ data/          SQLite database and local backups
 templates/     Source templates and shared map-marker configuration
 scripts/       Builder, local database editor, migrations, and quality checks
 migrations/    Versioned SQL database migrations
-content/books/ Archived source-book HTML and per-book text addition logs
+content/sources/ Source HTML and per-source text addition logs
 dist/          Generated site ready for deployment
 ```
 
@@ -148,7 +148,7 @@ then rebuild the site. Create a copy of `data/belozerye.sqlite` before major
 edits. See [DATABASE.md](DATABASE.md) for the schema and editing workflow.
 
 When committing or pushing newly added book text, update that book's
-`content/books/<id>/CHANGELOG.md` with the date and what was added. The first
+`content/sources/<id>/CHANGELOG.md` with the date and what was added. The first
 entry is the publication date. Log only text additions, not formatting changes
 or other editorial corrections; see [AGENTS.md](AGENTS.md).
 

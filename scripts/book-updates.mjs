@@ -30,7 +30,7 @@ export const parseBookChangelog = (markdown, source) => {
 
 export const loadBookUpdates = async (root, books, supplementarySources = []) => {
   const updates = await Promise.all(books.map(async (book) => {
-    const source = path.join(root, "content", "books", book.id, "CHANGELOG.md");
+    const source = path.join(root, "content", "sources", book.id, "CHANGELOG.md");
     const entries = parseBookChangelog(await readFile(source, "utf8"), source);
     return entries.map((entry) => ({ ...entry, book, isSupplementarySource: false }));
   }));

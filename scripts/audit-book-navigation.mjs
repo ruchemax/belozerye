@@ -20,7 +20,7 @@ const failures = [];
 const finalIdsByBook = new Map();
 
 for (const book of books) {
-  const finalHtml = await readFile(path.join(root, "dist", "books", book.slug, "index.html"), "utf8");
+  const finalHtml = await readFile(path.join(root, "dist", "sources", book.slug, "index.html"), "utf8");
   const finalIds = idsIn(finalHtml);
   const uniqueIds = new Set(finalIds);
   finalIdsByBook.set(book.id, uniqueIds);

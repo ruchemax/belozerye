@@ -3,7 +3,7 @@ import { restoreArchivalFragmentIds } from "./support/restore-archival-fragment-
 
 export const up = async (db) => {
   const bookId = "kirillov-1559";
-  const archivedHtml = await readFile(new URL("../content/books/0002/index.html", import.meta.url), "utf8");
+  const archivedHtml = await readFile(new URL("../content/sources/0002/index.html", import.meta.url), "utf8");
   const html = restoreArchivalFragmentIds(archivedHtml, bookId);
   const title = "Вытные книги Кириллова монастыря (1559 г.)";
   db.prepare(`INSERT INTO books

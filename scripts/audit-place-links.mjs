@@ -4,15 +4,15 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const placesPath = path.join(root, "dist", "places");
-const booksPath = path.join(root, "dist", "books");
+const sourcesPath = path.join(root, "dist", "sources");
 const placeSlugs = new Set((await readdir(placesPath, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name));
 const missing = [];
 
-for (const book of await readdir(booksPath, { withFileTypes: true })) {
+for (const book of await readdir(sourcesPath, { withFileTypes: true })) {
   if (!book.isDirectory()) continue;
-  const html = await readFile(path.join(booksPath, book.name, "index.html"), "utf8");
+  const html = await readFile(path.join(sourcesPath, book.name, "index.html"), "utf8");
   for (const match of html.matchAll(/href="(?:\.\.\/)+places\/([^"/?#]+)\//gu)) {
     if (!placeSlugs.has(match[1])) missing.push(`${book.name}: ${match[1]}`);
   }

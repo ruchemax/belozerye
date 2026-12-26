@@ -45,8 +45,8 @@ const htmlFiles = files.filter((file) => file.endsWith(".html"));
 
 for (const file of htmlFiles) {
   const route = path.relative(dist, file).split(path.sep).join("/");
-  if (/^(?:books|places|churches)\//u.test(route)
-      && !/^(?:books\/\d{4}|places\/\d{5}|churches\/\d{3})\/index\.html$/u.test(route)) {
+  if (route !== "sources/index.html" && /^(?:books|sources|places|churches)\//u.test(route)
+      && !/^(?:(?:books|sources)\/\d{4}|places\/\d{5}|churches\/\d{3})\/index\.html$/u.test(route)) {
     report(file, "адрес страницы должен использовать числовой идентификатор");
   }
   const html = await readFile(file, "utf8");

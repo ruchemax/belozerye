@@ -36,7 +36,7 @@ for (const row of db.prepare(`
     AND 1 = (SELECT COUNT(*) FROM fragments AS sibling WHERE sibling.book_id = fragments.book_id AND sibling.source_heading_id = fragments.source_heading_id)
 `).all()) {
   if (!bookHtml.has(row.slug)) {
-    bookHtml.set(row.slug, await readFile(path.join(root, "dist", "books", row.slug, "index.html"), "utf8"));
+    bookHtml.set(row.slug, await readFile(path.join(root, "dist", "sources", row.slug, "index.html"), "utf8"));
   }
   if (!bookHtml.get(row.slug).includes(`id="${row.id}"`)) {
     failures.push(`В книге ${row.slug} отсутствует якорь фрагмента ${row.id}.`);

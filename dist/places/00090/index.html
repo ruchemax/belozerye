@@ -1431,7 +1431,7 @@ footer {
         <summary>
           <span class="source-summary-copy">
             <span id="source-1" class="source-title">
-              <a href="../../books/0003/">
+              <a href="../../sources/0003/">
                 Писцовая книга Белозерского уезда (1585 г.)
               </a>
             </span>
@@ -1444,7 +1444,7 @@ footer {
 <div class="source-content-card">
             <div class="source-fragment">
               <section class="source-document-window" aria-label="Погост на речке на Угле" style="height:279px">
-                <iframe src="../../books/0003/?embed=1&view=fragment-layout-8&revision=f92f0bf515ff&end=0003-0001&place=00090&fragment=0003-0001-heading" title="Погост на речке на Угле" loading="lazy" data-fragment-anchor="0003-0001-heading" data-fragment-end-anchor="0003-0001"></iframe>
+                <iframe src="../../sources/0003/?embed=1&view=fragment-layout-8&revision=7a60b4230f06&end=0003-0001&place=00090&fragment=0003-0001-heading" title="Погост на речке на Угле" loading="lazy" data-fragment-anchor="0003-0001-heading" data-fragment-end-anchor="0003-0001"></iframe>
               </section>
               <div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div>
               <button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button>
@@ -1463,7 +1463,7 @@ footer {
         <summary>
           <span class="source-summary-copy">
             <span id="source-2" class="source-title">
-              <a href="../../books/0005/">
+              <a href="../../sources/0005/">
                 Писцовая книга Белозерского уезда (1626/27 г.)
               </a>
             </span>
@@ -1476,7 +1476,7 @@ footer {
 <div class="source-content-card">
             <div class="source-fragment">
               <section class="source-document-window" aria-label="Волость Чуровская, а в ней погост на государеве земле" style="height:351px">
-                <iframe src="../../books/0005/?embed=1&view=fragment-layout-8&revision=f91cc67252eb&end=0005-0002&place=00090&fragment=0005-0001-heading" title="Волость Чуровская, а в ней погост на государеве земле" loading="lazy" data-fragment-anchor="0005-0001-heading" data-fragment-end-anchor="0005-0002"></iframe>
+                <iframe src="../../sources/0005/?embed=1&view=fragment-layout-8&revision=b9e7307d6a7a&end=0005-0002&place=00090&fragment=0005-0001-heading" title="Волость Чуровская, а в ней погост на государеве земле" loading="lazy" data-fragment-anchor="0005-0001-heading" data-fragment-end-anchor="0005-0002"></iframe>
               </section>
               <div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div>
               <button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button>
@@ -1733,8 +1733,9 @@ const supplementaryWindowPart = (document, anchor, includeHeading = false) => {
         }
         const target = document?.getElementById(fragmentAnchor);
         const endTarget = document?.getElementById(fragmentEndAnchor);
-        if (target?.matches("p") && endTarget?.matches("p")) {
-          setFrameHeight(frame, endTarget.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
+        const endParagraph = endTarget?.closest("p");
+        if (target?.matches("p") && endParagraph) {
+          setFrameHeight(frame, endParagraph.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
           return;
         }
         const fragment = endTarget?.closest("section.place-record, section.record");

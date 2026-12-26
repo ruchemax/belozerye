@@ -1609,51 +1609,14 @@ html {
   text-decoration-line: underline;
 }
 
-.contents-list[data-astro-cid-zcak6nys] {
-  display: grid;
-  gap: .35rem;
-}
 
-.contents-link[data-astro-cid-zcak6nys] {
-  display: inline;
-  break-inside: avoid;
-  color: #9a3412;
-  font-weight: 400;
-  text-decoration: underline;
-}
 
-.contents-entry[data-astro-cid-zcak6nys] {
-  display: flex;
-  align-items: flex-start;
-  font-weight: 400;
-}
 
-.contents-entry[data-astro-cid-zcak6nys][hidden] {
-  display: none;
-}
 
-.contents-level-1[data-astro-cid-zcak6nys] {
-  margin-top: .4rem;
-}
 
-.contents-level-1[data-astro-cid-zcak6nys]:first-child {
-  margin-top: 0;
-}
 
-.contents-level-2[data-astro-cid-zcak6nys] {
-  padding-left: 1rem;
-}
 
-.contents-level-3[data-astro-cid-zcak6nys] {
-  padding-left: 2rem;
-}
 
-.contents-level-3[data-astro-cid-zcak6nys]:before {
-  width: 1.1em;
-  margin-right: .3rem;
-  content: "";
-  flex: none;
-}
 
 html {
   scroll-padding-top: 7rem;
@@ -1910,14 +1873,7 @@ html {
   text-indent: 0;
 }
 
-.person-name[data-astro-cid-zcak6nys] {
-  font-weight: 550;
-  font-style: normal;
-}
 
-.surname[data-astro-cid-zcak6nys] {
-  font-weight: 600;
-}
 
 .page-mark[data-astro-cid-zcak6nys] {
   color: #2563eb;
@@ -1935,9 +1891,6 @@ html {
   font-weight: inherit;
 }
 
-.document-body[data-astro-cid-zcak6nys] .full-record-heading[data-astro-cid-zcak6nys] .person-name[data-astro-cid-zcak6nys] {
-  font-weight: 650;
-}
 
 .document-body[data-astro-cid-zcak6nys] [data-astro-cid-zcak6nys]:is(h1, h2) .opening-heading-detail[data-astro-cid-zcak6nys] {
   color: #33281f;
@@ -2033,16 +1986,11 @@ html {
 .document-body .record-heading-line + .record-body > p {
   margin-block: 0 !important;
 }
-.document-body .person-name[data-astro-cid-zcak6nys] {
-  color: #33281f;
-  font-weight: 600;
-}
+
 </style>
   <style>
     .document-body a.place-mention.place-name { font-size: inherit; }
-    .document-body :is(h1, h2, h3, h4, h5, h6) .person-name[data-astro-cid-zcak6nys] {
-      color: inherit;
-    }
+
     .document-body h3.record-title:not(.place-heading) {
       margin-block: 1rem .5rem !important;
       padding-block-end: 0;
@@ -2275,109 +2223,6 @@ html {
   font-weight: 600 !important;
   font-style: italic;
 }
-/* Keep the contents rhythm identical across books with different source CSS. */
-.contents-heading {
-  margin: 0 0 1rem !important;
-  line-height: 1.25 !important;
-}
-#document-contents,
-#document-contents .toc-children {
-  display: grid !important;
-  grid-auto-rows: max-content !important;
-  row-gap: 0 !important;
-  margin: 0 !important;
-  padding-block: 0 !important;
-}
-#document-contents .contents-entry {
-  display: grid !important;
-  grid-template-columns: 1.1em minmax(0, 1fr) !important;
-  column-gap: .3rem !important;
-  align-items: start !important;
-  min-height: 0 !important;
-  margin: 0 0 .35rem !important;
-  padding-block: 0 !important;
-  line-height: 1.5 !important;
-}
-#document-contents .contents-entry[hidden] { display: none !important; }
-#document-contents[hidden],
-#document-contents .toc-children[hidden] { display: none !important; }
-#document-contents .contents-entry > * { margin-block: 0 !important; }
-#document-contents .contents-entry::before { content: none !important; }
-#document-contents .contents-link {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-}
-#document-contents .contents-link:has(.contents-label-flow) {
-  display: flex;
-  align-items: flex-end;
-  gap: .4em;
-  text-decoration: none !important;
-}
-.contents-label-flow { flex: 1 1 auto; min-width: 0; overflow: clip; }
-.contents-label { overflow-wrap: anywhere; text-decoration: underline; }
-.contents-leader {
-  display: inline-block;
-  position: relative;
-  width: 0;
-}
-.contents-leader::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: .4em;
-  inset-block-end: -.14em;
-  width: 100vw;
-  border-bottom: 2px dotted currentColor;
-  opacity: .55;
-}
-.contents-folio {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-style: italic;
-  text-decoration: underline;
-}
-#document-contents .contents-level-toggle {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  margin: 0 !important;
-  width: 1.1em !important;
-}
-#document-contents .contents-level-2 { padding-left: 1rem !important; }
-#document-contents .contents-level-3 { padding-left: 2rem !important; }
-#document-contents .contents-level-4 { padding-left: 3rem !important; }
-#document-contents .contents-entry.contents-level-1 {
-  margin-top: 0 !important;
-}
-.book-section-controls {
-  display: flex;
-  gap: .15rem;
-  margin-block: 0 .75rem;
-}
-.book-section-controls button {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: 0;
-  color: #9a3412;
-  background: transparent;
-  cursor: pointer;
-}
-.book-section-controls button::before,
-.book-section-controls button[data-section-action="expand"]::after {
-  content: "";
-  grid-area: 1 / 1;
-  width: .65rem;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-}
-.book-section-controls button[data-section-action="expand"]::after { transform: rotate(90deg); }
-.book-section-controls button:hover,
-.book-section-controls button:focus-visible { background: rgba(154, 52, 18, .09); }
-.book-section-controls button:active { background: rgba(154, 52, 18, .16); }
-.book-section-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 </style><style id="embedded-book-style">
 body.embedded-book > header,
 body.embedded-book > footer { display: none !important; }
@@ -2396,6 +2241,10 @@ body.embedded-book .paper-bottom-edge { display: none !important; }
 body.embedded-book .bound-parchment {
   padding: 0 calc(2.1rem) 0 1.35rem !important;
   background: transparent !important;
+}
+body.embedded-book .bound-parchment > .relative > :not(.document-body) {
+  max-width: none !important;
+  margin-inline: 0 !important;
 }
 body.embedded-book .document-body {
   max-width: none !important;
@@ -2588,7 +2437,7 @@ body.embedded-book .document-body a.place-mention:target:focus-visible {
 .book-reference-label { color: #000; font-weight: 600; }
 .book-bibliography a { color: #000 !important; text-decoration: none; }
 .book-bibliography a:hover { text-decoration: underline; text-underline-offset: 2px; }
-</style><link rel="stylesheet" href="../../css/book-typography.css?v=f8d41965f205">  <link rel="canonical" href="https://belozersky.uezd.workers.dev/sources/0007/">
+</style><link rel="stylesheet" href="../../css/book-typography.css?v=bb37be1f5e8f">  <link rel="canonical" href="https://belozersky.uezd.workers.dev/sources/0007/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Белозерье">
@@ -2656,7 +2505,7 @@ const supplementaryWindowPart = (document, anchor, includeHeading = false) => {
     return document.getElementById(fragment.dataset.cardFragmentHeading) ?? fragment;
   }
   return fragment?.closest(".inline-source-flow") ?? fragment;
-}; const fragmentPart = supplementaryWindowPart; const target = () => fragmentPart(document, targetId, true);  const ownHeading = (element) => element?.matches("h1,h2,h3,h4,h5,h6") ? element : element?.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6") ?? element; const fragmentHeight = () => { const targetElement = target(); const endElement = fragmentPart(document, endId); if (targetElement && endElement) return endElement.getBoundingClientRect().bottom - targetElement.getBoundingClientRect().top + 2; const anchor = ownHeading(targetElement); const endAnchor = ownHeading(endElement); const record = endElement?.closest("section.place-record, section.record"); if (!targetElement || !anchor || !endAnchor || !record || anchor.getBoundingClientRect().height <= 0) return 0; const headings = [...record.querySelectorAll("h1,h2,h3,h4,h5,h6")]; const nextHeading = headings.slice(headings.indexOf(endAnchor) + 1).find((heading) => heading.classList.contains("place-heading")); const boundary = nextHeading?.getBoundingClientRect().top; let bottom = anchor.getBoundingClientRect().bottom; for (const element of record.querySelectorAll("*")) { const rect = element.getBoundingClientRect(); if (boundary !== undefined && rect.top >= boundary) continue; bottom = Math.max(bottom, rect.bottom); } return bottom - targetElement.getBoundingClientRect().top + 2; }; const scrollToAnchor = () => { const element = target(); if (element) scrollTo(0, scrollY + element.getBoundingClientRect().top); }; const replaceFragmentLinks = () => document.querySelectorAll('a[href*="/places/"], a[href*="/churches/"]').forEach((link) => { const churchLink = link.matches('a[href*="/churches/"]'); const linkedPlaceId = !churchLink ? link.getAttribute("href")?.split("/places/")[1]?.split("/")[0] : null; const isOpenPlace = Boolean(openPlaceId && linkedPlaceId === openPlaceId); if (churchLink) link.classList.add("church-fragment-link"); if (isOpenPlace) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) { link.href = location.pathname + "#" + encodeURIComponent(anchorId); link.dataset.openPlaceSourceLink = "true"; } } link.target = "_top"; }); const reportFragmentHeight = () => { const height = fragmentHeight(); if (height > 0) parent.postMessage({ type: "belozerye-source-fragment", anchor: targetId, endAnchor: endId, height: Math.ceil(height) }, location.origin); }; document.addEventListener("click", (event) => { const link = event.target.closest('a[href*="/places/"], a[href*="/churches/"], a[data-open-place-source-link]'); if (!link) return; event.preventDefault(); const rawHref = link.getAttribute("href") || ""; const linkedPlaceId = rawHref.split("/places/")[1]?.split("/")[0]; let destination = link.href; if (openPlaceId && linkedPlaceId === openPlaceId) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) destination = location.pathname + "#" + encodeURIComponent(anchorId); } window.top.location.assign(destination); }); addEventListener("load", () => {  replaceFragmentLinks(); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 150); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 500); }); }</script>
+}; const fragmentPart = supplementaryWindowPart; const target = () => fragmentPart(document, targetId, true); const ownHeading = (element) => element?.matches("h1,h2,h3,h4,h5,h6") ? element : element?.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6") ?? element; const fragmentHeight = () => { const targetElement = target(); const endElement = fragmentPart(document, endId); if (targetElement && endElement) return endElement.getBoundingClientRect().bottom - targetElement.getBoundingClientRect().top + 2; const endParagraph = endElement?.closest("p"); if (targetElement?.matches("p") && endParagraph) return endParagraph.getBoundingClientRect().bottom - targetElement.getBoundingClientRect().top + 2; const anchor = ownHeading(targetElement); const endAnchor = ownHeading(endElement); const record = endElement?.closest("section.place-record, section.record"); if (!targetElement || !anchor || !endAnchor || !record || anchor.getBoundingClientRect().height <= 0) return 0; const headings = [...record.querySelectorAll("h1,h2,h3,h4,h5,h6")]; const nextHeading = headings.slice(headings.indexOf(endAnchor) + 1).find((heading) => heading.classList.contains("place-heading")); const boundary = nextHeading?.getBoundingClientRect().top; let bottom = anchor.getBoundingClientRect().bottom; for (const element of record.querySelectorAll("*")) { const rect = element.getBoundingClientRect(); if (boundary !== undefined && rect.top >= boundary) continue; bottom = Math.max(bottom, rect.bottom); } return bottom - targetElement.getBoundingClientRect().top + 2; }; const scrollToAnchor = () => { const element = target(); if (element) scrollTo({ top: scrollY + element.getBoundingClientRect().top, left: 0, behavior: "instant" }); }; const replaceFragmentLinks = () => document.querySelectorAll('a[href*="/places/"], a[href*="/churches/"]').forEach((link) => { const churchLink = link.matches('a[href*="/churches/"]'); const linkedPlaceId = !churchLink ? link.getAttribute("href")?.split("/places/")[1]?.split("/")[0] : null; const isOpenPlace = Boolean(openPlaceId && linkedPlaceId === openPlaceId); if (churchLink) link.classList.add("church-fragment-link"); if (isOpenPlace) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) { link.href = location.pathname + "#" + encodeURIComponent(anchorId); link.dataset.openPlaceSourceLink = "true"; } } link.target = "_top"; }); const reportFragmentHeight = () => { const height = fragmentHeight(); if (height > 0) parent.postMessage({ type: "belozerye-source-fragment", anchor: targetId, endAnchor: endId, height: Math.ceil(height) }, location.origin); }; document.addEventListener("click", (event) => { const link = event.target.closest('a[href*="/places/"], a[href*="/churches/"], a[data-open-place-source-link]'); if (!link) return; event.preventDefault(); const rawHref = link.getAttribute("href") || ""; const linkedPlaceId = rawHref.split("/places/")[1]?.split("/")[0]; let destination = link.href; if (openPlaceId && linkedPlaceId === openPlaceId) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) destination = location.pathname + "#" + encodeURIComponent(anchorId); } window.top.location.assign(destination); }); addEventListener("load", () => { replaceFragmentLinks(); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 150); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 500); }); }</script>
   <main class="flex-1">
     <section class="w-full text-white" data-astro-cid-zcak6nys>
       <div class="parchment-shell mx-auto w-full max-w-[1000px] px-3 pb-12 pt-4 md:px-5" data-astro-cid-zcak6nys>

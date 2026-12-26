@@ -303,109 +303,6 @@ const bookLayoutStyle = `<style id="book-layout-style">
   font-weight: 600 !important;
   font-style: italic;
 }
-/* Keep the contents rhythm identical across books with different source CSS. */
-.contents-heading {
-  margin: 0 0 1rem !important;
-  line-height: 1.25 !important;
-}
-#document-contents,
-#document-contents .toc-children {
-  display: grid !important;
-  grid-auto-rows: max-content !important;
-  row-gap: 0 !important;
-  margin: 0 !important;
-  padding-block: 0 !important;
-}
-#document-contents .contents-entry {
-  display: grid !important;
-  grid-template-columns: 1.1em minmax(0, 1fr) !important;
-  column-gap: .3rem !important;
-  align-items: start !important;
-  min-height: 0 !important;
-  margin: 0 0 .35rem !important;
-  padding-block: 0 !important;
-  line-height: 1.5 !important;
-}
-#document-contents .contents-entry[hidden] { display: none !important; }
-#document-contents[hidden],
-#document-contents .toc-children[hidden] { display: none !important; }
-#document-contents .contents-entry > * { margin-block: 0 !important; }
-#document-contents .contents-entry::before { content: none !important; }
-#document-contents .contents-link {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-}
-#document-contents .contents-link:has(.contents-label-flow) {
-  display: flex;
-  align-items: flex-end;
-  gap: .4em;
-  text-decoration: none !important;
-}
-.contents-label-flow { flex: 1 1 auto; min-width: 0; overflow: clip; }
-.contents-label { overflow-wrap: anywhere; text-decoration: underline; }
-.contents-leader {
-  display: inline-block;
-  position: relative;
-  width: 0;
-}
-.contents-leader::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: .4em;
-  inset-block-end: -.14em;
-  width: 100vw;
-  border-bottom: 2px dotted currentColor;
-  opacity: .55;
-}
-.contents-folio {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-style: italic;
-  text-decoration: underline;
-}
-#document-contents .contents-level-toggle {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  margin: 0 !important;
-  width: 1.1em !important;
-}
-#document-contents .contents-level-2 { padding-left: 1rem !important; }
-#document-contents .contents-level-3 { padding-left: 2rem !important; }
-#document-contents .contents-level-4 { padding-left: 3rem !important; }
-#document-contents .contents-entry.contents-level-1 {
-  margin-top: 0 !important;
-}
-.book-section-controls {
-  display: flex;
-  gap: .15rem;
-  margin-block: 0 .75rem;
-}
-.book-section-controls button {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  border: 1px solid currentColor;
-  border-radius: 0;
-  color: #9a3412;
-  background: transparent;
-  cursor: pointer;
-}
-.book-section-controls button::before,
-.book-section-controls button[data-section-action="expand"]::after {
-  content: "";
-  grid-area: 1 / 1;
-  width: .65rem;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-}
-.book-section-controls button[data-section-action="expand"]::after { transform: rotate(90deg); }
-.book-section-controls button:hover,
-.book-section-controls button:focus-visible { background: rgba(154, 52, 18, .09); }
-.book-section-controls button:active { background: rgba(154, 52, 18, .16); }
-.book-section-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 </style>`;
 const churchHighlightStyle = `<style id="church-name-highlight-style">
 .church-name-highlight {
@@ -837,6 +734,10 @@ body.embedded-book .bound-parchment {
   padding: 0 calc(2.1rem) 0 1.35rem !important;
   background: transparent !important;
 }
+body.embedded-book .bound-parchment > .relative > :not(.document-body) {
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
 body.embedded-book .document-body {
   max-width: none !important;
   margin: 0 !important;
@@ -852,9 +753,18 @@ body.embedded-book .document-body a.place-mention:target:focus-visible {
 }
 </style>`;
 const bookTypographyHref = `../../css/book-typography.css?v=${bookTypographyRevision}`;
-const addGlobalBookTypography = (html) => html.includes(`href="${bookTypographyHref}"`)
-  ? html
-  : html.replace(/<link rel="stylesheet" href="\.\.\/\.\.\/css\/book-typography\.css(?:\?[^"]*)?">/u, "")
+const addGlobalBookTypography = (html) => html
+    // Archived sources carry per-book rules for the same components.
+    .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/giu, (_, opening, css, closing) => {
+      const sharedSelectors = /^\.(?:contents-(?:entry|list|link|level-\d)|person-name|surname)\b|^strong\.person-name\b|^\.document-body\b[^{}]*\.person-name$/u;
+      const remainingCss = css.replace(/([^{}]+)\{([^{}]*)\}/gu, (rule, prelude) => {
+        const selector = prelude.replace(/\/\*[\s\S]*?\*\//gu, "").trim()
+          .replaceAll("[data-astro-cid-zcak6nys]", "");
+        return sharedSelectors.test(selector) ? "\n" : rule;
+      });
+      return opening + remainingCss + closing;
+    })
+    .replace(/<link rel="stylesheet" href="\.\.\/\.\.\/css\/book-typography\.css(?:\?[^"]*)?">/u, "")
     .replace("</head>", `<link rel="stylesheet" href="${bookTypographyHref}"></head>`);
 const supplementaryWindowPart = `
 const supplementaryWindowPart = (document, anchor, includeHeading = false) => {
@@ -869,26 +779,7 @@ const addEmbeddedBookMode = (html, { supplementary = false } = {}) => {
   let result = html.includes('id="embedded-book-style"')
     ? html.replace(/<style id="embedded-book-style">[\s\S]*?<\/style>/u, embeddedBookStyle)
     : html.replace("</head>", `${embeddedBookStyle}</head>`);
-const restrictEmbeddedRecord = `
-const restrictToTargetRecord = () => {
-  const record = target();
-  const documentBody = record?.closest(".document-body");
-  if (record?.matches("p") && record.id === endId && documentBody) {
-    documentBody.replaceChildren(record);
-    return;
-  }
-  if (!record?.hasAttribute("data-embed-record-only") || !documentBody) return;
-
-  const firstNestedRecord = record.querySelector("section.place-record, section.record");
-  if (firstNestedRecord) {
-    const tail = document.createRange();
-    tail.setStartBefore(firstNestedRecord);
-    tail.setEnd(record, record.childNodes.length);
-    tail.deleteContents();
-  }
-  documentBody.replaceChildren(record);
-};`;
-const script = `<script id="embedded-book-script">if (new URLSearchParams(location.search).get("embed") === "1") { document.body.classList.add("embedded-book"); const parameters = new URLSearchParams(location.search); const targetId = parameters.get("fragment") ?? decodeURIComponent(location.hash.slice(1)); const endId = parameters.get("end") || targetId; const openPlaceId = parameters.get("place"); ${supplementary ? supplementaryWindowPart : ""} const fragmentPart = ${supplementary ? "supplementaryWindowPart" : "(document, id) => document.getElementById(id)"}; const target = () => fragmentPart(document, targetId, true); ${supplementary ? "" : restrictEmbeddedRecord} const ownHeading = (element) => element?.matches("h1,h2,h3,h4,h5,h6") ? element : element?.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6") ?? element; const fragmentHeight = () => { const targetElement = target(); const endElement = fragmentPart(document, endId); ${supplementary ? "if (targetElement && endElement) return endElement.getBoundingClientRect().bottom - targetElement.getBoundingClientRect().top + 2;" : ""} const anchor = ownHeading(targetElement); const endAnchor = ownHeading(endElement); const record = endElement?.closest("section.place-record, section.record"); if (!targetElement || !anchor || !endAnchor || !record || anchor.getBoundingClientRect().height <= 0) return 0; const headings = [...record.querySelectorAll("h1,h2,h3,h4,h5,h6")]; const nextHeading = headings.slice(headings.indexOf(endAnchor) + 1).find((heading) => heading.classList.contains("place-heading")); const boundary = nextHeading?.getBoundingClientRect().top; let bottom = anchor.getBoundingClientRect().bottom; for (const element of record.querySelectorAll("*")) { const rect = element.getBoundingClientRect(); if (boundary !== undefined && rect.top >= boundary) continue; bottom = Math.max(bottom, rect.bottom); } return bottom - targetElement.getBoundingClientRect().top + 2; }; const scrollToAnchor = () => { const element = target(); if (element) scrollTo(0, scrollY + element.getBoundingClientRect().top); }; const replaceFragmentLinks = () => document.querySelectorAll('a[href*="/places/"], a[href*="/churches/"]').forEach((link) => { const churchLink = link.matches('a[href*="/churches/"]'); const linkedPlaceId = !churchLink ? link.getAttribute("href")?.split("/places/")[1]?.split("/")[0] : null; const isOpenPlace = Boolean(openPlaceId && linkedPlaceId === openPlaceId); if (churchLink) link.classList.add("church-fragment-link"); if (isOpenPlace) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) { link.href = location.pathname + "#" + encodeURIComponent(anchorId); link.dataset.openPlaceSourceLink = "true"; } } link.target = "_top"; }); const reportFragmentHeight = () => { const height = fragmentHeight(); if (height > 0) parent.postMessage({ type: "belozerye-source-fragment", anchor: targetId, endAnchor: endId, height: Math.ceil(height) }, location.origin); }; document.addEventListener("click", (event) => { const link = event.target.closest('a[href*="/places/"], a[href*="/churches/"], a[data-open-place-source-link]'); if (!link) return; event.preventDefault(); const rawHref = link.getAttribute("href") || ""; const linkedPlaceId = rawHref.split("/places/")[1]?.split("/")[0]; let destination = link.href; if (openPlaceId && linkedPlaceId === openPlaceId) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) destination = location.pathname + "#" + encodeURIComponent(anchorId); } window.top.location.assign(destination); }); addEventListener("load", () => { ${supplementary ? "" : "restrictToTargetRecord();"} replaceFragmentLinks(); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 150); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 500); }); }</script>`;
+const script = `<script id="embedded-book-script">if (new URLSearchParams(location.search).get("embed") === "1") { document.body.classList.add("embedded-book"); const parameters = new URLSearchParams(location.search); const targetId = parameters.get("fragment") ?? decodeURIComponent(location.hash.slice(1)); const endId = parameters.get("end") || targetId; const openPlaceId = parameters.get("place"); ${supplementary ? supplementaryWindowPart : ""} const fragmentPart = ${supplementary ? "supplementaryWindowPart" : "(document, id) => document.getElementById(id)"}; const target = () => fragmentPart(document, targetId, true); const ownHeading = (element) => element?.matches("h1,h2,h3,h4,h5,h6") ? element : element?.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6") ?? element; const fragmentHeight = () => { const targetElement = target(); const endElement = fragmentPart(document, endId); ${supplementary ? "if (targetElement && endElement) return endElement.getBoundingClientRect().bottom - targetElement.getBoundingClientRect().top + 2;" : ""} const endParagraph = endElement?.closest("p"); if (targetElement?.matches("p") && endParagraph) return endParagraph.getBoundingClientRect().bottom - targetElement.getBoundingClientRect().top + 2; const anchor = ownHeading(targetElement); const endAnchor = ownHeading(endElement); const record = endElement?.closest("section.place-record, section.record"); if (!targetElement || !anchor || !endAnchor || !record || anchor.getBoundingClientRect().height <= 0) return 0; const headings = [...record.querySelectorAll("h1,h2,h3,h4,h5,h6")]; const nextHeading = headings.slice(headings.indexOf(endAnchor) + 1).find((heading) => heading.classList.contains("place-heading")); const boundary = nextHeading?.getBoundingClientRect().top; let bottom = anchor.getBoundingClientRect().bottom; for (const element of record.querySelectorAll("*")) { const rect = element.getBoundingClientRect(); if (boundary !== undefined && rect.top >= boundary) continue; bottom = Math.max(bottom, rect.bottom); } return bottom - targetElement.getBoundingClientRect().top + 2; }; const scrollToAnchor = () => { const element = target(); if (element) scrollTo({ top: scrollY + element.getBoundingClientRect().top, left: 0, behavior: "instant" }); }; const replaceFragmentLinks = () => document.querySelectorAll('a[href*="/places/"], a[href*="/churches/"]').forEach((link) => { const churchLink = link.matches('a[href*="/churches/"]'); const linkedPlaceId = !churchLink ? link.getAttribute("href")?.split("/places/")[1]?.split("/")[0] : null; const isOpenPlace = Boolean(openPlaceId && linkedPlaceId === openPlaceId); if (churchLink) link.classList.add("church-fragment-link"); if (isOpenPlace) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) { link.href = location.pathname + "#" + encodeURIComponent(anchorId); link.dataset.openPlaceSourceLink = "true"; } } link.target = "_top"; }); const reportFragmentHeight = () => { const height = fragmentHeight(); if (height > 0) parent.postMessage({ type: "belozerye-source-fragment", anchor: targetId, endAnchor: endId, height: Math.ceil(height) }, location.origin); }; document.addEventListener("click", (event) => { const link = event.target.closest('a[href*="/places/"], a[href*="/churches/"], a[data-open-place-source-link]'); if (!link) return; event.preventDefault(); const rawHref = link.getAttribute("href") || ""; const linkedPlaceId = rawHref.split("/places/")[1]?.split("/")[0]; let destination = link.href; if (openPlaceId && linkedPlaceId === openPlaceId) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) destination = location.pathname + "#" + encodeURIComponent(anchorId); } window.top.location.assign(destination); }); addEventListener("load", () => { replaceFragmentLinks(); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 150); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 500); }); }</script>`;
   if (!result.includes('id="embedded-book-script"')) {
     result = result.replace(/<body\b[^>]*>/iu, (opening) => `${opening}${script}`);
   } else {
@@ -1023,7 +914,7 @@ const addBookRefresh = (html, book) => {
 };
 
 for (const book of books) {
-  const bookPath = path.join(root, "dist", "books", book.id, "index.html");
+  const bookPath = path.join(root, "dist", "sources", book.id, "index.html");
   let html = bookDocuments.get(book.id);
   if (!html) throw new Error(`В базе нет текста книги ${book.id}. Пересоздайте базу данных.`);
   html = html.replaceAll("../../belozerye-monastery-logo.svg", "../../images/icons/belozerye-monastery-logo.svg");
@@ -1696,8 +1587,9 @@ const renderSourceWindowSizing = () => `<script>
         }
         const target = document?.getElementById(fragmentAnchor);
         const endTarget = document?.getElementById(fragmentEndAnchor);
-        if (target?.matches("p") && endTarget?.matches("p")) {
-          setFrameHeight(frame, endTarget.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
+        const endParagraph = endTarget?.closest("p");
+        if (target?.matches("p") && endParagraph) {
+          setFrameHeight(frame, endParagraph.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
           return;
         }
         const fragment = endTarget?.closest("section.place-record, section.record");
@@ -1875,6 +1767,7 @@ const renderContextHistory = (mentions, valuesForContext, {
       return `${escapeHtml(period)} — ${labels.map(escapeHtml).join("; ")}`;
     });
 };
+const hasLandOwnershipLabel = (label) => Boolean(label?.trim()) && label.trim() !== "Не указана";
 const formatLandOwnershipLabels = (categories) => {
   const ownersByLabel = new Map();
   for (const { label, owners } of categories) {
@@ -1896,7 +1789,7 @@ const renderQuotedFragment = (mention, mergedMentions = []) => {
     `<a\\b([^>]*\\s)?href="\\.\\.\\/\\.\\.\\/places\\/${escapeRegex(place.id)}\\/"[^>]*>([\\s\\S]*?)<\\/a>`,
     "giu"
   );
-  const sourceFragmentHref = `../../books/${encodeURIComponent(book.id)}/#${encodeURIComponent(fragmentAnchor)}`;
+  const sourceFragmentHref = `../../sources/${encodeURIComponent(book.id)}/#${encodeURIComponent(fragmentAnchor)}`;
   const fragmentHtml = fragment.html?.replace(
     selfLinkPattern,
     (_match, attributes = "", content) => fragment.link_self_reference_to_source
@@ -1908,11 +1801,11 @@ const renderQuotedFragment = (mention, mergedMentions = []) => {
     const mergedAnchor = mergedFragment.id;
     const mergedPunctuation = mergedMention.source_punctuation ?? ",";
     const mergedFragmentHtml = mergedFragment.html?.replace(selfLinkPattern, "$2") ?? "";
-    return `<div class="merged-fragment"><h3 class="place-heading merged-place-heading"><a href="../../books/${encodeURIComponent(book.id)}/#${encodeURIComponent(mergedAnchor)}">${escapeHtml(mergedMention.source_name)}</a><span class="heading-comma">${escapeHtml(mergedPunctuation)}</span></h3>${mergedPunctuation ? " " : ""}${mergedFragmentHtml}</div>`;
+    return `<div class="merged-fragment"><h3 class="place-heading merged-place-heading"><a href="../../sources/${encodeURIComponent(book.id)}/#${encodeURIComponent(mergedAnchor)}">${escapeHtml(mergedMention.source_name)}</a><span class="heading-comma">${escapeHtml(mergedPunctuation)}</span></h3>${mergedPunctuation ? " " : ""}${mergedFragmentHtml}</div>`;
   }).join("\n");
   return `          <div class="transcription-fragment${fragment.hide_source_heading ? " is-headingless" : ""}" data-book-id="${escapeHtml(book.id)}">
             <span class="page-mark">${escapeHtml(formatFolioMark(fragment.folio, book))}</span>
-            ${fragment.hide_source_heading ? "" : `<h3 class="place-heading"><a href="../../books/${encodeURIComponent(book.id)}/#${encodeURIComponent(fragmentAnchor)}">${escapeHtml(mention.source_name)}</a></h3>`}${fragmentHtml || mergedHtml ? `<div class="village-lines">${fragmentHtml}${mergedHtml}</div>` : ""}
+            ${fragment.hide_source_heading ? "" : `<h3 class="place-heading"><a href="../../sources/${encodeURIComponent(book.id)}/#${encodeURIComponent(fragmentAnchor)}">${escapeHtml(mention.source_name)}</a></h3>`}${fragmentHtml || mergedHtml ? `<div class="village-lines">${fragmentHtml}${mergedHtml}</div>` : ""}
           </div>`;
 };
 const renderQuotedFragments = (sourceMentions) => {
@@ -1976,7 +1869,8 @@ const renderSourceGroup = (sourceMentions, index, openPlaceId) => {
     const targetAnchor = fragment.source_context_paragraph_id ?? fragment.source_context_heading_id ?? fragment.source_heading_id ?? fragment.id;
     const lastMention = windowMentions.at(-1);
     const lastFragment = fragmentsById.get(lastMention.fragment_id);
-    const endAnchor = fragment.source_context_paragraph_only ? targetAnchor : lastFragment.id;
+    const endAnchor = lastFragment.source_context_end_paragraph_id
+      ?? (fragment.source_context_paragraph_only ? targetAnchor : lastFragment.id);
     const label = mention.source_name;
     // The height is based on the former quotation size so the frame occupies
     // the same card space while allowing the full source text to be scrolled.
@@ -1985,7 +1879,7 @@ const renderSourceGroup = (sourceMentions, index, openPlaceId) => {
       return total + plainText(itemFragment.html ?? "").length + String(item.source_name ?? "").length;
     }, 0);
     const windowHeight = Math.max(230, Math.min(540, 135 + Math.ceil(textLength / 52) * 24));
-    const bookUrl = `../../books/${encodeURIComponent(book.id)}/?embed=1&view=fragment-layout-8&revision=${bookRevisions.get(book.id)}&end=${encodeURIComponent(endAnchor)}&place=${encodeURIComponent(openPlaceId)}&fragment=${encodeURIComponent(targetAnchor)}`;
+    const bookUrl = `../../sources/${encodeURIComponent(book.id)}/?embed=1&view=fragment-layout-8&revision=${bookRevisions.get(book.id)}&end=${encodeURIComponent(endAnchor)}&place=${encodeURIComponent(openPlaceId)}&fragment=${encodeURIComponent(targetAnchor)}`;
     return renderSourceWindow({ url: bookUrl, label, targetAnchor, endAnchor, windowHeight });
   }).join("\n");
   const sourceContent = sourceWindows;
@@ -1997,7 +1891,7 @@ const renderSourceGroup = (sourceMentions, index, openPlaceId) => {
         <summary>
           <span class="source-summary-copy">
             <span id="${headingId}" class="source-title">
-              <a href="../../books/${encodeURIComponent(book.id)}/">
+              <a href="../../sources/${encodeURIComponent(book.id)}/">
                 ${escapeHtml(book.short_title)}
               </a>
             </span>
@@ -2077,7 +1971,7 @@ expectedFiles.set(path.join(root, "dist", "404.html"), notFoundTemplate);
 expectedFiles.set(path.join(root, "dist", "_headers"), responseHeaders);
 const book1544 = books.find((book) => book.id === "0001");
 if (book1544) {
-  const book1544Path = path.join(root, "dist", "books", book1544.id, "index.html");
+  const book1544Path = path.join(root, "dist", "sources", book1544.id, "index.html");
   expectedFiles.set(book1544Path, bookHtmlByPath.get(book1544Path));
 }
 const mapMarkerData = [...mapPlaces.map((marker) => ({
@@ -2392,14 +2286,14 @@ for (const place of places) {
   });
   const landOwnerships = renderContextHistory(placeMentions, (context) =>
     (context.land_categories ?? [context.land_category])
-      .map((category) => category?.label && ({
+      .filter((category) => hasLandOwnershipLabel(category?.label))
+      .map((category) => ({
         value: category,
         period: category.display_period
-      }))
-      .filter(Boolean),
+      })),
     {
       formatValues: formatLandOwnershipLabels,
-      supplementary: supplementaryMentions.filter((mention) => mention.land_category).map((mention) => ({
+      supplementary: supplementaryMentions.filter((mention) => hasLandOwnershipLabel(mention.land_category)).map((mention) => ({
         period: mention.evidence_year ?? mention.year,
         value: { label: mention.land_category, owners: mention.land_owner ? [mention.land_owner] : [] }
       }))
@@ -2447,7 +2341,7 @@ ${renderOverviewItems(linkedChurches.map((church) => {
     MAP_SECTION: renderMapSection(place, map),
     MAP_SCRIPTS: `${renderMapScripts(place, map)}${renderSourceWindowSizing()}`
   }).replace(
-    /\s*<details class="overview">\s*<summary><span class="overview-label">Административная принадлежность<\/span><\/summary>\s*<ul class="overview-value">\s*<\/ul>\s*<\/details>/u,
+    /\s*<details class="overview">\s*<summary><span class="overview-label">(?:Административная принадлежность|Принадлежность земли)<\/span><\/summary>\s*<ul class="overview-value">\s*<\/ul>\s*<\/details>/gu,
     ""
   );
   expectedFiles.set(path.join(root, "dist", "places", place.id, "index.html"), html);
@@ -2469,8 +2363,8 @@ const renderChurchCard = (church) => {
   const bookSources = sources.map((sourceItem) => {
     const fragmentAnchor = sourceItem.fragment_id;
     const encodedFragmentAnchor = encodeURIComponent(fragmentAnchor);
-    const sourceUrl = `../../books/${encodeURIComponent(sourceItem.book_id)}/?embed=1&view=fragment-layout-8&revision=${bookRevisions.get(fragmentsById.get(sourceItem.fragment_id).book_id)}&end=${encodedFragmentAnchor}&fragment=${encodedFragmentAnchor}`;
-    const sourceLink = `../../books/${encodeURIComponent(sourceItem.book_id)}/#${encodeURIComponent(sourceItem.source_anchor)}`;
+    const sourceUrl = `../../sources/${encodeURIComponent(sourceItem.book_id)}/?embed=1&view=fragment-layout-8&revision=${bookRevisions.get(fragmentsById.get(sourceItem.fragment_id).book_id)}&end=${encodedFragmentAnchor}&fragment=${encodedFragmentAnchor}`;
+    const sourceLink = `../../sources/${encodeURIComponent(sourceItem.book_id)}/#${encodeURIComponent(sourceItem.source_anchor)}`;
     const html = `<section class="mention-card"><details class="source-details"><summary><span class="source-summary-copy"><span class="source-title"><a href="${sourceLink}">${escapeHtml(sourceItem.source_title)}</a></span></span></summary><div class="source-body"><div class="source-content-card"><div class="source-fragment"><section class="source-document-window" aria-label="Фрагмент источника" style="height:320px"><iframe src="${sourceUrl}" title="Фрагмент источника" loading="lazy" data-fragment-anchor="${escapeHtml(fragmentAnchor)}" data-fragment-end-anchor="${escapeHtml(fragmentAnchor)}"></iframe></section><div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div><button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button></div></div></div></details></section>`;
     return { year: sourceItem.source_year, html };
   });
@@ -2516,7 +2410,7 @@ for (const mention of mentions) {
   const book = booksById.get(fragment.book_id);
   if (book.id === "0001") {
     if (fragment.content_class || fragment.hide_source_heading) continue;
-    const bookPath = path.join(root, "dist", "books", book.id, "index.html");
+    const bookPath = path.join(root, "dist", "sources", book.id, "index.html");
     let html = bookUpdates.get(bookPath) ?? bookHtmlByPath.get(bookPath);
     const sectionPattern = new RegExp(`<section\\b[^>]*\\bid="${escapeRegex(fragment.source_heading_id)}"[^>]*>`, "iu");
     let sectionMatch = sectionPattern.exec(html);
@@ -2543,7 +2437,7 @@ for (const mention of mentions) {
     continue;
   }
   if (book.manage_place_links === false) continue;
-  const bookPath = path.join(root, "dist", "books", book.id, "index.html");
+  const bookPath = path.join(root, "dist", "sources", book.id, "index.html");
   let html = bookUpdates.get(bookPath) ?? bookHtmlByPath.get(bookPath);
   const headingId = fragment.source_heading_id ?? place.id;
   const headingPattern = new RegExp(`<h([1-6])\\b[^>]*\\bid="${escapeRegex(headingId)}"[^>]*>`, "iu");
@@ -2651,7 +2545,7 @@ const ensureBookCommaSpacing = (html) => {
 
 for (const [bookPath, html] of bookUpdates) expectedFiles.set(bookPath, html);
 for (const book of books) {
-  const bookPath = path.join(root, "dist", "books", book.id, "index.html");
+  const bookPath = path.join(root, "dist", "sources", book.id, "index.html");
   const html = bookUpdates.get(bookPath) ?? bookHtmlByPath.get(bookPath);
   expectedFiles.set(bookPath, ensureBookCommaSpacing(addBookLocationMarkers(addGlobalBookTypography(html))));
 }
@@ -2677,7 +2571,7 @@ for (const source of supplementarySources) {
   sourceDocumentItems.push({ route, year: source.year, title: source.short_title, description: source.full_title });
 }
 const sourceItems = [...books.map((book) => ({
-  route: `books/${encodeURIComponent(book.id)}`,
+  route: `sources/${encodeURIComponent(book.id)}`,
   year: book.year,
   title: book.short_title,
   description: book.id === "0002" ? "" : book.full_title
@@ -2704,8 +2598,7 @@ const homePlaceSearch = [...places]
   }));
 const normalizeUpdateHeading = (value) => plainText(value).replace(/[▾▸]/gu, "").replace(/[.,:;]+$/u, "").trim();
 const renderBookUpdate = (entry, { rootPrefix = "./", compact = false } = {}) => {
-  const documentRoute = entry.isSupplementarySource ? "sources" : "books";
-  const bookHref = `${rootPrefix}${documentRoute}/${encodeURIComponent(entry.book.id)}/`;
+  const bookHref = `${rootPrefix}sources/${encodeURIComponent(entry.book.id)}/`;
   const documentHtml = entry.isSupplementarySource
     ? supplementaryDocuments.get(entry.book.id)?.html
     : bookDocuments.get(entry.book.id);
@@ -2718,7 +2611,8 @@ const renderBookUpdate = (entry, { rootPrefix = "./", compact = false } = {}) =>
     return `<li class="update-section"><a href="${href}">${escapeHtml(section.title)}</a><span class="update-folios">${rangeLabel} ${escapeHtml(section.folios)}</span></li>`;
   }).join("");
   const firstSection = entry.sections[0];
-  const summary = `${firstSection.title} · ${entry.isSupplementarySource ? "С." : "л."} ${firstSection.folios}`;
+  const compactFolioLabel = entry.isSupplementarySource ? "С." : /[-–—,;]/u.test(firstSection.folios) ? "лл." : "л.";
+  const summary = `${firstSection.title} · ${compactFolioLabel} ${firstSection.folios}`;
   const description = entry.isSupplementarySource ? ""
     : compact ? `<p class="update-description">${escapeHtml(summary)}</p>` : `<ul class="update-sections">${sections}</ul>`;
   const heading = compact ? "h3" : "h2";
@@ -2853,6 +2747,27 @@ for (const [filePath, html] of expectedFiles) {
   const withoutHeaderStyles = withHeader.replace(/<style id="global-site-header-styles">[\s\S]*?<\/style>\s*/giu, "")
     .replace(/[ \t]+(?=\r?$)/gmu, "");
   expectedFiles.set(filePath, withoutHeaderStyles.replace(/<\/head>/iu, `<style id="global-site-header-styles">${siteHeaderStyles}</style>\n</head>`));
+}
+
+// Keep old bookmarks and embedded citations working after the move to sources.
+for (const book of books) {
+  const destination = `../../sources/${encodeURIComponent(book.id)}/`;
+  expectedFiles.set(path.join(root, "dist", "books", book.id, "index.html"), `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${siteUrl}/sources/${encodeURIComponent(book.id)}/">
+  <title>Перенос источника ${escapeHtml(book.id)}</title>
+  <script>location.replace(${JSON.stringify(destination)} + location.search + location.hash);</script>
+</head>
+<body>
+  <h1>Источник перенесён</h1>
+  <a href="${destination}">Открыть источник</a>
+</body>
+</html>
+`);
 }
 
 let changed = 0;

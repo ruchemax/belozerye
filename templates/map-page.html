@@ -1030,7 +1030,7 @@
         if (!size || !size[0] || !size[1]) return;
         map.getView().fit(source.getExtent(), {
           size,
-          padding: labelSafePadding(source.getFeatures()),
+          padding: [70, 70, 70, 70],
           maxZoom: featureCount === 1 ? 13 : 14,
           duration: 0
         });

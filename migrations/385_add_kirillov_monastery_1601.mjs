@@ -3,7 +3,7 @@ import { restoreArchivalFragmentIds } from "./support/restore-archival-fragment-
 
 export const up = async (db) => {
   const bookId = "kirillov-1601";
-  const archivedHtml = await readFile(new URL("../content/books/0004/index.html", import.meta.url), "utf8");
+  const archivedHtml = await readFile(new URL("../content/sources/0004/index.html", import.meta.url), "utf8");
   const html = restoreArchivalFragmentIds(archivedHtml, bookId).replace(
     /href="\.\.\/\.\.\/\.\.\/dist\/((?:books|places|churches)\/\d+)\/index\.html"/gu,
     'href="../../$1/"'

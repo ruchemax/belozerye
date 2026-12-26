@@ -16,7 +16,7 @@ db.close();
 const bookHtml = new Map();
 for (const row of rows) {
   if (!bookHtml.has(row.slug)) {
-    bookHtml.set(row.slug, await readFile(path.join(root, "dist", "books", row.slug, "index.html"), "utf8"));
+    bookHtml.set(row.slug, await readFile(path.join(root, "dist", "sources", row.slug, "index.html"), "utf8"));
   }
 }
 const missing = rows.filter((row) => !bookHtml.get(row.slug).includes(`id="${row.fragment_id}"`));
