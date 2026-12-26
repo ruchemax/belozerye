@@ -196,6 +196,22 @@ export const books = db.prepare("SELECT * FROM books ORDER BY rowid").all().map(
   publication_reference: row.publication_reference
   };
 });
+export const supplementarySources = db.prepare(`
+  SELECT id, year, short_title, full_title, archive_reference
+  FROM supplementary_sources ORDER BY year, id
+`).all();
+export const supplementaryPlaceMentions = Map.groupBy(db.prepare(`
+  SELECT mentions.*, sources.year, sources.short_title
+  FROM supplementary_place_mentions AS mentions
+  JOIN supplementary_sources AS sources ON sources.id = mentions.source_id
+  ORDER BY sources.year, mentions.source_id, mentions.source_anchor
+`).all(), (mention) => mention.place_id);
+export const supplementaryChurchMentions = Map.groupBy(db.prepare(`
+  SELECT mentions.*, sources.year, sources.short_title
+  FROM supplementary_church_mentions AS mentions
+  JOIN supplementary_sources AS sources ON sources.id = mentions.source_id
+  ORDER BY sources.year, mentions.source_id, mentions.source_anchor
+`).all(), (mention) => mention.church_id);
 export const fragments = db.prepare("SELECT * FROM fragments ORDER BY book_id, position").all().map((row) => ({
   ...parseRaw(row.raw_json),
   id: row.id, book_id: row.book_id, source_heading_id: row.source_heading_id, folio: row.folio,

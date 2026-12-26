@@ -130,6 +130,7 @@ main {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  overflow-anchor: none;
   padding: 0 .35rem 2rem 0;
   scrollbar-gutter: stable;
 }
@@ -1144,6 +1145,9 @@ h2 {
 }
 
 @media (max-width: 950px) {
+  html:has(.source-details[open]) {
+    overflow-anchor: none;
+  }
   .site-nav {
     padding-inline: 16px;
   }

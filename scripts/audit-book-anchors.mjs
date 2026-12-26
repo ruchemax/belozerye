@@ -21,11 +21,12 @@ for (const entry of await readdir(placesRoot, { withFileTypes: true })) {
       missing.push(`${entry.name}: books/${bookSlug}/#${anchor}`);
     }
   }
-  const sourceFrames = page.matchAll(/<iframe\b[^>]*\bsrc="\.\.\/\.\.\/books\/([^/]+)\/\?[^"#]*#([^"]+)"/gu);
+  const sourceFrames = page.matchAll(/<iframe\b[^>]*\bsrc="\.\.\/\.\.\/books\/([^/]+)\/(\?[^"]+)"/gu);
   for (const frame of sourceFrames) {
     checked += 1;
     const bookSlug = decodeURIComponent(frame[1]);
-    const anchor = decodeURIComponent(frame[2]);
+    const url = new URL(frame[2].replaceAll("&amp;", "&"), "https://example.invalid/");
+    const anchor = url.searchParams.get("fragment") ?? decodeURIComponent(url.hash.slice(1));
     if (!bookCache.has(bookSlug)) {
       bookCache.set(bookSlug, await readFile(join("dist/books", bookSlug, "index.html"), "utf8"));
     }

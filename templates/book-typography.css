@@ -1,0 +1,66 @@
+.document-body h1 {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+}
+.document-body h1.primary-section-heading {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+}
+
+.document-body h2 {
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+}
+.document-body h2.group-heading,
+.document-body h2.record-owner-heading {
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+}
+
+.document-body h3 {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+.document-body h3.record-title,
+.document-body h3.place-heading {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+.document-body :is(h1, h2, h3) :is(a, .place-title-link) {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+.document-body h3.place-heading a.place-title-link {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+.document-body h3.record-title a.place-title-link {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+.document-body a.place-name {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.document-body :is(h1, h2, h3) a.place-name {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+.document-body :is(a[href*="/places/"], a[data-open-place-source-link]) {
+  color: #9a3412 !important;
+  text-decoration-line: underline !important;
+  text-decoration-color: rgba(154, 52, 18, .55) !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: .14em !important;
+}
+
+.document-body :is(a[href*="/places/"], a[data-open-place-source-link]):hover,
+.document-body :is(a[href*="/places/"], a[data-open-place-source-link]):focus-visible {
+  color: #7c2d12 !important;
+  text-decoration-color: currentColor !important;
+}

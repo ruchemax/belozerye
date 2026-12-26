@@ -130,6 +130,7 @@ main {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  overflow-anchor: none;
   padding: 0 .35rem 2rem 0;
   scrollbar-gutter: stable;
 }
@@ -1144,6 +1145,9 @@ h2 {
 }
 
 @media (max-width: 950px) {
+  html:has(.source-details[open]) {
+    overflow-anchor: none;
+  }
   .site-nav {
     padding-inline: 16px;
   }
@@ -1424,7 +1428,7 @@ footer {
 <div class="source-content-card">
             <div class="source-fragment">
               <section class="source-document-window" aria-label="Деревня Ивана Рослово" style="height:230px">
-                <iframe src="../../books/0002/?embed=1&view=fragment-layout-8&revision=808490e5538f&end=0002-0028&place=00285#0002-0028" title="Деревня Ивана Рослово" loading="lazy" data-fragment-anchor="0002-0028" data-fragment-end-anchor="0002-0028"></iframe>
+                <iframe src="../../books/0002/?embed=1&view=fragment-layout-8&revision=ed8db1a77da5&end=0002-0028&place=00285&fragment=0002-0028-heading" title="Деревня Ивана Рослово" loading="lazy" data-fragment-anchor="0002-0028-heading" data-fragment-end-anchor="0002-0028"></iframe>
               </section>
               <div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div>
               <button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button>
@@ -1433,7 +1437,7 @@ footer {
 <div class="source-content-card">
             <div class="source-fragment">
               <section class="source-document-window" aria-label="Деревня Рослово" style="height:230px">
-                <iframe src="../../books/0002/?embed=1&view=fragment-layout-8&revision=808490e5538f&end=0002-0135&place=00285#0002-0135" title="Деревня Рослово" loading="lazy" data-fragment-anchor="0002-0135" data-fragment-end-anchor="0002-0135"></iframe>
+                <iframe src="../../books/0002/?embed=1&view=fragment-layout-8&revision=ed8db1a77da5&end=0002-0135&place=00285&fragment=0002-0135-heading" title="Деревня Рослово" loading="lazy" data-fragment-anchor="0002-0135-heading" data-fragment-end-anchor="0002-0135"></iframe>
               </section>
               <div class="source-resize-handle" data-source-resize role="separator" aria-orientation="horizontal" aria-label="Потяните нижнюю границу вниз, чтобы увеличить окно" title="Потяните нижнюю границу вниз, чтобы увеличить окно"></div>
               <button class="source-fragment-reset" type="button" data-return-to-fragment aria-label="Вернуться к фрагменту" title="Вернуться к фрагменту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11h2.25v9h14.5v-9h2.25L12 3Z"/></svg></button>
@@ -1657,6 +1661,15 @@ footer {
   loadMapMarkers();
 </script><script>
   (() => {
+
+const supplementaryWindowPart = (document, anchor, includeHeading = false) => {
+  const fragment = [...(document?.querySelectorAll("[data-card-fragment]") ?? [])]
+    .find((element) => element.dataset.cardFragment === anchor);
+  if (includeHeading && fragment?.dataset.cardFragmentHeading) {
+    return document.getElementById(fragment.dataset.cardFragmentHeading) ?? fragment;
+  }
+  return fragment?.closest(".inline-source-flow") ?? fragment;
+};
     const frameIsVisible = (frame) => frame.getBoundingClientRect().width > 0
       && frame.getBoundingClientRect().height > 0;
     const setFrameHeight = (frame, height) => {
@@ -1672,10 +1685,17 @@ footer {
       if (!frameIsVisible(frame)) return;
       try {
         const document = frame.contentDocument;
-        const target = document?.getElementById(frame.dataset.fragmentAnchor);
-        const endTarget = document?.getElementById(frame.dataset.fragmentEndAnchor ?? frame.dataset.fragmentAnchor);
-        if (target === endTarget && target?.matches("p")) {
-          setFrameHeight(frame, target.getBoundingClientRect().height + 2);
+        const { fragmentAnchor, fragmentEndAnchor = fragmentAnchor } = frame.dataset;
+        const supplementaryStart = supplementaryWindowPart(document, fragmentAnchor, true);
+        const supplementaryEnd = supplementaryWindowPart(document, fragmentEndAnchor);
+        if (supplementaryStart && supplementaryEnd) {
+          setFrameHeight(frame, supplementaryEnd.getBoundingClientRect().bottom - supplementaryStart.getBoundingClientRect().top + 2);
+          return;
+        }
+        const target = document?.getElementById(fragmentAnchor);
+        const endTarget = document?.getElementById(fragmentEndAnchor);
+        if (target?.matches("p") && endTarget?.matches("p")) {
+          setFrameHeight(frame, endTarget.getBoundingClientRect().bottom - target.getBoundingClientRect().top + 2);
           return;
         }
         const fragment = endTarget?.closest("section.place-record, section.record");
@@ -1709,7 +1729,9 @@ footer {
     const scrollToFragment = (frame) => {
       if (!frameIsVisible(frame)) return false;
       try {
-        const target = frame.contentDocument?.getElementById(frame.dataset.fragmentAnchor);
+        const document = frame.contentDocument;
+        const target = supplementaryWindowPart(document, frame.dataset.fragmentAnchor, true)
+          ?? document?.getElementById(frame.dataset.fragmentAnchor);
         if (!target || !frame.contentWindow) return false;
         const targetTop = frame.contentWindow.scrollY + target.getBoundingClientRect().top;
         frame.contentWindow.scrollTo({ top: targetTop, left: 0, behavior: "auto" });

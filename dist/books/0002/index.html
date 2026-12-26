@@ -2544,7 +2544,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
   grid-column: 2 !important;
   grid-row: 1 !important;
 }
-#document-contents .contents-link:has(.contents-folio) {
+#document-contents .contents-link:has(.contents-label-flow) {
   display: flex;
   align-items: flex-end;
   gap: .4em;
@@ -2638,13 +2638,16 @@ body.embedded-book .document-body {
   max-width: none !important;
   margin: 0 !important;
 }
-html:has(body.embedded-book) { scroll-padding-top: 0 !important; }
+html:has(body.embedded-book) {
+  scroll-padding-top: 0 !important;
+  overscroll-behavior-y: contain;
+}
 body.embedded-book [id] { scroll-margin-top: 0 !important; }
 body.embedded-book .document-body a.place-mention:target:focus { outline: none; }
 body.embedded-book .document-body a.place-mention:target:focus-visible {
   text-decoration-thickness: 2px !important;
 }
-</style><meta name="belozerye-book-revision" content="808490e5538f" data-book-slug="0002">  <link rel="canonical" href="https://belozersky.uezd.workers.dev/books/0002/">
+</style><meta name="belozerye-book-revision" content="ed8db1a77da5" data-book-slug="0002"><link rel="stylesheet" href="../../css/book-typography.css?v=f8d41965f205">  <link rel="canonical" href="https://belozersky.uezd.workers.dev/books/0002/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Белозерье">
@@ -2694,7 +2697,7 @@ body.embedded-book .document-body a.place-mention:target:focus-visible {
 }
 </style>
 </head>
-<body class="m-0 flex min-h-screen flex-col text-white bg-fixed bg-cover bg-center bg-no-repeat" style="background-image:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0)), url('../../images/background/local-history-map-bg.webp');background-color:#0b1220"><script id="embedded-book-script">if (new URLSearchParams(location.search).get("embed") === "1") { document.body.classList.add("embedded-book"); const parameters = new URLSearchParams(location.search); const targetId = decodeURIComponent(location.hash.slice(1)); const endId = parameters.get("end") || targetId; const openPlaceId = parameters.get("place"); const target = () => document.getElementById(targetId);
+<body class="m-0 flex min-h-screen flex-col text-white bg-fixed bg-cover bg-center bg-no-repeat" style="background-image:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0)), url('../../images/background/local-history-map-bg.webp');background-color:#0b1220"><script id="embedded-book-script">if (new URLSearchParams(location.search).get("embed") === "1") { document.body.classList.add("embedded-book"); const parameters = new URLSearchParams(location.search); const targetId = parameters.get("fragment") ?? decodeURIComponent(location.hash.slice(1)); const endId = parameters.get("end") || targetId; const openPlaceId = parameters.get("place");  const fragmentPart = (document, id) => document.getElementById(id); const target = () => fragmentPart(document, targetId, true);
 const restrictToTargetRecord = () => {
   const record = target();
   const documentBody = record?.closest(".document-body");
@@ -2712,7 +2715,7 @@ const restrictToTargetRecord = () => {
     tail.deleteContents();
   }
   documentBody.replaceChildren(record);
-}; const ownHeading = (element) => element?.matches("h1,h2,h3,h4,h5,h6") ? element : element?.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6") ?? element; const fragmentHeight = () => { const targetElement = target(); const endElement = document.getElementById(endId); const anchor = ownHeading(targetElement); const endAnchor = ownHeading(endElement); const record = endElement?.closest("section.place-record, section.record"); if (!targetElement || !anchor || !endAnchor || !record || anchor.getBoundingClientRect().height <= 0) return 0; const headings = [...record.querySelectorAll("h1,h2,h3,h4,h5,h6")]; const nextHeading = headings.slice(headings.indexOf(endAnchor) + 1).find((heading) => heading.classList.contains("place-heading")); const boundary = nextHeading?.getBoundingClientRect().top; let bottom = anchor.getBoundingClientRect().bottom; for (const element of record.querySelectorAll("*")) { const rect = element.getBoundingClientRect(); if (boundary !== undefined && rect.top >= boundary) continue; bottom = Math.max(bottom, rect.bottom); } return bottom - targetElement.getBoundingClientRect().top + 2; }; const scrollToAnchor = () => { const element = target(); if (element) scrollTo(0, scrollY + element.getBoundingClientRect().top); }; const replaceFragmentLinks = () => document.querySelectorAll('a[href*="/places/"], a[href*="/churches/"]').forEach((link) => { const churchLink = link.matches('a[href*="/churches/"]'); const linkedPlaceId = !churchLink ? link.getAttribute("href")?.split("/places/")[1]?.split("/")[0] : null; const isOpenPlace = Boolean(openPlaceId && linkedPlaceId === openPlaceId); if (churchLink) link.classList.add("church-fragment-link"); if (isOpenPlace) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id; if (anchorId) { link.href = location.pathname + "#" + encodeURIComponent(anchorId); link.dataset.openPlaceSourceLink = "true"; } } link.target = "_top"; }); const reportFragmentHeight = () => { const height = fragmentHeight(); if (height > 0) parent.postMessage({ type: "belozerye-source-fragment", anchor: targetId, endAnchor: endId, height: Math.ceil(height) }, location.origin); }; document.addEventListener("click", (event) => { const link = event.target.closest('a[href*="/places/"], a[href*="/churches/"], a[data-open-place-source-link]'); if (!link) return; event.preventDefault(); const rawHref = link.getAttribute("href") || ""; const linkedPlaceId = rawHref.split("/places/")[1]?.split("/")[0]; let destination = link.href; if (openPlaceId && linkedPlaceId === openPlaceId) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id; if (anchorId) destination = location.pathname + "#" + encodeURIComponent(anchorId); } window.top.location.assign(destination); }); addEventListener("load", () => { restrictToTargetRecord(); replaceFragmentLinks(); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 150); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 500); }); }</script>
+}; const ownHeading = (element) => element?.matches("h1,h2,h3,h4,h5,h6") ? element : element?.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6") ?? element; const fragmentHeight = () => { const targetElement = target(); const endElement = fragmentPart(document, endId);  const anchor = ownHeading(targetElement); const endAnchor = ownHeading(endElement); const record = endElement?.closest("section.place-record, section.record"); if (!targetElement || !anchor || !endAnchor || !record || anchor.getBoundingClientRect().height <= 0) return 0; const headings = [...record.querySelectorAll("h1,h2,h3,h4,h5,h6")]; const nextHeading = headings.slice(headings.indexOf(endAnchor) + 1).find((heading) => heading.classList.contains("place-heading")); const boundary = nextHeading?.getBoundingClientRect().top; let bottom = anchor.getBoundingClientRect().bottom; for (const element of record.querySelectorAll("*")) { const rect = element.getBoundingClientRect(); if (boundary !== undefined && rect.top >= boundary) continue; bottom = Math.max(bottom, rect.bottom); } return bottom - targetElement.getBoundingClientRect().top + 2; }; const scrollToAnchor = () => { const element = target(); if (element) scrollTo(0, scrollY + element.getBoundingClientRect().top); }; const replaceFragmentLinks = () => document.querySelectorAll('a[href*="/places/"], a[href*="/churches/"]').forEach((link) => { const churchLink = link.matches('a[href*="/churches/"]'); const linkedPlaceId = !churchLink ? link.getAttribute("href")?.split("/places/")[1]?.split("/")[0] : null; const isOpenPlace = Boolean(openPlaceId && linkedPlaceId === openPlaceId); if (churchLink) link.classList.add("church-fragment-link"); if (isOpenPlace) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) { link.href = location.pathname + "#" + encodeURIComponent(anchorId); link.dataset.openPlaceSourceLink = "true"; } } link.target = "_top"; }); const reportFragmentHeight = () => { const height = fragmentHeight(); if (height > 0) parent.postMessage({ type: "belozerye-source-fragment", anchor: targetId, endAnchor: endId, height: Math.ceil(height) }, location.origin); }; document.addEventListener("click", (event) => { const link = event.target.closest('a[href*="/places/"], a[href*="/churches/"], a[data-open-place-source-link]'); if (!link) return; event.preventDefault(); const rawHref = link.getAttribute("href") || ""; const linkedPlaceId = rawHref.split("/places/")[1]?.split("/")[0]; let destination = link.href; if (openPlaceId && linkedPlaceId === openPlaceId) { const anchorId = link.matches("a.place-mention.place-name[id]") ? link.id : link.closest("section.place-record, section.record")?.id ?? link.closest("[data-card-fragment]")?.id; if (anchorId) destination = location.pathname + "#" + encodeURIComponent(anchorId); } window.top.location.assign(destination); }); addEventListener("load", () => { restrictToTargetRecord(); replaceFragmentLinks(); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 150); setTimeout(() => { scrollToAnchor(); reportFragmentHeight(); }, 500); }); }</script>
 <header class="global-site-header">
   <a class="global-brand" href="../../" aria-label="Белозерье — главная">
     <img src="../../images/icons/belozerye-monastery-logo.svg" alt="">
@@ -3929,6 +3932,12 @@ const restrictToTargetRecord = () => {
 </script><script id="book-contents-script">(() => {
   const contents = document.getElementById("document-contents");
   if (!contents) return;
+  const contentsToggle = document.querySelector("[data-standalone-contents]");
+  contentsToggle?.addEventListener("click", () => {
+    contents.hidden = !contents.hidden;
+    contentsToggle.setAttribute("aria-expanded", String(!contents.hidden));
+    contentsToggle.setAttribute("aria-label", contents.hidden ? "Показать содержание" : "Скрыть содержание");
+  });
   const entries = [...contents.querySelectorAll("[data-contents-entry]")];
   const buttons = new Map(entries.map((entry) => [entry,
     entry.querySelector("[data-contents-level-toggle]:not([aria-controls])")]));

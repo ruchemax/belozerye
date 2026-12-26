@@ -1,6 +1,12 @@
 (() => {
   const contents = document.getElementById("document-contents");
   if (!contents) return;
+  const contentsToggle = document.querySelector("[data-standalone-contents]");
+  contentsToggle?.addEventListener("click", () => {
+    contents.hidden = !contents.hidden;
+    contentsToggle.setAttribute("aria-expanded", String(!contents.hidden));
+    contentsToggle.setAttribute("aria-label", contents.hidden ? "Показать содержание" : "Скрыть содержание");
+  });
   const entries = [...contents.querySelectorAll("[data-contents-entry]")];
   const buttons = new Map(entries.map((entry) => [entry,
     entry.querySelector("[data-contents-level-toggle]:not([aria-controls])")]));

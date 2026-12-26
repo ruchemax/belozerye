@@ -28,12 +28,27 @@ export const parseBookChangelog = (markdown, source) => {
   return entries;
 };
 
-export const loadBookUpdates = async (root, books) => {
+export const loadBookUpdates = async (root, books, supplementarySources = []) => {
   const updates = await Promise.all(books.map(async (book) => {
     const source = path.join(root, "content", "books", book.id, "CHANGELOG.md");
     const entries = parseBookChangelog(await readFile(source, "utf8"), source);
-    return entries.map((entry) => ({ ...entry, book }));
+    return entries.map((entry) => ({ ...entry, book, isSupplementarySource: false }));
   }));
-  return updates.flat().sort((left, right) => right.date.localeCompare(left.date)
+  const sourceUpdates = await Promise.all(supplementarySources.map(async (sourceDocument) => {
+    const source = path.join(root, "content", "sources", sourceDocument.id, "CHANGELOG.md");
+    let markdown;
+    try {
+      markdown = await readFile(source, "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    }
+    return parseBookChangelog(markdown, source).map((entry) => ({
+      ...entry,
+      book: sourceDocument,
+      isSupplementarySource: true
+    }));
+  }));
+  return [...updates.flat(), ...sourceUpdates.flat()].sort((left, right) => right.date.localeCompare(left.date)
     || Number.parseInt(right.book.year, 10) - Number.parseInt(left.book.year, 10));
 };

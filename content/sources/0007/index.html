@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SHORT_TITLE}} — Белозерье</title>
+  <link rel="preload" as="image" href="../../images/textures/parchment-seamless-v14.webp">
+  {{BOOK_STYLES}}
+  <style>
+    .document-body a.place-mention.place-name { font-size: inherit; }
+    .document-body :is(h1, h2, h3, h4, h5, h6) .person-name[data-astro-cid-zcak6nys] {
+      color: inherit;
+    }
+    .document-body h3.record-title:not(.place-heading) {
+      margin-block: 1rem .5rem !important;
+      padding-block-end: 0;
+    }
+    .document-body {
+      --pochinki-heading-indent: 1rem;
+      --charter-prose-indent: calc(var(--book-prose-indent) + var(--pochinki-heading-indent));
+    }
+    .document-body .pochinki-group {
+      padding-inline-start: var(--pochinki-heading-indent);
+    }
+    .document-body .record-prose.opening-prose,
+    .document-body [id="0007-0002"] + .record-prose,
+    .document-body :is([id="0007-monastery-summary"], [id="0007-monastery-summary"] ~ p).record-prose {
+      padding-inline-start: var(--charter-prose-indent) !important;
+    }
+    .document-body .pochinki-group > .village-record.place-record:first-child {
+      margin-block-start: 0 !important;
+    }
+    .document-body .village-record > h3.place-heading {
+      display: block !important;
+      margin: 0 0 var(--book-prose-margin-before) !important;
+      color: #9a3412;
+      line-height: 1.65;
+    }
+    .document-body .village-record > h3.place-heading + .village-lines > p:first-child {
+      display: block !important;
+    }
+    .document-body .inline-source-flow {
+      padding-inline-start: var(--charter-prose-indent);
+      text-indent: calc(var(--book-h2-indent) - var(--charter-prose-indent));
+    }
+    .document-body .inline-source-flow > h2.group-heading,
+    .document-body .inline-source-flow > .village-record:not([hidden]),
+    .document-body .inline-source-flow > .village-record > .village-lines,
+    .document-body .inline-source-flow .village-intro {
+      display: inline !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-indent: 0 !important;
+    }
+    .document-body p:is(.record-prose, .village-lines > p) {
+      margin-block: 0 var(--book-prose-margin-before) !important;
+      text-indent: 0 !important;
+    }
+    .document-body [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="m-0 flex min-h-screen flex-col text-white bg-fixed bg-cover bg-center bg-no-repeat" style="background-image:url('../../images/background/local-history-map-bg.webp');background-color:#0b1220;">
+  <main class="flex-1">
+    <section class="w-full text-white" data-astro-cid-zcak6nys>
+      <div class="parchment-shell mx-auto w-full max-w-[1000px] px-3 pb-12 pt-4 md:px-5" data-astro-cid-zcak6nys>
+        <article class="bound-parchment" data-astro-cid-zcak6nys>
+          <div class="relative z-10" data-astro-cid-zcak6nys>
+            <p class="text-xs text-gray-800 mb-4 publication-date">Опубликовано: <time datetime="2026-12-26">26 декабря 2026 г.</time></p>
+            <h1 class="text-2xl font-bold mb-2 text-slate-800" data-astro-cid-zcak6nys>{{SHORT_TITLE}}</h1>
+            <p class="book-full-title">{{FULL_TITLE}}</p>
+            <div class="book-bibliography">
+              <p class="book-reference"><span class="book-reference-label">Архивный шифр:</span> {{ARCHIVE_REFERENCE}}</p>
+              <p class="book-reference"><span class="book-reference-label">Публикации:</span><br><a href="https://upload.wikimedia.org/wikipedia/commons/d/d6/%D0%90%D0%BA%D1%82%D1%8B%2C_%D0%BE%D1%82%D0%BD%D0%BE%D1%81%D1%8F%D1%89%D0%B8%D0%B5%D1%81%D1%8F_%D0%B4%D0%BE_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D1%8B_%D0%B4%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%D0%B9_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_%D0%A2%D0%BE%D0%BC_1_1860.pdf#page=127" rel="noopener noreferrer" target="_blank">Федотов-Чеховский А. (сост.) Акты, относящиеся до гражданской расправы Древней России. Т. I. Киев: Типография И. и А. Давиденко, 1860. № 63. С. 115–117.</a></p>
+            </div>
+            <nav class="mb-8 border-b border-amber-800/30 pb-6 contents-nav" aria-label="Содержание документа" data-astro-cid-zcak6nys>
+              <h1 class="contents-heading mb-4 text-xl font-semibold text-[#9a3412]" data-astro-cid-zcak6nys><button type="button" class="heading-toggle" aria-expanded="true" aria-controls="document-contents" aria-label="Скрыть содержание" data-contents-toggle data-standalone-contents data-astro-cid-zcak6nys><span class="heading-toggle-icon" aria-hidden="true" data-astro-cid-zcak6nys>▾</span></button>Содержание</h1>
+              <div id="document-contents" class="contents-list text-sm" data-astro-cid-zcak6nys>
+                <div class="contents-entry contents-level-1" data-contents-entry data-contents-level="1" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0001" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">[Правая грамота о починке Середникове (1549 г., начало)]</span></span></a></div>
+                <div class="contents-entry contents-level-1" data-contents-entry data-contents-level="1" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0002" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">[Выпись из разъезжей грамоты О.С. Караулова и М.И. Переславцова о межах между Белозерским и Пошехонским уездами (1541 г.)]</span></span></a></div>
+                <div class="contents-entry contents-level-1" data-contents-entry data-contents-level="1" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0003" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Сотная с книг Белозерских письма Федора Федоровича Хидырщикова, да Григорья Лукина сына Клементьева с товарищи [выпись, 1544 г.].</span></span></a></div>
+                <div class="contents-entry contents-level-2" data-contents-entry data-contents-level="2" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0003-0001" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">В волости в Череповской монастырек Воронина пустынка</span></span></a></div>
+                <div class="contents-entry contents-level-3" data-contents-entry data-contents-level="3" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-monastery-pochinki" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">К тому ж монастырю починки стали ново на великого князя лесу:</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0005" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Горка</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0006" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Глупой</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0007" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Плоское</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0008" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Поддубное</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0009" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Сосновое Веретея</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0010" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Середник</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0011" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Толстик</span></span></a></div>
+                <div class="contents-entry contents-level-3" data-contents-entry data-contents-level="3" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-gnevashev-pochinki" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">А се отписаны у Третьяка у Гневашева по списку з докладу боярина и дворетцкого князя Ивана Ивановича Кубенсково:</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0012" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Дороватой, что его Третьяковы называли Кузнецовым.</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0013" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Костино.</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0014" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Холм, что его называли Третьяковы Михайловским.</span></span></a></div>
+                <div class="contents-entry contents-level-3" data-contents-entry data-contents-level="3" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-poshekhonye-addendum" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">А се приписали Пошехонские писцы:</span></span></a></div>
+                <div class="contents-entry contents-level-4" data-contents-entry data-contents-level="4" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-0015" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">Починок Середников</span></span></a></div>
+                <div class="contents-entry contents-level-1" data-contents-entry data-contents-level="1" data-astro-cid-zcak6nys><a class="contents-link" href="#0007-charter-conclusion" data-astro-cid-zcak6nys><span class="contents-label-flow"><span class="contents-label">[Правая грамота о починке Середникове (1549 г., окончание)]</span></span></a></div>
+              </div>
+            </nav>
+            <div class="document-body" data-astro-cid-zcak6nys>
+
+              <h1 id="0007-0001" class="primary-section-heading" data-astro-cid-zcak6nys>[Правая грамота о починке Середникове (1549 г., начало)]</h1>
+              <p class="record-prose opening-prose" data-card-fragment="0007-0001-0001" data-card-fragment-heading="0007-0001" data-astro-cid-zcak6nys>По Цареву и великого князя слову <strong class="person-name" data-astro-cid-zcak6nys>Ивана Васильевича</strong> всея Русии сий суд судил боярин и дворетцкой <strong class="person-name" data-astro-cid-zcak6nys>Данило Романович</strong>. — Тягалися из Белозерщины из Арбужевские волости из Кузьмыдемьянского стану Нового уезду <a class="place-mention place-name" id="0007-0001-0001" href="../../places/00408/" target="_top">Шубатцкой деревни и Середникова</a> <strong class="person-name" data-astro-cid-zcak6nys>Иванко Онисимов сын</strong> и в товарищев своих в <strong class="person-name" data-astro-cid-zcak6nys>Иванково Карпова сына</strong> да в <strong class="person-name" data-astro-cid-zcak6nys>Гаврилково Истомина сына</strong> место.</p>
+
+              <p class="record-prose opening-prose" id="0007-testimony-1" data-card-fragment="0007-testimony-1" data-card-fragment-heading="0007-0001" data-astro-cid-zcak6nys>Тако рек <strong class="person-name" data-astro-cid-zcak6nys>Иванко</strong>: жалоба ми, г-не, на Успенского игумена на <strong class="person-name" data-astro-cid-zcak6nys>Касьяна</strong>, да на строителя на <strong class="person-name" data-astro-cid-zcak6nys>Ермана</strong>, да на старца на <strong class="person-name" data-astro-cid-zcak6nys>Исака</strong>, да на старца на <strong class="person-name" data-astro-cid-zcak6nys>Леванида</strong>, да на <strong class="person-name" data-astro-cid-zcak6nys>Осифа</strong> и на всю братью <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленья Пречистые</a> Череповские волости. Перелезли, г-не, у нас за межу сильно за Середней ручей, а осилели, г-не, у нас земли на 15-ти четвертях ржи в дву полех; а тому, г-не, третей год, как нашу землю сильно пашют, а силели, г-не, у нас за правую грамоту..... розвод.</p>
+
+              <p class="record-prose opening-prose" id="0007-testimony-2" data-card-fragment="0007-testimony-2" data-astro-cid-zcak6nys>И боярин и дворетцкой <strong class="person-name" data-astro-cid-zcak6nys>Данило Романович</strong> спросил ответчика <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленья Пречистые</a> старца <strong class="person-name" data-astro-cid-zcak6nys>Ермана</strong>: отвечаешь ли ты за игумена за <strong class="person-name" data-astro-cid-zcak6nys>Касьяна</strong> и за всю братью <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленья Пречистые</a>? И <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленья Пречистые</a> старец <strong class="person-name" data-astro-cid-zcak6nys>Ерман</strong> тако рек: за игумена, г-не, и за всю братью отвечаю, что они, перелезчи за межу за Середней ручей, сильно ржи у тех крестьян не пахивали, ни знают, ни ведают; а живут, г-не, те крестьяне <strong class="person-name" data-astro-cid-zcak6nys>Иванко Онисимов</strong> с товарищи в их <a class="place-mention place-name" href="../../places/00408/" target="_top">починке в монастырском в Середникове</a> сильно, а тот, г-не, <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середников</a>, приписали к монастырю Белозерские писцы <strong class="person-name" data-astro-cid-zcak6nys>Федор Хидырщиков</strong> с товарищи, и в книгах в Белозерских в писцовых и в сотной тот <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Средников</a> написан за монастырем.</p>
+
+              <p class="record-prose opening-prose" id="0007-testimony-3" data-card-fragment="0007-testimony-3" data-astro-cid-zcak6nys>И боярин и дворетцкой <strong class="person-name" data-astro-cid-zcak6nys>Данило Романович</strong> спросил ищеи <strong class="person-name" data-astro-cid-zcak6nys>Иванка Онисимова</strong>: ищешь ты на <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленья Пречистые</a> на игумене и на старцех, что они вступаютца в вашу землю сильно; и вы тое землю почему называете своею? И есть ли у вас на ту землю какие крепости и новых писцов сотная? И ищея, <strong class="person-name" data-astro-cid-zcak6nys>Иванко Онисимов</strong>, тако рек: называет, г-не, тот старец <strong class="person-name" data-astro-cid-zcak6nys>Ерман</strong> <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середников</a> монастырским, а та, г-не, <a class="place-mention place-name" href="../../places/00408/" target="_top">деревня Середникова</a> езовая: а жили мы в ней и до сех мест; а писали тое деревню к езом Романовские и Пошехонские писцы <strong class="person-name" data-astro-cid-zcak6nys>Ондрей Семенович Кораулов</strong> с товарищи; а новых писцов сотные у них нет, а того не ведают: написана ли за ними та деревня в Романовских книгах новых писцов?</p>
+
+              <p class="record-prose opening-prose" id="0007-testimony-4" data-card-fragment="0007-testimony-4" data-astro-cid-zcak6nys>И боярин и дворетцкой <strong class="person-name" data-astro-cid-zcak6nys>Данило Романович</strong> спросил старца <strong class="person-name" data-astro-cid-zcak6nys>Ермана</strong>: сказываете вы, что тот <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середников</a> написали писцы к монастырю; и у вас грамоты писцовы есть ли? И ответчик, старец <strong class="person-name" data-astro-cid-zcak6nys>Ерман</strong>, тако рек: сказывает, г-не, тот ищея, <strong class="person-name" data-astro-cid-zcak6nys>Иванко</strong>, что та их <a class="place-mention place-name" href="../../places/00408/" target="_top">деревня Середникова</a> написана в Романовских и в Пошехонских книгах; а те, г-не, писцы Романовские и Пошехонские <strong class="person-name" data-astro-cid-zcak6nys>Ондрей Караулов</strong> с товарищи Пошехонской уезд з Белозерским уездом и розъехали, да и розъезжую грамоту нам дали; и тот, г-не, <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середников</a>, которой те крестьяне называют своим, в Белозерском уезде, а не в Пошехонском; и Белозерские, г-не, писцы по той розъезжей тот починок и к монастырю написали, и те, г-не, крестьяне в том в нашем починке и сегодня живут сильно; да положил сотную, да розъезжую грамоту.</p>
+
+              <h1 id="0007-0002" class="primary-section-heading" data-astro-cid-zcak6nys>[Выпись из разъезжей грамоты О.С. Караулова и М.И. Переславцова о межах между Белозерским и Пошехонским уездами (1541 г.)]</h1>
+              <p class="record-prose" id="0007-survey-extract" data-card-fragment="0007-survey-extract" data-card-fragment-heading="0007-0002" data-astro-cid-zcak6nys>И в сотной и в грамоте пишет: по великого князя слову <strong class="person-name" data-astro-cid-zcak6nys>Ивана Васильевича</strong> всея Русии, се яз великого князя писец Романовские и Пошехонские <strong class="person-name" data-astro-cid-zcak6nys>Ондрей Семенович Караулов</strong>, да <strong class="person-name" data-astro-cid-zcak6nys>Микита Иванов сын Переславцов</strong>, розъехали межи Пошехонскому з Белозерским уездом от Арбужевские волости и от <a class="place-mention place-name" href="../../places/00483/" target="_top">монастыря Пречистые Успленья, что на Конечном лесу, Воронина пустыня</a>, от езовых деревень от <a class="place-mention place-name" href="../../places/00497/" target="_top">Жарской деревни</a> поля с крутого врага ямскою дорогою едучи к <a class="place-mention place-name" href="../../places/00483/" target="_top">Пречистой Конечного монастыря</a>; направе ямской дороги земля и лес великого князя к <a class="place-mention place-name" href="../../places/00409/" target="_top">починку к Подсосенному</a>, а налеве ямской дороги земля и лес <a class="place-mention place-name" href="../../places/00483/" target="_top">Конечного монастыря</a>; а ямскою дорогою до березового ручья до мосту, а березовым ручьем вверх на безверхую ель, а от безверхие ели на безверхую березу, а от березы вверх Березовым ручьем на еловой пень, да на ильмовой пень, да на кривую березу, а от кривой березы тем же Березовым ручьем, а тот ручай впал в Ядеговальское озерко в монастырское; направе того Березова ручья земля и лес великого князя к <a class="place-mention place-name" href="../../places/00409/" target="_top">починку к Подсосенному</a>, а налево того ручья земля и лес <a class="place-mention place-name" href="../../places/00483/" target="_top">Конечного монастыря</a> к <a class="place-mention place-name" href="../../places/00408/" target="_top">починку к Середнему</a>. К сей выписи писцы печати свои приложили, лета 7049 [1541] июля в 4-й день.</p>
+
+              <h1 id="0007-0003" class="primary-section-heading" data-astro-cid-zcak6nys>Сотная с книг Белозерских письма <strong class="person-name" data-astro-cid-zcak6nys>Федора Федоровича Хидырщикова</strong>, да <strong class="person-name" data-astro-cid-zcak6nys>Григорья Лукина сына Клементьева</strong> с товарищи [выпись, 1544 г.].</h1>
+              <div class="inline-source-flow">
+                <h2 id="0007-0003-0001" class="group-heading" data-astro-cid-zcak6nys><a id="0007-0004" class="place-title-link" href="../../places/00483/" target="_top">В волости в Череповской монастырек Воронина пустынка</a></h2>
+                <section class="village-record place-record" data-card-fragment="0007-0004" data-card-fragment-heading="0007-0003" data-astro-cid-zcak6nys>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="village-intro" data-astro-cid-zcak6nys>на ямской дорозе стал ново после писма на великого князя лесу на черном, на Конечном по слободчикове грамоте <strong class="person-name" data-astro-cid-zcak6nys>Кости Микулина</strong>; а в нем <span class="church-name-highlight"><a class="church-fragment-link" href="../../churches/024/">церковь Успленье Пречистые</a></span>, да теплая <span class="church-name-highlight"><a class="church-fragment-link" href="../../churches/027/">церковь Никола Чюдотворец</a></span>.</p>
+                  </div>
+                </section>
+              </div>
+
+              <h3 id="0007-monastery-pochinki" class="record-title" data-astro-cid-zcak6nys>К тому ж монастырю починки стали ново на великого князя лесу:</h3>
+              <div class="pochinki-group">
+
+                <section class="village-record place-record" data-card-fragment="0007-0005" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0005" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00493/" target="_top">Починок Горка</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Якимко Федоров</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Истомка Федоров</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Сенка Михалев</strong>.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0006" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0006" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00489/" target="_top">Починок Глупой</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Ондрейко Ефимов</strong>.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0007" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0007" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00490/" target="_top">Починок Плоское</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Ондрейко</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Бориско Трофимов</strong>.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0008" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0008" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00491/" target="_top">Починок Поддубное</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Куземка Федотов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Бакшей Иванов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Сидко Иванов</strong> же.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0009" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0009" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00492/" target="_top">Починок Сосновое Веретея</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Левка</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Якушко Кузмины</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Гридка Елин</strong>.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0010" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0010" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00408/" target="_top">Починок Середник</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Голова Иванов</strong>.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0011" data-astro-cid-zcak6nys>
+                  <p id="0007-0011" class="courtyard" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00487/" target="_top"><span style="font-weight: 600; color: inherit;">Починок Толстик</span></a>, пуст, а в нем <strong class="person-name" data-astro-cid-zcak6nys>Юдин</strong> двор.</p>
+                </section>
+              </div>
+
+              <h3 id="0007-gnevashev-pochinki" class="record-title" data-astro-cid-zcak6nys>А се отписаны у <strong class="person-name" data-astro-cid-zcak6nys>Третьяка у Гневашева</strong> по списку з докладу боярина и дворетцкого князя <strong class="person-name" data-astro-cid-zcak6nys>Ивана Ивановича Кубенсково</strong>:</h3>
+              <div class="pochinki-group">
+
+                <section class="village-record place-record" data-card-fragment="0007-0012" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0012" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00486/" target="_top">Починок Дороватой, что его Третьяковы называли Кузнецовым</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Назарко Степанов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Мишка Семенов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Илейка Семенов</strong> же.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Ивашко Яковлев</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Омоско Иев</strong>.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0013" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0013" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00485/" target="_top">Починок Костино</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Костя Ворламов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Гришко Ванютин</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Третьяк Гридин</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Степанко</strong> сапожник.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Двор пуст.</p>
+                  </div>
+                </section>
+
+                <section class="village-record place-record" data-card-fragment="0007-0014" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0014" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00484/" target="_top">Починок Холм, что его называли Третьяковы Михайловским</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Сенка Панютин</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Ивашко Федков</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе брат его <strong class="person-name" data-astro-cid-zcak6nys>Иванко</strong> же.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Сенка Пермитинов</strong>.</p>
+                  </div>
+                </section>
+              </div>
+
+              <h3 id="0007-poshekhonye-addendum" class="record-title" data-collapse-end="0007-monastery-summary" data-astro-cid-zcak6nys>А се приписали Пошехонские писцы:</h3>
+              <div class="pochinki-group">
+
+                <section class="village-record place-record" data-card-fragment="0007-0015" data-astro-cid-zcak6nys>
+                  <h3 id="0007-0015" class="place-heading" data-astro-cid-zcak6nys><a class="place-title-link" href="../../places/00408/" target="_top">Починок Середников</a>.</h3>
+                  <div class="village-lines" data-astro-cid-zcak6nys>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Ивашко Онисимов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Иванко Карпов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Останко Иванов</strong>.</p>
+                    <p class="courtyard" data-astro-cid-zcak6nys>Во дворе <strong class="person-name" data-astro-cid-zcak6nys>Гаврилко Истомин</strong>.</p>
+                  </div>
+                </section>
+              </div>
+
+              <p id="0007-monastery-summary" class="record-prose" data-astro-cid-zcak6nys>И всего к монастырку 11 починков, а в них 30 дворов с людми, да 2 двора пусты; пашни полтрети сохи; к монастырку ж озерко Янговалское. К сей сотной писцы печати приложили, лета 7052-го [1544] генваря.</p>
+
+              <h1 id="0007-charter-conclusion" class="primary-section-heading" data-astro-cid-zcak6nys>[Правая грамота о починке Середникове (1549 г., окончание)]</h1>
+              <p class="record-prose" id="0007-verdict" data-card-fragment="0007-verdict" data-card-fragment-heading="0007-charter-conclusion" data-astro-cid-zcak6nys>И по Цареву великого князя слову <strong class="person-name" data-astro-cid-zcak6nys>Ивана Васильевича</strong> всея Русии боярин и дворетцкой <strong class="person-name" data-astro-cid-zcak6nys>Данило Романович</strong> ответчика, <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленского монастыря Воронины пустыни</a> старца <strong class="person-name" data-astro-cid-zcak6nys>Германа</strong> и во всей братьи место оправил, а ищей, Арбужевские волости Кузмыдемьянского стану Новой Шубатцкого <a class="place-mention place-name" href="../../places/00408/" target="_top">деревни Середникова</a> <strong class="person-name" data-astro-cid-zcak6nys>Иванка Онисимова сына</strong>, да <strong class="person-name" data-astro-cid-zcak6nys>Иванка Карпова сына</strong>, да <strong class="person-name" data-astro-cid-zcak6nys>Гаврилка Истомина сына</strong> обвинил; потому что ищея, <strong class="person-name" data-astro-cid-zcak6nys>Иванко Анисимов</strong>, искал на старце на <strong class="person-name" data-astro-cid-zcak6nys>Германе</strong> <a class="place-mention place-name" href="../../places/00483/" target="_top">Воронины пустыни</a> <a class="place-mention place-name" href="../../places/00408/" target="_top">починка Середникова</a>, а сказал, тот починок в Пошехонском уезде, и грамоты писцовые и сотные у себя на тот починок не сказал, и ответчик, старец <strong class="person-name" data-astro-cid-zcak6nys>Герман</strong>, положил розъезжую писцову Пошехонских писцов, да сотную Белозерских писцов, и в сотной и в розъезжей грамоте написано <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середниково</a> к <a class="place-mention place-name" href="../../places/00483/" target="_top">монастырю, к Успленью Пречистые Воронины пустыни</a> в Белозерском уезде, а не в Пошехонском; и присудил тот <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середников</a> к <a class="place-mention place-name" href="../../places/00483/" target="_top">монастырю Успленья Пречистые Воронины пустыни</a> игумену <strong class="person-name" data-astro-cid-zcak6nys>Касьяну</strong>, да старцу <strong class="person-name" data-astro-cid-zcak6nys>Герману</strong> и всей братьи, потому что старец <strong class="person-name" data-astro-cid-zcak6nys>Герман</strong> клал на Москве сотную писцов Белозерских <strong class="person-name" data-astro-cid-zcak6nys>Федора Хидырщикова</strong> с товарищи, да розъезжую Пошехонских писцов <strong class="person-name" data-astro-cid-zcak6nys>Ондрея Караулова</strong> с товарищи, и в сотной и в розъезжей <a class="place-mention place-name" href="../../places/00408/" target="_top">починок Середников</a> написан в Белозерском уезде к монастырю к <a class="place-mention place-name" href="../../places/00483/" target="_top">Успленью Пречистые Воронины пустыни</a>. Да и сю правую грамоту в игуменово в <strong class="person-name" data-astro-cid-zcak6nys>Косьяново</strong> и во всей братьи место, старцу <strong class="person-name" data-astro-cid-zcak6nys>Герману</strong> на тот починок дал.</p>
+
+              <p class="record-prose" data-astro-cid-zcak6nys>А на суде были дьяки: <strong class="person-name" data-astro-cid-zcak6nys>Обрюта Михайлов сын Мишюрина</strong>, да <strong class="person-name" data-astro-cid-zcak6nys>Захарья Иванов сын Панфилова</strong>. К сей правой грамоте боярин и дворетцкой <strong class="person-name" data-astro-cid-zcak6nys>Данило Романович</strong> печать свою приложил. Лета 7057 [1549] Февраля в 15 день. А подписал Царя и великого князя Диак <strong class="person-name" data-astro-cid-zcak6nys>Яков Щелкалов</strong>.</p>
+
+              <p class="record-prose" data-astro-cid-zcak6nys>[Писана на столбце из двух склеенных, в згибах прорвавшихся, листов белой бумаги, длиною в 11, а шириною почти в 7 вершков. На черновосковой овальной печати внизу грамоты замечается почти нагая, несколько спиною к зрителю поворотившаяся и что-то левою рукою подающая женщина, а в ободке надпись: печать <strong class="person-name" data-astro-cid-zcak6nys>Данила Романовича</strong>. На обороте по склейке скрепа: дьяк <strong class="person-name" data-astro-cid-zcak6nys>Яков Щелкалов</strong>.]</p>
+            </div>
+          </div>
+          <span aria-hidden="true" class="paper-bottom-edge" data-astro-cid-zcak6nys></span>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-white/10 p-4 text-sm text-white/70 text-left">© 2026 · Белозерье</footer>
+  <script>
+    (() => {
+      const body = document.querySelector('.document-body');
+      if (!body) return;
+      const collapsedBy = new WeakMap();
+      const createToggle = (heading, targets) => {
+        if (!targets.length) return;
+        const labelCopy = heading.cloneNode(true);
+        labelCopy.querySelector('button')?.remove();
+        const label = labelCopy.textContent.trim();
+        const button = heading.querySelector(':scope > button.heading-toggle') ?? document.createElement('button');
+        const icon = button.querySelector('.heading-toggle-icon') ?? document.createElement('span');
+        button.type = 'button';
+        button.className = 'heading-toggle';
+        button.setAttribute('data-astro-cid-zcak6nys', '');
+        button.setAttribute('aria-expanded', 'true');
+        button.setAttribute('aria-label', `Скрыть раздел «${label}»`);
+        icon.className = 'heading-toggle-icon';
+        icon.setAttribute('data-astro-cid-zcak6nys', '');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '▾';
+        if (!icon.isConnected) button.append(icon);
+        if (!button.isConnected) heading.prepend(button);
+        button.addEventListener('click', () => {
+          const expanded = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!expanded));
+          button.setAttribute('aria-label', `${expanded ? 'Показать' : 'Скрыть'} раздел «${label}»`);
+          targets.forEach((target) => {
+            const owners = collapsedBy.get(target) ?? new Set();
+            if (expanded) owners.add(heading.id);
+            else owners.delete(heading.id);
+            collapsedBy.set(target, owners);
+            target.hidden = owners.size > 0;
+          });
+        });
+      };
+      const elements = [...body.children].flatMap((element) =>
+        element.matches('.inline-source-flow, .pochinki-group') ? [...element.children] : [element]);
+      const headings = elements.filter((element) => element.matches('h1, h2, h3'));
+      for (const [index, heading] of headings.entries()) {
+        const level = Number(heading.tagName.slice(1));
+        const next = headings.slice(index + 1).find((candidate) => Number(candidate.tagName.slice(1)) <= level);
+        const end = document.getElementById(heading.dataset.collapseEnd) ?? next;
+        const targets = elements.slice(elements.indexOf(heading) + 1, end ? elements.indexOf(end) : elements.length);
+        createToggle(heading, targets);
+      }
+    })();
+  </script>
+</body>
+</html>
