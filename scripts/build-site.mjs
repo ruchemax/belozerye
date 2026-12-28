@@ -34,7 +34,8 @@ const bookContentsScript = await readFile(path.join(root, "templates/book-conten
 const bookRendererRevision = createHash("sha256")
   .update(await readFile(fileURLToPath(import.meta.url)))
   .update(siteHeaderTemplate).update(siteHeaderStyles)
-  .update(bookReadingPositionScript).update(bookRefreshScript).update(bookContentsScript).digest("hex");
+  .update(bookReadingPositionScript).update(bookRefreshScript).update(bookContentsScript)
+  .update(bookTypographyStyles).digest("hex");
 const responseHeaders = await readFile(path.join(root, "templates/headers.txt"), "utf8");
 const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const decodeHtml = (value) => String(value)
@@ -521,7 +522,7 @@ const churchHighlightScript = `<script id="church-name-highlight-script">
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
-      return parent && !parent.closest("script, style, .church-name-highlight") && /(?<!\\p{L})церковь(?=[^\\p{L}]|$)/iu.test(node.nodeValue)
+      return parent && !parent.closest("script, style, .church-name-highlight, span.church-description") && /(?<!\\p{L})церковь(?=[^\\p{L}]|$)/iu.test(node.nodeValue)
         ? NodeFilter.FILTER_ACCEPT
         : NodeFilter.FILTER_REJECT;
     }

@@ -2506,7 +2506,7 @@ body.embedded-book .document-body a.place-mention:target:focus { outline: none; 
 body.embedded-book .document-body a.place-mention:target:focus-visible {
   text-decoration-thickness: 2px !important;
 }
-</style><meta name="belozerye-book-revision" content="75cb4aad45fd" data-book-slug="0004"><link rel="stylesheet" href="../../css/book-typography.css?v=bb37be1f5e8f">  <link rel="canonical" href="https://belozersky.uezd.workers.dev/sources/0004/">
+</style><meta name="belozerye-book-revision" content="7d1047e3dfb6" data-book-slug="0004"><link rel="stylesheet" href="../../css/book-typography.css?v=ecfedb33b988">  <link rel="canonical" href="https://belozersky.uezd.workers.dev/sources/0004/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Белозерье">
@@ -2879,7 +2879,7 @@ body.embedded-book .document-body a.place-mention:target:focus-visible {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
-      return parent && !parent.closest("script, style, .church-name-highlight") && /(?<!\p{L})церковь(?=[^\p{L}]|$)/iu.test(node.nodeValue)
+      return parent && !parent.closest("script, style, .church-name-highlight, span.church-description") && /(?<!\p{L})церковь(?=[^\p{L}]|$)/iu.test(node.nodeValue)
         ? NodeFilter.FILTER_ACCEPT
         : NodeFilter.FILTER_REJECT;
     }

@@ -13,16 +13,23 @@ const renderedNames = (place) => {
     const period = state.display_period ?? state.observed_year;
     if (!period || state.assertion_kind === "editorial") continue;
     const typeLabel = state.type_label?.toLocaleLowerCase("ru-RU");
-    const suffixPogost = state.type_code === "pogost" && /(?:ск(?:ий|ой)|ций)$/iu.test(state.name);
-    const label = suffixPogost ? `${state.name} ${typeLabel}` : `${typeLabel ? `${typeLabel} ` : ""}${state.name}`;
-    const group = groups.get(period) ?? { period, labels: [], position: state.position, year: year(period) };
-    if (!group.labels.includes(label)) group.labels.push(label);
+    const suffixPogost = state.type_code === "pogost" && typeLabel && /(?:ск(?:ий|ой)|ций)$/iu.test(state.name);
+    const name = suffixPogost ? `${state.name} ${typeLabel}` : state.name;
+    const prefix = typeLabel && !suffixPogost ? `${typeLabel} ` : "";
+    const group = groups.get(period) ?? { period, names: new Map(), position: state.position, year: year(period) };
+    group.names.set(prefix + name, { name, prefix });
     group.position = Math.min(group.position, state.position);
     groups.set(period, group);
   }
   return [...groups.values()]
     .sort((left, right) => left.year - right.year || left.position - right.position)
-    .map(({ period, labels }) => `${period} — ${labels.join("; ")}`)
+    .map(({ period, names }) => {
+      const entries = [...names.values()];
+      const labels = entries.map(({ name, prefix }, index) =>
+        (prefix === entries[index - 1]?.prefix ? "" : prefix) + name
+      );
+      return `${period} — ${labels.join("; ")}`;
+    })
     .join(" ");
 };
 

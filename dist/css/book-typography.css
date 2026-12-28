@@ -1,3 +1,7 @@
+.document-body {
+  --book-courtyard-gap: .5rem;
+}
+
 .document-body :is(h1, h2, h3) {
   color: #9a3412 !important;
 }
@@ -120,6 +124,29 @@
 
 .document-body .person-name .surname {
   font-weight: inherit;
+}
+
+.document-body .record-heading-line + .record-body:has(> p.courtyard) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--book-courtyard-gap) !important;
+  margin-block: var(--book-courtyard-gap) 0 !important;
+}
+
+.document-body .record-heading-line + .record-body:has(> p.courtyard) > p {
+  margin-block: 0 !important;
+}
+
+.document-body .village-lines > :is(p.courtyard, p.courtyard + p),
+.document-body .record-prose > .record-prose-line {
+  display: block !important;
+  margin-block: var(--book-courtyard-gap) 0 !important;
+  text-indent: 0 !important;
+  line-height: 1.65 !important;
+}
+
+.document-body .place-record.inline-paragraph {
+  margin-block: var(--book-prose-margin-before) var(--book-prose-margin-after) !important;
 }
 
 .contents-heading {
