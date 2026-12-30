@@ -4,7 +4,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { books, supplementarySources, supplementaryPlaceMentions, supplementaryChurchMentions, fragments, places, mentions, locations, churches, churchSources, bookDocuments, fragmentAdministrativeContexts } from "./load-database.mjs";
-import { loadBookUpdates, sourceSortYear } from "./book-updates.mjs";
+import { loadBookUpdates } from "./book-updates.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -2578,7 +2578,7 @@ const sourceItems = [...books.map((book) => ({
   description: book.id === "0002" ? "" : book.full_title
 })), ...sourceDocumentItems];
 const sourceListItems = sourceItems
-  .sort((left, right) => sourceSortYear(left.year) - sourceSortYear(right.year))
+  .sort((left, right) => Number.parseInt(left.year, 10) - Number.parseInt(right.year, 10))
   .map((source) => `          <article class="book-item">
             <span class="book-year">${escapeHtml(source.year)}</span>
             <div>
