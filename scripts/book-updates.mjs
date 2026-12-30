@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+export const sourceSortYear = (year) => Number.parseInt(year.replace(/^(?:до|ок\.)\s+/iu, ""), 10);
+
 export const parseBookChangelog = (markdown, source) => {
   const entries = [];
   let current;
@@ -50,5 +52,5 @@ export const loadBookUpdates = async (root, books, supplementarySources = []) =>
     }));
   }));
   return [...updates.flat(), ...sourceUpdates.flat()].sort((left, right) => right.date.localeCompare(left.date)
-    || Number.parseInt(right.book.year, 10) - Number.parseInt(left.book.year, 10));
+    || sourceSortYear(right.book.year) - sourceSortYear(left.book.year));
 };
